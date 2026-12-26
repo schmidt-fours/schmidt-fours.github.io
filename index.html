@@ -619,8 +619,8 @@ function pause(){if(scr=='rplay')return rpause();if(scr=='fplay')return fpause()
  $('a').onclick=play;$('b').onclick=()=>start(li);$('c').onclick=map}
 function askTurn(txt){const k=save.team[turn];paused=true;overlay(`<h2>Vez de ${HERO[k].n}!</h2><p>${txt}. Passe o jogo para ${HERO[k].n}.</p><button class="go" id="a">Estou pronto</button>`,k);$('a').onclick=()=>{audio();play()}}
 function finish(){if(!FREE&&!can(li)){const e=save.earn[save.dev]=save.earn[save.dev]||{};let n=0;for(const k in score){e[acct(k)]=(e[acct(k)]||0)+score[k].f;n+=score[k].f}store();push();overlay(`<h2>Chegaram juntos!</h2><p><b>Tempo ${clock(G.doneT)}</b> e ${fruits} pitangas</p><p>Você veio de visita: ganhou ${n} pitangas para a lojinha. Para a fase contar como vencida, passe antes as anteriores.</p><button class="go" id="a">Ver as fases</button><button class="alt" id="b">Jogar de novo</button>`,P[0].k);$('a').onclick=map;$('b').onclick=()=>start(li);return}if(FREE){overlay(`<h2>Fase completa!</h2><p><b>Tempo ${clock(G.doneT)}</b> e ${fruits} pitangas</p><p>No passe livre, nada conta para recordes, lojinha ou fases abertas.</p><button class="go" id="a">Ver as fases</button><button class="alt" id="b">Jogar de novo</button>`,P[0].k);$('a').onclick=map;$('b').onclick=()=>start(li);return}const gain={},e=save.earn[save.dev]=save.earn[save.dev]||{};for(const k in score)gain[acct(k)]=(gain[acct(k)]||0)+score[k].f;for(const i of got)if(G.by[i]&&!(save.sp?.[acct(G.by[i])]?.[li]||[]).includes(i))gain[acct(G.by[i])]+=10;const ppl=me?[...new Set([...G.who].map(acct))]:[],lock0=ppl.map(p=>others(p).filter(o=>left(p,o)));for(const k in gain)if(gain[k])e[k]=(e[k]||0)+gain[k];
- const team=[...G.who].map(acct);const who=duo()||G.who.size>1?'g':acct(P[0].k),dt=G.doneT=Math.round(G.doneT*10)/10,rc=save.easy?null:record(li,who,dt,fruits),bt=best(li);
- const recTxt=`<p><b>Tempo ${clock(G.doneT)}</b> e ${fruits} pitangas</p>`+(!rc?'<p>No Fácil, o tempo não vale recorde. Para valer, jogue no Normal.</p>':rc.topT?`<p class="newrec">${rc.first&&Object.keys(save.rec[li]).length==1?'Primeiro recorde da fase!':'Novo recorde da fase!'}<br>${recName(who)}: ${clock(G.doneT)}</p>`:rc.t&&!rc.first?`<p class="newrec">${recName(who)} bateu o próprio tempo!</p>`:rc.topF?`<p class="newrec">Recorde de pitangas: ${fruits}!</p>`:`<p>Recorde da fase: ${clock(bt[1].t)}, ${recName(bt[0])}</p>`);for(const k of team){const a=((save.sp=save.sp||{})[k]=save.sp[k]||{});a[li]=[...new Set([...(a[li]||[]),...got])]}for(const k of team){const d=save.done[k]=save.done[k]||[];if(!d.includes(li))d.push(li)}const fim=LEVELS[li].fim;if(fim)for(const k of team){const a=save.items[k]=save.items[k]||[];if(!a.includes('h-aus')){a.push('h-aus');(save.wear[k]=save.wear[k]||{}).h='aus'}}const opened=ppl.flatMap((p,n)=>lock0[n].filter(o=>!left(p,o)).map(o=>`${HERO[p].n} abriu ${HERO[o].n}: personagem e fases!`));store();push();
+ const team=[...G.who].map(acct);const who=duo()||G.who.size>1?'g':acct(P[0].k),dt=G.doneT=Math.round(G.doneT*10)/10,rc=save.easy||G.aj?null:record(li,who,dt,fruits),bt=best(li);
+ const recTxt=`<p><b>Tempo ${clock(G.doneT)}</b> e ${fruits} pitangas</p>`+(!rc&&G.aj?`<p class="newrec">Chefe vencido em equipe!</p>${save.easy?'':'<p>Com ajuda no chefe, o tempo não vale recorde.</p>'}`:!rc?'<p>No Fácil, o tempo não vale recorde. Para valer, jogue no Normal.</p>':rc.topT?`<p class="newrec">${rc.first&&Object.keys(save.rec[li]).length==1?'Primeiro recorde da fase!':'Novo recorde da fase!'}<br>${recName(who)}: ${clock(G.doneT)}</p>`:rc.t&&!rc.first?`<p class="newrec">${recName(who)} bateu o próprio tempo!</p>`:rc.topF?`<p class="newrec">Recorde de pitangas: ${fruits}!</p>`:`<p>Recorde da fase: ${clock(bt[1].t)}, ${recName(bt[0])}</p>`);for(const k of team){const a=((save.sp=save.sp||{})[k]=save.sp[k]||{});a[li]=[...new Set([...(a[li]||[]),...got])]}for(const k of team){const d=save.done[k]=save.done[k]||[];if(!d.includes(li))d.push(li)}const fim=LEVELS[li].fim;if(fim)for(const k of team){const a=save.items[k]=save.items[k]||[];if(!a.includes('h-aus')){a.push('h-aus');(save.wear[k]=save.wear[k]||{}).h='aus'}}const opened=ppl.flatMap((p,n)=>lock0[n].filter(o=>!left(p,o)).map(o=>`${HERO[p].n} abriu ${HERO[o].n}: personagem e fases!`));store();push();
  const nx=LEVELS[li].sec?-1:NORM[NORM.indexOf(li)+1]??-1,last=nx<0,sc=recTxt+(save.mode=='solo'?'':`<p>${save.team.map(k=>`${HERO[k].n}: ${score[k].f} pitangas, ${score[k].s} estrelas`).join('<br>')}</p>`);
  overlay(`${fim?`<div id="fam">${Object.keys(HERO).map(k=>`<canvas width="160" height="160" data-k="${k}"></canvas>`).join('')}</div><h2>A família Schmidt venceu a Austrália!</h2><p class="big" style="font-size:22px">Vocês zeraram a aventura!</p><p>Prêmio: o chapéu australiano, já na cabeça.</p>`:`<h2>${G.boss?`${G.boss.d?G.boss.d.n:'Rei Caranguejo'}: vencido!`:'Fase completa!'}</h2>`}<p class="st" style="font-size:36px">${[0,1,2,3,4].map(i=>got.includes(i)?'★':'☆').join('')}</p>${opened.length?`<p class="newrec">${opened.join('<br>')}</p>`:''}${sc}<p>Para a lojinha: ${Object.entries(gain).filter(g=>g[1]).map(([k,v])=>`${HERO[k].n} +${v}`).join(', ')||'nenhuma pitanga desta vez'}</p><button class="go" id="a">${last?'Ver as fases':'Próxima fase'}</button><div class="row"><button class="alt" id="b">Jogar de novo</button><button class="alt" id="s">Lojinha</button><button class="alt" id="c">Outras fases</button></div>`,fim?null:P[0].k);if(fim)for(const c of $('ovc').querySelectorAll('#fam canvas'))portrait(c,c.dataset.k);$('s').onclick=()=>{sh={k:me||P[0].k,s:'u',id:null};shop()};
  $('a').onclick=()=>last||!can(nx)?map():start(nx,true);$('b').onclick=()=>start(li);$('c').onclick=map}
@@ -711,7 +711,7 @@ function setup(){if(!me)return login();if(save.game=='r'&&!rok())save.game='a';G
  $('hsel').textContent=solo&&save.team[0]?bg?BP[CHARS[save.team[0]].pw].d:pg?FPW[save.team[0]]:rg?RV[save.team[0]].n:HERO[save.team[0]].d:save.mode=='duo'&&save.team.length<2?'Toque na segunda pessoa e digite a senha dela.':save.mode=='turn'?'Toque em quem vai jogar, na ordem.':'';
  {const f=M[1]-save.team.length;$('toMap').disabled=f>0;if(f>0)$('toMap').textContent=f==1?'Falta 1 pessoa':`Faltam ${f} pessoas`}
  $('diff').innerHTML=`<button aria-pressed="${save.easy}">Fácil, sem recorde</button><button aria-pressed="${!save.easy}">Normal, vale recorde</button>`;
- [...$('diff').children].forEach((b,i)=>b.onclick=()=>{save.easy=!i;store();setup()});if(bg)bsetup();onUI();if(save.onl)onGo()}
+ [...$('diff').children].forEach((b,i)=>b.onclick=()=>{save.easy=!i;store();setup()});if(bg)bsetup();onUI();if(ON.st=='off')onGo()}
 $('toMap').onclick=()=>{audio();save.game=='r'?rsel():save.game=='p'?fsel():save.game=='b'?bstart():map()};$('back').onclick=setup;
 /* ---------- recordes: melhor tempo e mais pitangas, por fase e por pessoa ("g" = em grupo) ---------- */
 const clock=t=>{const d=Math.round(t*10);return Math.floor(d/600)+':'+String(Math.floor(d/10)%60).padStart(2,'0')+','+d%10};
@@ -794,7 +794,7 @@ $('rjoin').onclick=()=>{const v=$('rcode').value;if(!v.trim())return say('Cole p
 let DB=null,busy=false,again=false,ro=false;
 if(!save.dev){save.dev='a'+Math.random().toString(36).slice(2,12);store()}
 const pack=()=>JSON.parse(JSON.stringify({r4:save.rec,done:save.done,earn:save.earn,items:save.items,paid:save.paid||{},sp:save.sp||{},gem:save.gem||{},sky:save.sky||{},rr:save.rr||{},rs:save.rs||{},rd:save.rd||{},rm:save.rm||{},rx:save.rx||{},fs:save.fs||{},fa:save.fa||{},fb:save.fb||{},rv:2,br:save.br,bv:save.bv||{},b5:save.b5||{}}));
-async function push(){if(!DB||ro)return;if(busy){again=true;return}busy=true;
+async function push(){onSave();if(!DB||ro)return;if(busy){again=true;return}busy=true;
  try{await DB.doc('recordes/'+save.dev).set(pack())}catch(e){if(e?.code=='invalid_argument')ro=true}
  busy=false;if(again){again=false;push()}}
 (async()=>{try{const db=await window.claude?.use?.('db');if(!db)return;let first=true;
@@ -894,10 +894,10 @@ function step(dt){
  camera(dt)}
 /* crocodilo que salta da água e aranha que desce no fio: só dependem do tempo */
 const hazAt=z=>{if(z.off)return{y:99,up:0};if(z.k=='C'){const t=(G.t+z.t)%2.8,u=(t-1.7)/1.1;return{y:u>0?H-1.2-Math.sin(u*Math.PI)*4.1:H-1.35,up:u>0,warn:t>1&&u<=0,u}}return{y:z.y+1.2+Math.sin(G.t*1.7+z.t)*1.9,up:1}};
-function boss(dt,p){const B=G.boss;if(!B)return;
+function boss(dt,p){const B=G.boss;if(!B)return;onBoss(B,dt);
  if(B.dead){B.dead+=dt;if(B.dead>1.1&&B.gate){for(let r=0;r<H;r++)if(G.tiles[r][B.gate]==11){G.tiles[r][B.gate]=0;puff(B.gate+.5,r+.5,'#c98a4b',5,4)}S.brick();B.gate=0;if(G.bq.length){G.boss=G.bq.shift();return}}if(!B.paid&&p){B.paid=1;const n=B.d?B.d.hp?30:10:25;fruits+=n;score[p.k].f+=n;G.msg=[`${B.d?B.d.n:'Rei Caranguejo'}: vencido! +${n} pitangas`,3];hud()}return}if(!p)return;
  if(!B.on){if(p.x>B.x0-(B.d?7.5:10.5)){B.on=1;B.t=0;S.flag();G.msg=[(B.d?B.d.n:'Rei Caranguejo')+'!',2]}return}
- if(B.d){B.t+=dt;B.inv-=dt;mini(dt,p);return}
+ p=onAim(B,p);if(B.d){B.t+=dt;B.inv-=dt;mini(dt,p);return}
  B.t+=dt;B.inv-=dt;const max=B.max,rage=1+(max-B.hp)*.22,fl=H-3;
  if(B.y>=fl){B.y=fl;B.dir=p.x<B.x?-1:1;B.x+=B.dir*1.7*rage*dt;
   B.j=(B.j||0)+dt*rage;if(B.j>3.4){B.j=0;B.vy=-15;B.y-=.01}}
@@ -2141,36 +2141,62 @@ const FBC={apiKey:'AIzaSyDXfePkPV700rACYDsEk3Nuk8nu_sKHkFo',authDomain:'familia-
 async function fbOpen(){const[a,u,d]=await Promise.all(['app','auth','database'].map(n=>import('https://www.gstatic.com/firebasejs/13.5.1/firebase-'+n+'.js'))),app=a.getApps()[0]||a.initializeApp(FBC);await u.signInAnonymously(u.getAuth(app));const db=d.getDatabase(app),r=p=>d.ref(db,p),no=()=>{};
  return{set:(p,v)=>d.set(r(p),v).catch(no),del:p=>d.remove(r(p)).catch(no),now:()=>d.serverTimestamp(),bye:p=>d.onDisconnect(r(p)).remove().catch(no),conn:f=>d.onValue(r('.info/connected'),s=>f(!!s.val())),stop:()=>d.goOffline(db),go:()=>d.goOnline(db),
   on:(p,f,bad)=>{const q=r(p),g=s=>f(s.key,s.val()),U=[d.onChildAdded(q,g,bad),d.onChildChanged(q,g,no),d.onChildRemoved(q,s=>f(s.key,null),no)];return()=>U.forEach(z=>z())}}}
-const ON={st:'off',db:null,up:false,q:{},f:{},lv:-1,un:null,unq:null,key:'',t:0,n:0,em:'',es:0,me:null,heal:-99,healN:0,ui:''};
+const ON={st:'off',db:null,up:false,q:{},f:{},lv:-1,un:null,unq:null,und:null,key:'',t:0,n:0,em:'',es:0,me:null,ui:'',ld:'',got:0};
 const onP=p=>'salas/'+save.sala+'/'+p,onNow=()=>performance.now();
-async function onGo(){if(!save.sala||!save.onl||ON.st=='wait'||ON.st=='on')return;ON.st='wait';onUI();
- try{if(!ON.db){ON.db=await Promise.race([fbOpen(),new Promise((_,n)=>setTimeout(()=>n(0),2e4))]);ON.db.conn(v=>{ON.up=v;ON.key='';if(!v)ON.f={};ON.lv=-1;ON.un?.();ON.un=null;onUI()})}else ON.db.go();
-  if(!save.onl){ON.st='on';onStop();return}
-  ON.st='on';ON.q={};ON.unq?.();ON.unq=ON.db.on(onP('q'),(d,v)=>{if(d==save.dev)return;if(v&&/^p[1-4]$/.test(v.k)&&/^[abprm]$/.test(v.g)&&(v.l==-1||LEVELS[v.l])&&Date.now()-v.t<108e5)ON.q[d]={k:v.k,g:v.g,l:v.l};else delete ON.q[d];onUI()},()=>{ON.st='err';onUI()})}
+/* a ligação serve para o progresso, sempre; aparecer para os outros só com "Jogar junto" ligado */
+async function onGo(){if(!save.sala||ON.st=='wait')return;if(ON.st=='on'){onSee();return}ON.st='wait';onUI();
+ try{ON.db=await Promise.race([fbOpen(),new Promise((_,n)=>setTimeout(()=>n(0),2e4))]);
+  try{if(!localStorage.getItem('nossa-turma-antes'))localStorage.setItem('nossa-turma-antes',JSON.stringify(save))}catch(e){}
+  ON.st='on';ON.db.conn(v=>{ON.up=v;ON.key='';if(!v)ON.f={};ON.lv=-1;ON.un?.();ON.un=null;if(v)onSave();onUI()});
+  ON.und=ON.db.on(onP('d'),onLoad,()=>{ON.st='err';onUI()});onSee()}
  catch(e){ON.st='err'}onUI()}
-function onStop(){if(ON.db&&ON.st=='on'){ON.db.del(onP('q/'+save.dev));if(ON.lv>=0)ON.db.del(onP(`f/${ON.lv}/${save.dev}`));ON.un?.();ON.unq?.();ON.un=ON.unq=null;ON.db.stop()}Object.assign(ON,{st:'off',up:false,q:{},f:{},lv:-1,key:''});onUI()}
+function onSee(){if(ON.st!='on')return;if(save.onl&&!ON.unq){ON.q={};ON.key='';ON.unq=ON.db.on(onP('q'),(d,v)=>{if(d==save.dev)return;if(v&&/^p[1-4]$/.test(v.k)&&/^[abprm]$/.test(v.g)&&(v.l==-1||LEVELS[v.l])&&Date.now()-v.t<108e5)ON.q[d]={k:v.k,g:v.g,l:v.l};else delete ON.q[d];onUI()},()=>{})}
+ if(!save.onl&&ON.unq){ON.unq();ON.unq=null;ON.q={}}onUI()}
+/* progresso: cada aparelho guarda a sua folha e soma o que lê nas dos outros; nada é apagado e senha nenhuma sai daqui */
+function onSave(){if(ON.st!='on'||!ON.up)return;const t=JSON.stringify(pack());if(t==ON.ld||t.length>99e3||!Object.keys(save.done).length&&!Object.keys(save.earn).length)return;ON.ld=t;ON.db.set(onP('d/'+save.dev),t)}
+let onLt=0;
+function onLoad(d,v){if(d==save.dev||typeof v!='string'||v.length>1e5)return;let n=0;try{const o=JSON.parse(v);n=merge(o.r4)+mergeMore(o)}catch(e){return}ON.got=1;if(!n)return;store();clearTimeout(onLt);onLt=setTimeout(()=>{if(scr=='setup'&&me)setup();if(scr=='map')map();if(scr=='rec')records(ri);if(scr=='shop')shop()},150)}
 addEventListener('online',()=>{if(ON.st=='err'){ON.st='off';onGo()}});
 /* quem está agora na mesma fase e no mesmo mundo */
 const onScene=()=>G.sky?'c'+G.sky:G.L.bug?'b':'m',onHere=()=>Object.values(ON.f).filter(o=>onNow()-o.at<8e3);
-const onMsg=pa=>`${ON.n=(ON.n+1)%1e4}|${onScene()}|${pa}|${ON.em}|`+P.slice(0,2).map(p=>{const w=save.wear[p.k]||{};return[acct(p.k),p.k,p.x.toFixed(2),p.y.toFixed(2),p.dir>0?1:0,p.gnd||p.ride?1:0,Math.abs(p.vx)>.6?1:0,w.h||'',w.c||''].join()}).join(';');
+const onMsg=pa=>`${ON.n=(ON.n+1)%1e4}|${onScene()}|${pa}|${ON.em}|`+P.slice(0,2).map(p=>{const w=save.wear[p.k]||{};return[acct(p.k),p.k,p.x.toFixed(2),p.y.toFixed(2),p.dir>0?1:0,p.gnd||p.ride?1:0,Math.abs(p.vx)>.6?1:0,w.h||'',w.c||''].join()}).join(';')+'|'+onBmsg();
 const ONR=/^(p[1-4]),(p[1-4]),(-?\d{1,4}\.\d\d),(-?\d{1,4}\.\d\d),([01]),([01]),([01]),([a-z]{0,12}),([a-z]{0,12})$/;
-function onGet(d,v){if(d==save.dev)return;if(typeof v!='string'){delete ON.f[d];return}const[n,z,pa,em,s]=v.split('|'),old=ON.f[d],pl=[];
+function onGet(d,v){if(d==save.dev)return;if(typeof v!='string'){delete ON.f[d];return}const[n,z,pa,em,s,bs]=v.split('|'),old=ON.f[d],pl=[];
  for(const t of(s||'').split(';')){const m=ONR.exec(t);if(!m)continue;const q={w:m[1],k:m[2],tx:+m[3],ty:+m[4],d:+m[5]?1:-1,g:+m[6],r:+m[7],h:m[8],c:m[9],an:0},o=old?.z==z&&old.pl[pl.length];if(o&&Math.hypot(o.x-q.tx,o.y-q.ty)<5){q.x=o.x;q.y=o.y;q.an=o.an}else{q.x=q.tx;q.y=q.ty}pl.push(q);if(pl.length>1)break}
  if(!pl.length){delete ON.f[d];return}
- const o=ON.f[d]={z,pa:pa=='1',pl,at:onNow(),e:em,em:old?.em};
+ const o=ON.f[d]={z,pa:pa=='1',pl,at:onNow(),e:em,em:old?.em,b:onBget(bs)};
  if(!old){S.flag();if(scr=='play')G.msg=[HERO[pl[0].w].n+' chegou na fase!',2.5]}
  else if(em&&em!=old.e&&/^[cr]\d+$/.test(em)){o.em=[em[0],2.6];em[0]=='c'?S.heart():S.fruit();if(em[0]=='c'&&scr=='play'&&z==onScene())onHeal(pl[0])}}
 /* coração mandado de perto devolve um coração: no Fácil, a cada 15 segundos; no Normal, uma vez por fase */
 function onHeal(q){const p=P[0];if(!p||p.gone||winT||deadT||Math.hypot(p.x-q.tx,p.y-q.ty)>4||p.hp>=maxHp(p.k)||G.t-(G.hl??-99)<(save.easy?15:1e9))return;G.hl=G.t;p.hp++;puff(p.x,p.y-.6,'#ff4d6d',12);G.msg=[HERO[q.w].n+' deu um coração para você!',2.5];hud()}
+/* chefe dividido: a vida cai com o acerto de qualquer um. Quem tem o menor código de aparelho conduz o chefe; os outros acompanham */
+const onBmsg=()=>{const B=G.boss;if(!B||!B.on&&!B.oth)return'';G.rn=G.rn||Math.floor(Math.random()*900+100);return[G.bq.length,B.dead?2:B.on?1:0,G.rn,B.my||0,B.max,B.x.toFixed(2),B.y.toFixed(2),(B.vy||0).toFixed(1),B.st||0,(B.d?B.tm:B.j||0).toFixed(2),B.dir>0?1:-1].join()};
+const onBget=t=>{const a=String(t||'').split(',').map(Number);return a.length==11&&a.every(Number.isFinite)?{ix:a[0],on:a[1],rn:a[2],my:Math.min(20,a[3]),max:a[4],x:a[5],y:a[6],vy:a[7],st:a[8],tm:a[9],dir:a[10]>0?1:-1}:null};
+function onBoss(B,dt){if(B.lh==null)B.lh=B.hp;if(B.hp<B.lh){B.my=(B.my||0)+B.lh-B.hp;B.lh=B.hp}if(B.dead||!ON.up)return;
+ const ix=G.bq.length;let host=save.dev,Z=null;
+ for(const d in ON.f){const o=ON.f[d],b=o.b;if(!b||o.z!='m'||onNow()-o.at>8e3)continue;const id=d+b.rn,was=B.oth&&id in B.oth;
+  if(was&&(b.ix==ix&&b.on==2||b.ix<ix)){G.aj=1;B.hp=B.lh=0;B.dead=.01;G.shots=[];S.win();return}
+  if(b.ix!=ix||!b.on||b.on==2||!B.on&&!was)continue;
+  if(!was){(B.oth=B.oth||{})[id]=0;G.msg=[`${HERO[o.pl[0].w].n} e você contra ${B.d?B.d.n:'Rei Caranguejo'}!`,2.5];S.flag();if(b.max<B.max){B.hp=B.lh=Math.max(1,B.hp-B.max+b.max);B.max=b.max}}
+  const n=b.my-B.oth[id];if(n>0){B.oth[id]=b.my;G.aj=1;B.hp=B.lh=Math.max(1,B.hp-n);B.inv=Math.max(B.inv,B.d?2.4:1.6);S.stomp();puff(B.x,B.y-1.5,'#ffc928',12,6)}
+  if(b.on==1&&!o.pa&&d<host){host=d;Z=o}}
+ if(!Z||!B.on){B.pst=null;return}
+ /* acompanha: os golpes nascem aqui mesmo; só corrige o lugar e o relógio quando se afastam */
+ const b=Z.b,T=B.d?B.tm:B.j||0;B.lk=Math.max(0,(B.lk||0)-dt);if(B.pst!=null&&(B.pst!=B.st||T>B.ptm+.3))B.lk=.35;B.pst=B.st;B.ptm=T;
+ if(B.at==Z.at)return;const el=Math.min(.5,(Z.at-(B.at||Z.at))/1e3);B.at=Z.at;B.x+=(b.x-B.x)*(Math.abs(b.x-B.x)>4?1:.35);B.dir=b.dir;const fl=H-3,sky=b.y<fl-.2;if(sky==(B.y<fl-.2)){if(sky)B.y+=(b.y-B.y)*.35;B.ym=0}else if((B.ym=(B.ym||0)+el)>.5){B.y=b.y;B.vy=b.vy;B.ym=0}
+ if(B.d){if(B.st!=b.st){B.sm=(B.sm||0)+el;if(B.sm>.6||!(B.lk>0)&&B.tm>.35){B.st=b.st;B.tm=b.tm;B.sm=0}}else{B.sm=0;if(!(B.lk>0)&&B.tm>.35&&b.tm>.1&&Math.abs(B.tm-b.tm)>.35)B.tm=b.tm}}
+ else if(!(B.lk>0)&&B.j>.35&&B.j<3&&b.tm>.35&&Math.abs(B.j-b.tm)>.35)B.j=b.tm;B.pst=B.st;B.ptm=B.d?B.tm:B.j||0}
+/* o chefe vai atrás de quem estiver mais perto */
+function onAim(B,p){let m=Math.abs(p.x-B.x),r=p;if(B.oth)for(const o of onHere())if(o.z=='m'&&!o.pa&&o.b?.on==1&&o.b.ix==G.bq.length){const q=o.pl[0],d=Math.abs(q.tx-B.x);if(d<m-.8){m=d;r={x:q.tx,y:q.ty,k:p.k}}}return r}
 function onEmote(k){if(scr!='play'||onNow()-(ON.et||0)<700)return;ON.et=onNow();ON.em=k+(ON.es=(ON.es+1)%1e6);ON.me=[k,2.6];ON.t=9;k=='c'?S.heart():S.fruit()}
 /* volta até quem ficou para trás; nunca leva para a frente, para ninguém pular pedaço da fase */
 const onBack=()=>{const p=P[0],z=onScene();if(!p||p.gone||p.climb||winT||deadT||duo()||z!='m'||G.boss?.on&&!G.boss.dead)return null;return onHere().filter(o=>o.z==z&&!o.pa).map(o=>o.pl[0]).filter(q=>q.g&&q.tx<p.x-13).sort((a,b)=>b.tx-a.tx)[0]||null};
 function onJoin(){const q=onBack(),p=P[0];if(!q)return;puff(p.x,p.y-.5,'#fff',10);Object.assign(p,{x:q.tx,y:q.ty-1.2,vx:0,vy:0,ride:null,inv:2,gnd:0});cam.x=p.x-VW*.4;S.spring();puff(p.x,p.y,'#ffc928',12)}
-function onTick(d,force){if(ON.me&&(ON.me[1]-=d)<=0)ON.me=null;for(const k in ON.f){const o=ON.f[k];if(o.em&&(o.em[1]-=d)<=0)o.em=null;const e=1-Math.exp(-d*11);for(const q of o.pl){const a=q.x;q.x+=(q.tx-q.x)*e;q.y+=(q.ty-q.y)*e;q.an+=Math.abs(q.x-a)}}
+function onTick(d,force){if(ON.me&&(ON.me[1]-=d)<=0)ON.me=null;const vis=me&&save.onl;for(const k in ON.f){const o=ON.f[k];if(o.em&&(o.em[1]-=d)<=0)o.em=null;const e=1-Math.exp(-d*11);for(const q of o.pl){const a=q.x;q.x+=(q.tx-q.x)*e;q.y+=(q.ty-q.y)*e;q.an+=Math.abs(q.x-a)}}
  onButs();if(ON.st!='on'||!ON.up)return;
- const pl=scr=='play'||scr=='bplay'||scr=='rplay'||scr=='fplay',g=pl||paused?GM:'m',l=g=='a'?li:-1,key=me?me+g+l:'-';
- if(key!=ON.key){ON.key=key;const a=onP('q/'+save.dev);if(me){ON.db.bye(a);ON.db.set(a,{k:me,g,l,t:ON.db.now()})}else ON.db.del(a)}
- const lv=me?l:-1;if(lv!=ON.lv){if(ON.lv>=0){ON.un?.();ON.un=null;ON.db.del(onP(`f/${ON.lv}/${save.dev}`))}ON.lv=lv;ON.f={};ON.t=9;ON.em='';if(lv>=0){ON.db.bye(onP(`f/${lv}/${save.dev}`));ON.un=ON.db.on(onP('f/'+lv),onGet,()=>{})}}
+ const pl=scr=='play'||scr=='bplay'||scr=='rplay'||scr=='fplay',g=pl||paused?GM:'m',l=g=='a'?li:-1,key=vis?me+g+l:'-';
+ if(key!=ON.key){ON.key=key;const a=onP('q/'+save.dev);if(vis){ON.db.bye(a);ON.db.set(a,{k:me,g,l,t:ON.db.now()})}else ON.db.del(a)}
+ const lv=vis?l:-1;if(lv!=ON.lv){if(ON.lv>=0){ON.un?.();ON.un=null;ON.db.del(onP(`f/${ON.lv}/${save.dev}`))}ON.lv=lv;ON.f={};ON.t=9;ON.em='';if(lv>=0){ON.db.bye(onP(`f/${lv}/${save.dev}`));ON.un=ON.db.on(onP('f/'+lv),onGet,()=>{})}}
  if(lv<0||!P.length)return;ON.t+=d;const pa=scr!='play';if(force||pa!=ON.pa||ON.t>(scr=='play'&&onHere().length?.12:2.5)){ON.t=0;ON.pa=pa;ON.db.set(onP(`f/${lv}/${save.dev}`),onMsg(scr=='play'?0:1))}}
 document.addEventListener('visibilitychange',()=>onTick(0,document.hidden));
 /* botões de coração, risada e voltar, só quando há alguém junto */
@@ -2189,10 +2215,11 @@ function onArrow(){if(winT||scr!='play')return;const z=onScene();let n=0;for(con
 const ONG={b:'no Empilha',p:'na Pescaria',r:'na Rota 290',m:'no menu'};
 function onRows(){return Object.values(ON.q).map(v=>`<li><canvas width="90" height="90" data-k="${v.k}"></canvas><span><b>${HERO[v.k].n}</b> ${v.g=='a'?`na fase ${lnum(v.l)}, ${LEVELS[v.l].n}`:ONG[v.g]}${v.g=='a'&&!can(v.l)?'<small>Ainda fechada para você: dá para ir junto, mas não conta como vencida.</small>':''}</span>${v.g=='a'?`<button data-l="${v.l}">Ir junto</button>`:''}</li>`).join('')}
 function onBind(el){for(const c of el.querySelectorAll('canvas'))portrait(c,c.dataset.k);for(const b of el.querySelectorAll('[data-l]'))b.onclick=()=>{audio();save.game='a';if(save.team.length<MODES[save.mode][1]){save.mode='solo';save.team=[me]}store();start(+b.dataset.l)}}
-function onUI(){const L=$('onl'),M=$('onm');if(scr=='setup'&&me){const on=ON.st=='on',f=Object.keys(ON.q).length,rows=on&&ON.up?onRows():'';
-  L.innerHTML=`<div class="t"><span>${save.onl&&on?ON.up?f?'<b>Jogar junto ligado</b>':'<b>Jogar junto ligado.</b> Ninguém mais entrou ainda.':'<b>Jogar junto:</b> esperando a internet…':ON.st=='wait'?'<b>Jogar junto:</b> ligando…':save.onl&&ON.st=='err'?window.claude?'<b>Jogar junto</b> só funciona no app instalado, não aqui.':'<b>Jogar junto:</b> não consegui ligar.':'<b>Jogar junto,</b> cada um no seu aparelho'}</span><button>${ON.st=='err'&&save.onl?'Tentar':save.onl?'Desligar':'Ligar'}</button></div>${rows?`<ul>${rows}</ul>`:''}`;
-  L.querySelector('.t button').onclick=()=>{audio();if(ON.st=='err'&&save.onl){ON.st='off';onGo();return}if(save.onl){save.onl=false;store();onStop();return}const go=()=>{save.onl=true;store();setup();onGo()};save.sala?go():askPin('m',go,setup,'fam')};onBind(L)}
- if(scr=='map'){const r=ON.st=='on'&&ON.up?onRows():'';M.innerHTML=r?`<ul>${r}</ul>`:'';onBind(M)}}
+function onUI(){const L=$('onl'),M=$('onm');if(scr=='setup'&&me){const on=ON.st=='on',f=Object.keys(ON.q).length,rows=on&&ON.up&&save.onl?onRows():'';
+  const e=ON.st=='err',L1=!save.sala?window.claude?'<b>Ligar os aparelhos</b> só funciona no app instalado, não aqui.':'<b>Ligar os aparelhos da família:</b> progresso igual em todos e, se quiser, jogar junto.':e?window.claude?'<b>Jogar junto</b> só funciona no app instalado, não aqui.':'<b>Sem ligação agora.</b> O progresso fica guardado aqui e vai depois.':save.onl?on&&ON.up?f?'<b>Jogar junto ligado</b>':'<b>Jogar junto ligado.</b> Ninguém mais entrou ainda.':'<b>Jogar junto:</b> esperando a internet…':'<b>Jogar junto desligado:</b> os outros não veem você.';
+  L.innerHTML=`<div class="t"><span>${L1}${on&&ON.up?'<small>Progresso igual em todos os aparelhos.</small>':''}</span><button>${e&&save.sala?'Tentar':save.sala&&save.onl?'Desligar':'Ligar'}</button></div>${rows?`<ul>${rows}</ul>`:''}`;
+  L.querySelector('.t button').onclick=()=>{audio();if(e&&save.sala){ON.st='off';onGo();return}if(save.sala){save.onl=!save.onl;store();onGo();onUI();return}askPin('m',()=>{save.onl=true;store();setup();onGo()},setup,'fam')};onBind(L)}
+ if(scr=='map'){const r=ON.st=='on'&&ON.up&&save.onl?onRows():'';M.innerHTML=r?`<ul>${r}</ul>`:'';onBind(M)}}
 /* ---------- laço ---------- */
 let lt=0,acc=0;
 function frame(n){const d=Math.min(.1,(n-lt)/1000||0);lt=n;reng();
@@ -2239,7 +2266,7 @@ addEventListener('blur',()=>{ptr.clear();press();for(const k of keys)k.l=k.r=k.j
 document.addEventListener('visibilitychange',()=>{if(document.hidden){hidAt=Date.now();pause()}else if(MST&&Date.now()-hidAt>12e4){if(GM=='b'&&B)B.pl.forEach(bbank);paused=false;login()}});addEventListener('pagehide',()=>{if(GM=='b'&&B)B.pl.forEach(bbank)});
 /* ---------- início ---------- */
 window.claude?.hot?.snapshot?.(()=>({scr:GM!='a'?'setup':scr,li,turn}));
-function boot(d){turn=d?.turn||0;setup();requestAnimationFrame(frame)}
+function boot(d){turn=d?.turn||0;setup();onGo();requestAnimationFrame(frame)}
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
 </script><script>if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </body></html>
