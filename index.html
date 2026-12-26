@@ -720,7 +720,7 @@ const acct=k=>me&&save.mode=='solo'?me:k;
 const NEED=[3,6,9],count=k=>LEVELS.filter((L,i)=>did(k,i)).length,others=k=>Object.keys(HERO).filter(q=>q!=k);
 /* k já abriu o? cada um abre o primeiro com 3 fases, o segundo com 6 e o terceiro com 9 */
 const left=(k,o)=>k==o||FREE?0:Math.max(0,NEED[others(k).indexOf(o)]-count(k));
-function login(){coOut();me=null;FREE=MST=false;inn.clear();GM='a';show('who');const M0=!!save.pin.m;$('mst').textContent=M0?'Entrar com a senha mestra':'Sou o Diego';$('mst').className='alt';$('wn').textContent='Cada um entra só com a própria senha. Quem está trancado precisa do Diego para abrir.';$('wl').innerHTML=Object.entries(HERO).map(([k,h])=>`<div class="hc" data-k="${k}"><button><canvas width="240" height="240"></canvas><span class="big">${h.n}</span>${save.pin[k]?'Entrar':save.lib&&(KID(k)||k==save.lib)&&k!='p4'?'Criar senha':'Trancado'}</button></div>`).join('');
+function login(){coOut();me=null;FREE=MST=false;inn.clear();GM='a';show('who');const M0=!!save.pin.m;$('mst').textContent=M0?'Entrar com a senha mestra':'Sou o Diego';$('mst').className='alt';$('wn').textContent='Cada um entra só com a própria senha. Quem está trancado precisa do Diego para abrir.';$('wl').innerHTML=Object.entries(HERO).map(([k,h])=>`<div class="hc" data-k="${k}"><button><canvas width="240" height="240"></canvas><span class="big">${h.n}</span>${save.pin[k]?'Entrar':k==save.lib&&k!='p4'?'Criar senha':'Trancado'}</button></div>`).join('');
  for(const b of $('wl').children){const k=b.dataset.k;portrait(b.querySelector('canvas'),k);b.firstChild.onclick=()=>{audio();const go=n=>askPin(k,()=>{me=k;inn.add(k);save.mode='solo';save.team=[k];store();setup()},login,n==1?'new':undefined);!save.pin[k]&&!save.pin.m&&!save.sala&&k!='p4'&&!window.claude?onPede(k,go,login):go()}}}
 /* código da família: só quem o tem prepara um aparelho; aqui fica apenas o resumo embaralhado dele */
 const FAMH='0f125bc73dd6fe901cf91054339540251cc1b2b7e3735838a6521c0b6c639c87';
@@ -729,7 +729,7 @@ async function isFam(t){try{const e=new TextEncoder(),k=await crypto.subtle.impo
 /* pede a mestra, se este aparelho tiver; se não, o código da família */
 const adult=(k,ok,back)=>askPin(k,ok,back,save.pin.m?'adult':'fam');
 let PN=null,bad=0,lockT=0;
-function askPin(k,ok,back,mode){mode=mode||(save.pin[k]?'enter':save.lib&&k!='p4'&&k!='m'&&(KID(k)||k==save.lib)?'new':save.pin.m?'adult':'fam');PN={k,ok,back,mode,t:'',a:'',n:mode=='fam'?10:4};show('pin');portrait($('pc'),k=='m'?'p4':k);$('pf').hidden=mode!='enter'&&mode!='adult';$('pd').className=mode=='fam'?'fam':'';$('pcol').hidden=mode!='fam';$('pin10').value='';
+function askPin(k,ok,back,mode){mode=mode||(save.pin[k]?'enter':k==save.lib&&k!='p4'?'new':save.pin.m?'adult':'fam');PN={k,ok,back,mode,t:'',a:'',n:mode=='fam'?10:4};show('pin');portrait($('pc'),k=='m'?'p4':k);$('pf').hidden=mode!='enter'&&mode!='adult';$('pd').className=mode=='fam'?'fam':'';$('pcol').hidden=mode!='fam';$('pin10').value='';
  $('pt').textContent=mode=='fam'?'Código da família':mode=='adult'?'Senha mestra':(mode=='enter'?'Senha ':'Nova senha ')+(k=='m'?'mestra':'de '+HERO[k].n);
  $('pm').textContent=mode=='enter'?'Digite os 4 números.':mode=='fam'?'Só o Diego tem este código. Digite ou cole os 10 números.':mode=='adult'?`Digite a senha mestra para ${save.pin[k]?'trocar':'criar'} a de ${HERO[k].n}.`:'Escolha 4 números fáceis de lembrar. Não use senha de banco nem de celular.';dots()}
 const dots=()=>$('pd').innerHTML=[...Array(PN.n).keys()].map(i=>`<i class="${i<PN.t.length?'f':''}"></i>`).join('');
@@ -758,7 +758,7 @@ function panel(msg=''){MST=true;show('adm');$('al').innerHTML=Object.entries(HER
 $('ao').onclick=()=>{FREE=!FREE;panel()};$('an').onclick=()=>askPin('m',()=>panel('Senha mestra guardada neste aparelho.'),()=>panel(),'new');$('ab').onclick=login;
 addEventListener('keydown',e=>{if(scr=='pin'&&e.target.id!='pin10'){if(/^\d$/.test(e.key))pkey(e.key);if(e.key=='Backspace')pkey('<')}});
 for(const i of['map','shop','rec','brec','adm'])$(i).firstElementChild.insertAdjacentHTML('afterbegin',HB());document.addEventListener('click',e=>{if(e.target.closest?.('.hm'))goHome()});
-$('out').onclick=login;$('npin').onclick=()=>askPin(me,setup,setup,'new');
+$('out').onclick=login;$('npin').onclick=()=>{const n=()=>askPin(me,setup,setup,'new');if(!save.pin[me])return n();askPin(me,n,setup,'enter');$('pt').textContent='Trocar a senha';$('pm').textContent='Primeiro digite a senha atual.'};
 /* Rota 290: aberta para todos, uma fase por vez; Diego testa com tudo aberto */
 const rok=()=>!!me,rpass=(k,i)=>(save.rd?.[k]||[]).includes(i)||Array.isArray(save.rs?.[k]?.[i]),rcan=i=>{const n=ROR.indexOf(i);return me=='p4'||FREE||n<1||rpass(me,ROR[n-1])},rall=()=>me=='p4'||FREE||ROR.every(i=>rpass(me,i));
 function setup(){coOut();if(!me)return login();if(save.game=='r'&&!rok())save.game='a';GM='a';show('setup');$('hello').innerHTML=`Olá, <b>${HERO[me].n}</b>! ${count(me)} de ${LEVELS.length} fases da Aventura.`;const bg=save.game=='b',pg=save.game=='p',rg=rok()&&save.game=='r';if(rg&&save.mode!='solo'){save.mode='solo';save.team=[me]}
@@ -824,6 +824,7 @@ if(!save.v5){save.v5=1;const r=save.rec;save.rec={};oldRec(r);store()}
 {const c={};merge(save.rec,c);save.rec=c}
 /* o antigo "abrir tudo" ficava ligado no aparelho: fecha de novo e deixa só o que a família passou de verdade */
 if(!save.v9){save.v9=1;save.pin={};store()}
+if(!save.v11){save.v11=1;if(save.lib)for(const k in save.pin)if(k!=save.lib&&k!='m')delete save.pin[k];store()}
 if(!save.v7){save.v7=1;delete save.free}
 /* recomeço pedido pela família: Joaquim e Theodora passam as fases de novo; pitangas, compras e tempos ficam */
 if(!save.v10){save.v10=1;save.sp={};for(const k of['p3','p4']){const d=save.done[k]=save.done[k]||[];for(const i in save.rec)if(save.rec[i][k]&&!d.includes(+i))d.push(+i);const a=save.sp[k]={};for(const i of d)if(save.stars[i])a[i]=[...save.stars[i]]}save.done.p1=[];save.done.p2=[];save.stars={};delete save.open;store()}
