@@ -53,7 +53,7 @@ canvas{display:block}
 #sv{display:grid;gap:10px}#sv>p{font-size:22px}#sv .st{font-size:14px;letter-spacing:0}
 #sv .lock{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center;background:#e3d2a2;border-radius:16px;padding:6px 12px;text-align:left;font-size:15px}#sv .lock canvas{width:52px;height:52px;filter:grayscale(1) brightness(.8)}
 #al{list-style:none;margin:0;padding:0;display:grid;gap:8px}#al li{display:grid;grid-template-columns:50px minmax(0,1fr) minmax(0,1fr);gap:6px 8px;align-items:center;background:#bfe6f5;border-radius:16px;padding:6px 8px}#al canvas{width:50px;height:50px}#al canvas{grid-row:span 2}#al li>span{grid-column:span 2;display:flex;justify-content:space-between;align-items:baseline;gap:8px}#al .big{font-size:20px}#al small{display:block;font-size:13px}#al button{min-height:44px;border-radius:12px;background:var(--ink);color:#fff;font-weight:900;font-size:14px;padding:4px 10px}#al button+button{background:var(--red)}
-#st{display:grid!important;grid-auto-flow:row!important;grid-template-columns:repeat(6,1fr)!important;gap:4px}#st button{grid-column:span 2;min-width:0}#st button:nth-child(-n+2){grid-column:span 3}.card{position:relative}.hm{position:absolute;left:12px;top:12px;width:48px;height:48px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;z-index:2}.hm svg{width:26px;fill:currentColor;pointer-events:none}.card:has(>.hm) h2{padding:4px 50px 0}
+#st{display:grid!important;grid-auto-flow:row!important;grid-template-columns:repeat(6,1fr)!important;gap:4px}#st button{grid-column:span 2;min-width:0}#st button:nth-child(-n+2){grid-column:span 3}#pd.fam{gap:6px}#pd.fam i{width:17px;height:17px}.card{position:relative}.hm{position:absolute;left:12px;top:12px;width:48px;height:48px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;z-index:2}.hm svg{width:26px;fill:currentColor;pointer-events:none}.card:has(>.hm) h2{padding:4px 50px 0}
 #pc{width:104px;height:104px;margin:-4px auto -8px}#pd{display:flex;justify-content:center;gap:14px}#pd i{width:22px;height:22px;border-radius:50%;border:4px solid var(--ink)}#pd i.f{background:var(--red)}
 #pk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#pk button{min-height:58px;border-radius:16px;background:#bfe6f5;font:400 28px "Lilita One",sans-serif}#pk button:active{background:var(--sun)}
 .hc.lk canvas{filter:grayscale(1) brightness(.75)}.hc.lk{background:#e3d2a2}#hello{text-align:center;font-size:19px;margin:-4px 0}#hello:empty{display:none}
@@ -78,7 +78,7 @@ canvas{display:block}
 </style>
 <div id="hud" hidden></div>
 <section id="who" class="pg" hidden><div class="card"><h1>Família Schmidt</h1><h2>Quem é você?</h2><div class="heroes" id="wl"></div><p id="wn" role="status" style="font-size:14px"></p><button class="alt" id="mst"></button></div></section>
-<section id="adm" class="pg" hidden><div class="card"><h2>Painel da senha mestra</h2><ol id="al"></ol><button class="alt" id="ao"></button><p id="am" role="status" style="font-size:14px"></p><button class="alt" id="an">Trocar a senha mestra</button><button class="go" id="ab">Sair do painel</button></div></section>
+<section id="adm" class="pg" hidden><div class="card"><h2>Painel do adulto</h2><ol id="al"></ol><button class="alt" id="ao"></button><p id="am" role="status" style="font-size:14px"></p><button class="alt" id="an">Trocar a senha mestra</button><button class="go" id="ab">Sair do painel</button></div></section>
 <section id="pin" class="pg" hidden><div class="card" style="width:min(400px,100%)"><canvas id="pc" width="220" height="220"></canvas><h2 id="pt"></h2><p id="pm" role="status"></p><div id="pd" aria-hidden="true"></div><div id="pk"></div><div class="row"><button class="alt" id="pb">Voltar</button><button class="alt" id="pf">Esqueci a senha</button></div></div></section>
 <section id="setup" class="pg"><div class="card">
 <h1>Família Schmidt</h1>
@@ -461,17 +461,23 @@ const acct=k=>me&&save.mode=='solo'?me:k;
 const NEED=[3,6,9],count=k=>LEVELS.filter((L,i)=>did(k,i)).length,others=k=>Object.keys(HERO).filter(q=>q!=k);
 /* k já abriu o? cada um abre o primeiro com 3 fases, o segundo com 6 e o terceiro com 9 */
 const left=(k,o)=>k==o||FREE?0:Math.max(0,NEED[others(k).indexOf(o)]-count(k));
-function login(){me=null;FREE=MST=false;inn.clear();GM='a';show('who');const M0=!!save.pin.m;$('mst').textContent=M0?'Entrar com a senha mestra':'Sou adulto: criar a senha mestra';$('mst').className=M0?'alt':'go';$('wn').textContent=M0?'Cada um entra só com a própria senha. Quem ainda não tem pede para um adulto criar.':'Este aparelho está trancado. Um adulto cria a senha mestra e depois a senha de cada um.';$('wl').innerHTML=Object.entries(HERO).map(([k,h])=>`<div class="hc" data-k="${k}"><button><canvas width="240" height="240"></canvas><span class="big">${h.n}</span>${save.pin[k]&&M0?'Entrar':'Trancado'}</button></div>`).join('');
- for(const b of $('wl').children){const k=b.dataset.k;portrait(b.querySelector('canvas'),k);b.firstChild.disabled=!M0;b.firstChild.onclick=()=>{audio();askPin(k,()=>{me=k;inn.add(k);save.mode='solo';save.team=[k];store();setup()},login)}}}
+function login(){me=null;FREE=MST=false;inn.clear();GM='a';show('who');const M0=!!save.pin.m;$('mst').textContent=M0?'Entrar com a senha mestra':'Sou o Diego';$('mst').className='alt';$('wn').textContent='Cada um entra só com a própria senha. Quem está trancado precisa do Diego para abrir.';$('wl').innerHTML=Object.entries(HERO).map(([k,h])=>`<div class="hc" data-k="${k}"><button><canvas width="240" height="240"></canvas><span class="big">${h.n}</span>${save.pin[k]?'Entrar':'Trancado'}</button></div>`).join('');
+ for(const b of $('wl').children){const k=b.dataset.k;portrait(b.querySelector('canvas'),k);b.firstChild.onclick=()=>{audio();askPin(k,()=>{me=k;inn.add(k);save.mode='solo';save.team=[k];store();setup()},login)}}}
+/* código da família: só quem o tem prepara um aparelho; aqui fica apenas o resumo embaralhado dele */
+const FAMH='0f125bc73dd6fe901cf91054339540251cc1b2b7e3735838a6521c0b6c639c87';
+async function isFam(t){try{const e=new TextEncoder(),k=await crypto.subtle.importKey('raw',e.encode(t),'PBKDF2',false,['deriveBits']),b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:e.encode('familia-schmidt-2026'),iterations:4e5},k,256);return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')==FAMH}catch(e){return false}}
+/* pede a mestra, se este aparelho tiver; se não, o código da família */
+const adult=(k,ok,back)=>askPin(k,ok,back,save.pin.m?'adult':'fam');
 let PN=null,bad=0,lockT=0;
-function askPin(k,ok,back,mode){mode=mode||(save.pin[k]?'enter':'adult');PN={k,ok,back,mode,t:'',a:''};show('pin');portrait($('pc'),k=='m'?'p4':k);$('pf').hidden=mode!='enter';
- $('pt').textContent=mode=='adult'?'Senha de um adulto':(mode=='enter'?'Senha ':'Nova senha ')+(k=='m'?'mestra':'de '+HERO[k].n);
- $('pm').textContent=mode=='enter'?'Digite os 4 números.':mode=='adult'?`Digite a senha ${[...ADULTS().filter(a=>save.pin[a]&&a!=k).map(a=>'de '+HERO[a].n),...(save.pin.m?['mestra']:[])].join(' ou ')} para ${save.pin[k]?'trocar':'criar'} a de ${HERO[k].n}.`:'Escolha 4 números fáceis de lembrar. Não use senha de banco nem de celular.';dots()}
-const dots=()=>$('pd').innerHTML=[0,1,2,3].map(i=>`<i class="${i<PN.t.length?'f':''}"></i>`).join('');
-function pkey(c){if(scr!='pin'||!PN||PN.wait)return;if(c=='<')PN.t=PN.t.slice(0,-1);else if(PN.t.length<4)PN.t+=c;note(420+PN.t.length*70,.05,'triangle',.05);dots();if(PN.t.length<4)return;
- const N=PN,t=N.t;N.wait=1;setTimeout(()=>{if(PN!==N)return;N.wait=0;N.t='';if(N.mode!='new'&&Date.now()<lockT){S.hurt();$('pm').textContent=`Muitos erros. Espere ${Math.ceil((lockT-Date.now())/1e3)} segundos.`;dots();return}const no=m=>{if(N.mode!='new'&&++bad>=5){bad=0;lockT=Date.now()+3e4;m='Muitos erros. Espere 30 segundos.'}S.hurt();$('pm').textContent=m;dots()};
+function askPin(k,ok,back,mode){mode=mode||(save.pin[k]?'enter':save.pin.m?'adult':'fam');PN={k,ok,back,mode,t:'',a:'',n:mode=='fam'?10:4};show('pin');portrait($('pc'),k=='m'?'p4':k);$('pf').hidden=mode!='enter'&&mode!='adult';$('pd').className=mode=='fam'?'fam':'';
+ $('pt').textContent=mode=='fam'?'Código da família':mode=='adult'?'Senha mestra':(mode=='enter'?'Senha ':'Nova senha ')+(k=='m'?'mestra':'de '+HERO[k].n);
+ $('pm').textContent=mode=='enter'?'Digite os 4 números.':mode=='fam'?'Só o Diego tem este código. Digite os 10 números.':mode=='adult'?`Digite a senha mestra para ${save.pin[k]?'trocar':'criar'} a de ${HERO[k].n}.`:'Escolha 4 números fáceis de lembrar. Não use senha de banco nem de celular.';dots()}
+const dots=()=>$('pd').innerHTML=[...Array(PN.n).keys()].map(i=>`<i class="${i<PN.t.length?'f':''}"></i>`).join('');
+function pkey(c){if(scr!='pin'||!PN||PN.wait)return;if(c=='<')PN.t=PN.t.slice(0,-1);else if(PN.t.length<PN.n)PN.t+=c;note(420+PN.t.length*70,.05,'triangle',.05);dots();if(PN.t.length<PN.n)return;
+ const N=PN,t=N.t;N.wait=1;setTimeout(async()=>{const fam=N.mode=='fam'&&Date.now()>=lockT&&await isFam(t);if(PN!==N||scr!='pin')return;N.wait=0;N.t='';if(N.mode!='new'&&Date.now()<lockT){S.hurt();$('pm').textContent=`Muitos erros. Espere ${Math.ceil((lockT-Date.now())/1e3)} segundos.`;dots();return}const no=m=>{if(N.mode!='new'&&++bad>=5){bad=0;lockT=Date.now()+3e4;m='Muitos erros. Espere 30 segundos.'}S.hurt();$('pm').textContent=m;dots()};
   if(N.mode=='enter'){if(phash(N.k,t)==save.pin[N.k]||isM(t)){if(N.k!='m'&&phash(N.k,t)!=save.pin[N.k])MST=true;bad=0;S.heart();N.ok()}else no('Senha errada. Tente de novo.')}
-  else if(N.mode=='adult'){if(isM(t)||ADULTS().some(a=>a!=N.k&&save.pin[a]&&phash(a,t)==save.pin[a]))askPin(N.k,N.ok,N.back,'new');else no('Essa não é a senha de um adulto.')}
+  else if(N.mode=='fam'){if(fam){bad=0;S.heart();N.k=='m'?N.ok():askPin(N.k,N.ok,N.back,'new')}else no('Código errado.')}
+  else if(N.mode=='adult'){if(isM(t)){bad=0;askPin(N.k,N.ok,N.back,'new')}else no('Essa não é a senha mestra.')}
   else if(!N.a&&(N.k=='m'?Object.keys(HERO).some(a=>save.pin[a]&&phash(a,t)==save.pin[a]):isM(t)))no('Esses números não podem. Escolha outros.');
   else if(!N.a){N.a=t;$('pm').textContent='Agora repita a mesma senha.';dots()}
   else if(N.a!=t){N.a='';no('As duas ficaram diferentes. Comece de novo.')}
@@ -479,13 +485,13 @@ function pkey(c){if(scr!='pin'||!PN||PN.wait)return;if(c=='<')PN.t=PN.t.slice(0,
 $('pk').innerHTML=[1,2,3,4,5,6,7,8,9,'',0,'<'].map(c=>c===''?'<span></span>':`<button data-c="${c}" aria-label="${c=='<'?'Apagar':c}">${c=='<'?'⌫':c}</button>`).join('');
 for(const b of $('pk').querySelectorAll('button'))b.onclick=()=>pkey(b.dataset.c);
 $('pb').onclick=()=>PN.back();
-$('pf').onclick=()=>{const N=PN;if(N.k=='m')return save.pin.p4?askPin('p4',()=>askPin('m',panel,login,'new'),login,'enter'):void($('pm').textContent='Só quem sabe a senha de Diego pode trocar a mestra, e ela ainda não foi criada aqui.');save.pin.m||ADULTS().some(a=>a!=N.k&&save.pin[a])?askPin(N.k,N.ok,N.back,'adult'):($('pm').textContent=KID(N.k)?'Peça para um adulto criar a senha dele neste aparelho. Depois ele troca a sua aqui.':'O outro adulto precisa criar a senha dele neste aparelho. Depois ele troca a sua aqui.')};
+$('pf').onclick=()=>{const N=PN;if(N.k=='m'||N.mode=='adult')return askPin('m',panel,login,'fam');adult(N.k,N.ok,N.back)};
 /* ---------- painel da senha mestra ---------- */
-$('mst').onclick=()=>{audio();askPin('m',panel,login,save.pin.m?'enter':'new')};
+$('mst').onclick=()=>{audio();askPin('m',panel,login,save.pin.m?'enter':'fam')};
 function panel(msg=''){MST=true;show('adm');$('al').innerHTML=Object.entries(HERO).map(([k,h])=>`<li data-k="${k}"><canvas width="120" height="120"></canvas><span><span class="big">${h.n}</span><small>${count(k)} fases, ${purse(k)} pitangas</small></span><button>Entrar</button><button>${save.pin[k]?'Trocar senha':'Criar senha'}</button></li>`).join('');
- for(const l of $('al').children){const k=l.dataset.k,[a,b]=l.querySelectorAll('button');portrait(l.firstChild,k);a.onclick=()=>{me=k;inn.clear();inn.add(k);save.mode='solo';save.team=[k];store();setup()};b.onclick=()=>askPin(k,()=>panel('Senha de '+HERO[k].n+' trocada.'),()=>panel(),'new')}
- $('ao').textContent=FREE?'Desligar o passe livre':'Passe livre: abrir tudo só agora';$('am').textContent=msg||(FREE?'Ligado. Escolha quem vai jogar. Desliga sozinho ao trocar de pessoa, fechar o jogo ou ficar 2 minutos fora dele.':'Abre todas as fases e personagens só para você jogar agora. As fases passadas assim não contam para ninguém.')}
-$('ao').onclick=()=>{FREE=!FREE;panel()};$('an').onclick=()=>askPin('m',()=>panel('Senha mestra trocada.'),()=>panel(),'new');$('ab').onclick=login;
+ for(const l of $('al').children){const k=l.dataset.k,[a,b]=l.querySelectorAll('button');portrait(l.firstChild,k);a.onclick=()=>{me=k;inn.clear();inn.add(k);save.mode='solo';save.team=[k];store();setup()};b.onclick=()=>askPin(k,()=>panel('Senha de '+HERO[k].n+' guardada.'),()=>panel(),'new')}
+ $('an').textContent=save.pin.m?'Trocar a senha mestra':'Criar a senha mestra neste aparelho';$('ao').textContent=FREE?'Desligar o passe livre':'Passe livre: abrir tudo só agora';$('am').textContent=msg||(FREE?'Ligado. Escolha quem vai jogar. Desliga sozinho ao trocar de pessoa, fechar o jogo ou ficar 2 minutos fora dele.':'Abre todas as fases e personagens só para você jogar agora. As fases passadas assim não contam para ninguém.')}
+$('ao').onclick=()=>{FREE=!FREE;panel()};$('an').onclick=()=>askPin('m',()=>panel('Senha mestra guardada neste aparelho.'),()=>panel(),'new');$('ab').onclick=login;
 addEventListener('keydown',e=>{if(scr=='pin'){if(/^\d$/.test(e.key))pkey(e.key);if(e.key=='Backspace')pkey('<')}});
 for(const i of['map','shop','rec','brec','adm'])$(i).firstElementChild.insertAdjacentHTML('afterbegin',HB());document.addEventListener('click',e=>{if(e.target.closest?.('.hm'))goHome()});
 $('out').onclick=login;$('npin').onclick=()=>askPin(me,setup,setup,'new');
@@ -539,7 +545,7 @@ function mergeMore(d){let n=mergeEarn(d.earn);for(const k of['p1','p2','p3','p4'
 if(!save.v5){save.v5=1;const r=save.rec;save.rec={};oldRec(r);store()}
 {const c={};merge(save.rec,c);save.rec=c}
 /* o antigo "abrir tudo" ficava ligado no aparelho: fecha de novo e deixa só o que a família passou de verdade */
-if(!save.v8){save.v8=1;save.pin=save.pin.m?{m:save.pin.m}:{};store()}
+if(!save.v9){save.v9=1;save.pin={};store()}
 if(!save.v7){save.v7=1;delete save.free;let n=0;while(n<6&&Object.keys(HERO).some(k=>did(k,n)))n++;save.open=Math.min(6,n+1);store()}
 const purse=k=>Object.values(save.earn).reduce((a,e)=>a+(e[k]||0),0)-(save.items[k]||[]).reduce((a,id)=>a+cost(k,id),0);
 let sh={k:'p1',s:'u',id:null};
