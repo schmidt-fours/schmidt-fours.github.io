@@ -168,7 +168,7 @@ const wfx=(k,s,id)=>acct(k)==k&&save.wear[k]?.[s]==id;
 const fe=(k,id)=>acct(k)==k&&(save.items[k]||[]).includes('e-'+id)&&!(save.wear[k]?.off||[]).includes('e-'+id);
 /* objetos valem quando a pessoa joga com o próprio personagem; dá para desligar na loja */
 const fx=(k,id)=>acct(k)==k&&(save.items[k]||[]).includes('u-'+id)&&!(save.wear[k]?.off||[]).includes(id);
-const stats=k=>{const h={...HERO[k]};if(fx(k,'turbina'))h.boost+=1.6;if(fx(k,'asas'))h.gv=1.9;if(fx(k,'semente')){h.dbl=1;h.dv=13}if(wfx(k,'c','verm'))h.speed+=.6;if(wfx(k,'c','azul'))h.jump+=1;if(wfx(k,'c','arco')){h.gv=h.glide?Math.min(h.gv||3.2,2.4):5;h.glide=1}return h};
+const stats=k=>{const h={...HERO[k]};h.jump*=1.06;/* folga para as crianças */if(fx(k,'turbina'))h.boost+=1.6;if(fx(k,'asas'))h.gv=1.9;if(fx(k,'semente')){h.dbl=1;h.dv=13}if(wfx(k,'c','verm'))h.speed+=.6;if(wfx(k,'c','azul'))h.jump+=1;if(wfx(k,'c','arco')){h.gv=h.glide?Math.min(h.gv||3.2,2.4):5;h.glide=1}return h};
 function useIcon(c,id){const o=(x,y,a,b,f,w=.05)=>el(c,x,y,a,b,f,w),bx=(x,y,w,h,r,f)=>{c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=f;c.fill();c.strokeStyle=INK;c.lineWidth=.05;c.stroke()};c.lineCap='round';c.lineJoin='round';
  ({turbina(){bx(.2,.32,.6,.36,.15,'#b9c4d0');o(.76,.5,.09,.18,'#5d6675');poly(c,[[.2,.38],[.0,.5],[.2,.62]],'#ff9a1f',.04);poly(c,[[.2,.44],[.1,.5],[.2,.56]],'#ffe14a')},
  nitro(){bx(.33,.25,.34,.62,.14,'#2f7de0');bx(.42,.1,.16,.17,.04,'#b9c4d0');poly(c,[[.54,.36],[.4,.58],[.49,.58],[.45,.77],[.62,.52],[.52,.52]],'#ffe14a',.03)},
@@ -205,6 +205,7 @@ function projs(dt){for(const p of P)p.cd=Math.max(0,(p.cd||0)-dt);
   if(o.y>H+2||o.x<0||o.x>G.W)o.l=0;
   for(const e of G.en)if(!e.dead&&o.l>0&&!o.hit.has(e)&&Math.abs(e.x-o.x)<.75&&Math.abs(e.y-.4-o.y)<.75){o.hit.add(e);hitEnemy(e,o.own);if(o.k!='p3'&&!wfx(o.own.k,'t','fogo'))o.l=0}
   const B=G.boss;if(B&&B.on&&!B.dead&&B.inv<=0&&o.l>0&&Math.abs(B.x-o.x)<1.3&&Math.abs(B.y-.9-o.y)<1.1){o.l=0;B.sh=(B.sh||0)+(wfx(o.own.k,'t','arco')?2:1);puff(o.x,o.y,'#ffc928',10,5);S.brick();if(B.sh>=4){B.sh=0;B.hp--;B.inv=1.2;S.stomp();if(B.hp<=0){B.dead=.01;G.shots=[];S.win()}}}
+  for(const q of G.shots)if(q.e&&q.l>0&&Math.hypot(q.x-o.x,q.y-o.y)<.7){q.l=0;puff(q.x,q.y,'#ffc928',6,4)}
   if(o.l<=0)puff(o.x,o.y,'#fff',5,3)}
  G.proj=G.proj.filter(o=>o.l>0)}
 const RAIN=['#e8413c','#ff8b1f','#ffc928','#2fae5f','#2f7de0','#8a56d8'];
@@ -292,11 +293,15 @@ g 0 16 3;c 4 3 3;l 8;B 11 3 2 2;l 14;g 20 4 5;g 24 10 3;B 27 3 1 3;* 30 6;l 31;m
 r 0 12 175 2;g 0 14 3;c 4 3 3;l 9;B 12 3 1 2;g 17 5 5;g 22 3 7;* 23 10;g 25 10 3;^ 28 1;B 31 3 2 2;l 34;m 36.5 3 2.5 4 0 4.5;g 44 4 6;g 48 14 3;f 50;l 54;B 57 3 1 3;c 58 3 3;? 54 6;H 56 7;v 60 6;g 65 4 5;p 70 7 3;* 71 10;p 74 5 2;g 78 14 3;f 80;^ 83 2;^ 87 1;p 82 5 3;c 82 6 3;l 90;m 93.5 3 2.5 0 4 4;g 97 4 7;B 98 7 2 2;* 98 10;g 101 10 4;l 106;g 114 4 5;g 118 12 3;f 120;B 123 3 4 1;B 124 4 2 1;* 124 7;l 128;m 131.5 4 2.5 4 0 4;g 139 30 3;l 145;B 148 3 2 3;* 148 7;l 153;c 151 3 2;E 161`}];
 /* pedras com carne (perto do começo e das bandeiras) e a caixa do pé de feijão */
 function secrets(G){const T=G.tiles,free=(x,r)=>{for(let c=x-1;c<=x+1;c++){if(T[r]?.[c]!=1)return 0;for(let q=r-1;q>r-7&&q>=0;q--)if(T[q][c])return 0}return!G.items.some(o=>Math.abs(o.x-x-.5)<1.2&&o.y>r-6)&&!G.spr.some(o=>Math.abs(o.x-x)<2.5)&&!G.houses.some(h=>x>h.x-2&&x<h.x+h.w+1)&&!G.wind.some(w=>x>w.x-2&&x<w.x+w.w+1)};
- for(const a of[4,...G.flag.map(f=>f.x+1)])for(let x=Math.floor(a);x<a+16;x++){const r=T.findIndex((q,j)=>j>5&&q[x]==1);if(r>6&&free(x,r)){T[r-4][x]=9;G.rock.push({x,y:r-4,t:0});break}}
+ for(const a of[4,...G.flag.map(f=>f.x+1)])for(let x=Math.floor(a);x<a+16;x++){const r=T.findIndex((q,j)=>j>5&&q[x]==1);if(r>6&&free(x,r)){T[r-3][x]=9;G.rock.push({x,y:r-3,t:0});break}}
  /* blocos invisíveis: um abre o portal bugado, os outros dão pitangas */
  const inv=(a,b,bug)=>{for(let x=Math.floor(a);x<b;x++){const r=T.findIndex((q,j)=>j>5&&q[x]==1);if(r>6&&free(x,r)&&!G.rock.some(q=>Math.abs(q.x-x)<3)&&!G.hid.some(q=>Math.abs(q.x-x)<6)&&T[r][x+2]==1&&!T[r-1][x+2]){T[r-4][x]=10;G.hid.push({x,y:r-4,g:r,bug});return}}},W0=G.boss?G.boss.x0-14:G.end?G.end.x-8:G.W;
  inv(W0*.24,W0*.7,1);inv(W0*.12,W0*.5);inv(W0*.62,W0);
  let b=null;T.forEach((q,y)=>q.forEach((v,x)=>{if(v==3&&(!b||x>b[0])&&(!G.boss||x<G.boss.x0-12))b=[x,y]}));if(b)T[b[1]][b[0]]=8}
+/* degraus: pilhas de caixas com no máximo 2 de altura por vez, e um caixote de apoio nas paredes de 3 */
+function soft(G){const T=G.tiles,f=x=>{let y=13;if(!T[y][x])return null;while(y>0&&[1,2].includes(T[y-1][x]))y--;return y};
+ for(let x=1;x<G.W;x++){const a=f(x-1);let b=f(x);if(a==null||b==null||b<2)continue;while(a-b>2&&T[b][x]==2){T[b][x]=0;b++}
+  if(a-b==3&&!T[a-1][x-1]){T[a-1][x-1]=2;for(const e of G.en)if(Math.abs(e.x-x+.5)<1&&e.k!='v')e.x-=2;for(const o of G.items)if(Math.abs(o.x-x+.5)<.6&&Math.abs(o.y-a+.5)<.6)o.y--}}}
 function parse(L){
  const G={L,W:0,t:0,tiles:[],items:[],en:[],mov:[],spr:[],flag:[],end:null,boss:null,shots:[],bump:{},rooms:[],by:{},used:{},rock:[],meat:[],proj:[],hid:[],portal:null,vine:null,tip:0,wind:[],pad:[],houses:[],who:new Set()};
  const cmds=[];let off=0;const pt=L.d.split('|');
@@ -328,7 +333,7 @@ function parse(L){
   if(k=='f')G.flag.push({x:x+.5,y:top(x),on:0});
   if(k=='E')G.end={x:x+1,y:top(x)};
   if(k=='X')G.boss={x:x,x0:x,y:top(x),vx:0,vy:0,hp:0,inv:0,t:0,on:0,dead:0,dir:-1}}
- if(!L.ceu)secrets(G);
+ if(!L.ceu){soft(G);secrets(G)}
  return G}
 /* ---------- física do jogador (só depende da fase e do tempo) ---------- */
 const PW=.66,PH=.92,GR=50;
@@ -382,7 +387,7 @@ setInterval(()=>{if(!AC||mute||(scr!='play'&&scr!='bplay')||paused){mt=0;return}
   if(ms%4==0){const b=[0,3,4,0][Math.floor(ms/8)%4];note(hz(b)/2,st*3,'triangle',.055,hz(b)/2,at)}
   if(ms%4==2)note(2400,.03,'square',.006,1200,at);ms++;mt+=st}},120);
 /* ---------- estado ---------- */
-let save={open:1,stars:{},mode:'solo',easy:true,team:['p1'],chars:null,pin:{},game:'a',br:{},bset:{d:0,v:0,bg:-1},rec:{},done:{},earn:{},items:{},wear:{},mute:false};
+let save={stars:{},mode:'solo',easy:true,team:['p1'],chars:null,pin:{},game:'a',br:{},bset:{d:0,v:0,bg:-1},rec:{},done:{},earn:{},items:{},wear:{},mute:false};
 try{Object.assign(save,JSON.parse(localStorage.getItem('nossa-turma')||'{}'))}catch(e){}
 const store=()=>{try{localStorage.setItem('nossa-turma',JSON.stringify(save))}catch(e){}};
 if(save.chars&&!save.fam)save.chars=family(save.chars);save.fam=1;
@@ -402,7 +407,17 @@ const visit=G=>{G.vis=1;crowd(G,13)};
 /* fases da Theodora: esponjas de duas vidas que pulam, e batons voadores que atiram */
 function diva(G){crowd(G,17);for(const e of G.en){if(e.k=='h')e.k='l';if(e.k=='l'){e.hp=2;e.vx*=1.45;e.hop=1+(e.x%3)*.6;e.gy=e.y}if(e.k=='v')e.gun=1.5}
  let n=0;for(const f of G.flag)for(const dx of[14,30]){const x=f.x+dx;if(x<G.end.x-6)G.en.push({k:'v',x,y:6+n%3,bx:x,by:6+n++%3,vx:-1,vy:0,w:.8,h:.6,t:x,gun:2})}}
-function start(i,same){GM='a';li=i;G=parse(LEVELS[i]);if(LEVELS[i].sec=='p2')diva(G);if(LEVELS[i].sec&&!save.team.map(acct).includes(LEVELS[i].sec))visit(G);time=0;fruits=0;got=[];parts=[];winT=deadT=0;lives=5;cp={x:2.5,y:H-3};
+/* quem atira: os voadores e metade dos que andam; nas fases da Theodora, todos menos sapos e ouriços */
+const SHOT={p1:'pneu',p2:'batom',p3:'mel',p4:'parafuso'};
+function arm(G){const T=G.L.sec=='p2';G.en.forEach((e,i)=>{e.hx=e.bx;e.hy=e.by;if(e.k=='v'||!'ho'.includes(e.k)&&(T||i%2==0))e.gun=.6+(i%3)*.35})}
+function attack(e,q,dt){const T=G.L.sec=='p2',dx=q.x-e.x,dy=q.y-e.y,near=Math.abs(dx)<(T?9:7.5)&&Math.abs(dy)<(e.k=='v'?9:3.5);e.bang=(e.bang||0)-dt;
+ if(near&&!e.near){if(!(e.told>0)){e.bang=.8;note(620,.12,'square',.03,900)}e.told=4}e.near=near;e.told=(e.told||0)-dt;if(!near)return;
+ if(e.k=='v'){const v=T?2.4:1.7;e.bx=Math.max(e.hx-7,Math.min(e.hx+7,e.bx+Math.sign(dx)*v*dt));e.by=Math.max(e.hy-3,Math.min(e.hy+3,e.by+Math.sign(q.y-2.6-e.by)*dt))}
+ else if(Math.abs(dx)>.5&&(e.k!='h'||!e.vy))e.vx=Math.abs(e.vx)*Math.sign(dx);
+ if(e.gun&&Math.abs(dx)>1.8){e.gun-=dt;if(e.gun<=0){e.gun=(save.easy?3:2.2)*(T?.75:1)*(e.mad?.7:1)+.01;const a=SHOT[G.L.sec],y=e.y-.6;
+   if(e.k=='v'){const m=Math.hypot(dx,q.y-.5-y)||1;G.shots.push({x:e.x,y,vx:dx/m*5,vy:(q.y-.5-y)/m*5,l:2.4,g:0,art:a,e:1})}
+   else G.shots.push({x:e.x,y,vx:Math.max(-7,Math.min(7,dx/.9)),vy:-7,l:3,art:a,e:1});note(700,.1,'triangle',.05,400)}}}
+function start(i,same){GM='a';li=i;G=parse(LEVELS[i]);if(LEVELS[i].sec=='p2')diva(G);if(LEVELS[i].sec&&!save.team.map(acct).includes(LEVELS[i].sec))visit(G);arm(G);time=0;fruits=0;got=[];parts=[];winT=deadT=0;lives=5;cp={x:2.5,y:H-3};
  if(G.boss)G.boss.hp=save.easy?3:5;mt=ms=0;
  for(const k of save.team)score[k]={f:0,s:0};
  if(save.mode=='turn'){turn%=save.team.length}else turn=0;
@@ -430,20 +445,23 @@ function overlay(html,hero){$('ovc').innerHTML=HB()+(hero?'<canvas width="240" h
 function pause(){if(scr=='bplay')return bpause();if(scr!='play'||winT)return;paused=true;overlay(`<h2>Pausa</h2><button class="go" id="a">Continuar</button><div class="row"><button class="alt" id="b">Recomeçar fase</button><button class="alt" id="c">Outras fases</button></div>`);
  $('a').onclick=play;$('b').onclick=()=>start(li);$('c').onclick=map}
 function askTurn(txt){const k=save.team[turn];paused=true;overlay(`<h2>Vez de ${HERO[k].n}!</h2><p>${txt}. Passe o jogo para ${HERO[k].n}.</p><button class="go" id="a">Estou pronto</button>`,k);$('a').onclick=()=>{audio();play()}}
-function finish(){if(FREE){overlay(`<h2>Fase completa!</h2><p><b>Tempo ${clock(G.doneT)}</b> e ${fruits} pitangas</p><p>No passe livre, nada conta para recordes, lojinha ou fases abertas.</p><button class="go" id="a">Ver as fases</button><button class="alt" id="b">Jogar de novo</button>`,P[0].k);$('a').onclick=map;$('b').onclick=()=>start(li);return}const gain={},e=save.earn[save.dev]=save.earn[save.dev]||{};for(const k in score)gain[acct(k)]=(gain[acct(k)]||0)+score[k].f;for(const i of got)if(!(save.stars[li]||[]).includes(i)&&G.by[i])gain[acct(G.by[i])]+=10;const ppl=me?[...new Set([...G.who].map(acct))]:[],lock0=ppl.map(p=>others(p).filter(o=>left(p,o)));for(const k in gain)if(gain[k])e[k]=(e[k]||0)+gain[k];
+function finish(){if(FREE){overlay(`<h2>Fase completa!</h2><p><b>Tempo ${clock(G.doneT)}</b> e ${fruits} pitangas</p><p>No passe livre, nada conta para recordes, lojinha ou fases abertas.</p><button class="go" id="a">Ver as fases</button><button class="alt" id="b">Jogar de novo</button>`,P[0].k);$('a').onclick=map;$('b').onclick=()=>start(li);return}const gain={},e=save.earn[save.dev]=save.earn[save.dev]||{};for(const k in score)gain[acct(k)]=(gain[acct(k)]||0)+score[k].f;for(const i of got)if(G.by[i]&&!(save.sp?.[acct(G.by[i])]?.[li]||[]).includes(i))gain[acct(G.by[i])]+=10;const ppl=me?[...new Set([...G.who].map(acct))]:[],lock0=ppl.map(p=>others(p).filter(o=>left(p,o)));for(const k in gain)if(gain[k])e[k]=(e[k]||0)+gain[k];
  const team=[...G.who].map(acct);const who=duo()||G.who.size>1?'g':acct(P[0].k),rc=record(li,who,G.doneT=Math.round(G.doneT*10)/10,fruits),bt=best(li);
- const recTxt=`<p><b>Tempo ${clock(G.doneT)}</b> e ${fruits} pitangas</p>`+(rc.topT?`<p class="newrec">${rc.first&&Object.keys(save.rec[li]).length==1?'Primeiro recorde da fase!':'Novo recorde da fase!'}<br>${recName(who)}: ${clock(G.doneT)}</p>`:rc.t&&!rc.first?`<p class="newrec">${recName(who)} bateu o próprio tempo!</p>`:rc.topF?`<p class="newrec">Recorde de pitangas: ${fruits}!</p>`:`<p>Recorde da fase: ${clock(bt[1].t)}, ${recName(bt[0])}</p>`);const s=new Set([...(save.stars[li]||[]),...got]);save.stars[li]=[...s];for(const k of team){const d=save.done[k]=save.done[k]||[];if(!d.includes(li))d.push(li)}const opened=ppl.flatMap((p,n)=>lock0[n].filter(o=>!left(p,o)).map(o=>`${HERO[p].n} abriu ${HERO[o].n}: personagem e fases!`));if(li<6)save.open=Math.max(save.open,Math.min(6,li+2));store();push();
+ const recTxt=`<p><b>Tempo ${clock(G.doneT)}</b> e ${fruits} pitangas</p>`+(rc.topT?`<p class="newrec">${rc.first&&Object.keys(save.rec[li]).length==1?'Primeiro recorde da fase!':'Novo recorde da fase!'}<br>${recName(who)}: ${clock(G.doneT)}</p>`:rc.t&&!rc.first?`<p class="newrec">${recName(who)} bateu o próprio tempo!</p>`:rc.topF?`<p class="newrec">Recorde de pitangas: ${fruits}!</p>`:`<p>Recorde da fase: ${clock(bt[1].t)}, ${recName(bt[0])}</p>`);for(const k of team){const a=((save.sp=save.sp||{})[k]=save.sp[k]||{});a[li]=[...new Set([...(a[li]||[]),...got])]}for(const k of team){const d=save.done[k]=save.done[k]||[];if(!d.includes(li))d.push(li)}const opened=ppl.flatMap((p,n)=>lock0[n].filter(o=>!left(p,o)).map(o=>`${HERO[p].n} abriu ${HERO[o].n}: personagem e fases!`));store();push();
  const nx=LEVELS[li].sec?-1:NORM[NORM.indexOf(li)+1]??-1,last=nx<0,sc=recTxt+(save.mode=='solo'?'':`<p>${save.team.map(k=>`${HERO[k].n}: ${score[k].f} pitangas, ${score[k].s} estrelas`).join('<br>')}</p>`);
  overlay(`<h2>${G.boss?'Vocês venceram o Rei Caranguejo!':'Fase completa!'}</h2><p class="st" style="font-size:36px">${[0,1,2,3,4].map(i=>got.includes(i)?'★':'☆').join('')}</p>${opened.length?`<p class="newrec">${opened.join('<br>')}</p>`:''}${sc}<p>Para a lojinha: ${Object.entries(gain).filter(g=>g[1]).map(([k,v])=>`${HERO[k].n} +${v}`).join(', ')||'nenhuma pitanga desta vez'}</p><button class="go" id="a">${last?'Ver as fases':'Próxima fase'}</button><div class="row"><button class="alt" id="b">Jogar de novo</button><button class="alt" id="s">Lojinha</button><button class="alt" id="c">Outras fases</button></div>`,P[0].k);$('s').onclick=()=>{sh={k:me||P[0].k,s:'u',id:null};shop()};
- $('a').onclick=()=>last?map():start(nx,true);$('b').onclick=()=>start(li);$('c').onclick=map}
+ $('a').onclick=()=>last||!can(nx)?map():start(nx,true);$('b').onclick=()=>start(li);$('c').onclick=map}
 /* as fases de cada pessoa são abertas para ela; os outros abrem junto com o personagem, passando fases */
-const did=(k,i)=>!!save.rec[i]?.[k]||(save.done[k]||[]).includes(i);
+const did=(k,i)=>(save.done[k]||[]).includes(i);
 const reach=o=>{const t=[...new Set(save.team.map(acct))];return t.includes(o)||t.every(p=>!left(p,o))};
-const can=i=>{const L=LEVELS[i];return L.sec?reach(L.sec):FREE||i<save.open||!!L.free};
+/* cada pessoa abre as suas fases em ordem: a próxima só depois de passar a anterior */
+const inSeq=(k,i)=>{const L=LEVELS[i],a=L.sec?OWN(L.sec):NORM,n=a.indexOf(i);return n<1||did(k,i)||did(k,a[n-1])};
+const can=i=>{const L=LEVELS[i],t=[...new Set(save.team.map(acct))];return(!L.sec||reach(L.sec))&&(FREE||t.every(k=>inSeq(k,i)))};
+const hasStar=(i,n)=>[...new Set(save.team.map(acct))].some(k=>(save.sp?.[k]?.[i]||[]).includes(n));
 const NORM=LEVELS.map((L,i)=>i).filter(i=>!LEVELS[i].sec),OWN=k=>LEVELS.map((L,i)=>i).filter(i=>LEVELS[i].sec==k),lnum=i=>LEVELS[i].sec?HERO[LEVELS[i].sec].n.slice(0,2)+(OWN(LEVELS[i].sec).indexOf(i)+1):NORM.indexOf(i)+1;
-function map(){paused=false;$('lv').innerHTML=NORM.map(i=>[LEVELS[i],i]).map(([L,i])=>`<button data-i="${i}" ${can(i)?'':'disabled'} style="background:linear-gradient(${L.sky[0]},${L.near})"><span class="big">${lnum(i)}</span>${L.n}<br><span class="st">${[0,1,2,3,4].map(s=>(save.stars[i]||[]).includes(s)?'★':'☆').join('')}</span></button>`).join('');
+function map(){paused=false;$('lv').innerHTML=NORM.map(i=>[LEVELS[i],i]).map(([L,i])=>`<button data-i="${i}" ${can(i)?'':'disabled'} style="background:linear-gradient(${L.sky[0]},${L.near})"><span class="big">${lnum(i)}</span>${L.n}<br><span class="st">${[0,1,2,3,4].map(s=>hasStar(i,s)?'★':'☆').join('')}</span></button>`).join('');
  for(const b of $('lv').children)b.onclick=()=>{audio();start(+b.dataset.i)};
- const t=[...new Set(save.team.map(acct))],btn=i=>{const L=LEVELS[i];return`<button data-i="${i}" style="background:linear-gradient(${L.sky[0]},${L.near})"><span class="big">${lnum(i)}</span>${L.n}<br><span class="st">${[0,1,2,3,4].map(s=>(save.stars[i]||[]).includes(s)?'★':'☆').join('')}</span></button>`};
+ const t=[...new Set(save.team.map(acct))],btn=i=>{const L=LEVELS[i];return`<button data-i="${i}" ${can(i)?'':'disabled'} style="background:linear-gradient(${L.sky[0]},${L.near})"><span class="big">${lnum(i)}</span>${L.n}<br><span class="st">${[0,1,2,3,4].map(s=>hasStar(i,s)?'★':'☆').join('')}</span></button>`};
  $('sv').innerHTML=[...t,...Object.keys(HERO).filter(k=>!t.includes(k))].map(o=>{const h=HERO[o].n;if(reach(o))return`<p class="big">Fases de ${h}${t.includes(o)?'':' (visita: mais difícil)'}</p><div class="lv">${OWN(o).map(btn).join('')}</div>`;
   const n=Math.max(...t.map(p=>left(p,o)));return`<div class="lock"><canvas width="120" height="120" data-k="${o}"></canvas><span><b>Fases de ${h}</b><br>Passe mais ${n} ${n==1?'fase':'fases'} para abrir.</span></div>`}).join('');
  for(const c of $('sv').querySelectorAll('canvas'))portrait(c,c.dataset.k);for(const b of $('sv').querySelectorAll('button'))b.onclick=()=>{audio();start(+b.dataset.i)};
@@ -532,13 +550,14 @@ function merge(rec,into=save.rec){let n=0;if(!rec||typeof rec!='object')return 0
   if(!o||t<o.t||f>o.f){a[k]={t:Math.min(t,o?.t??1e9),f:Math.max(f,o?.f??0)};n++}}
  return n}
 /* as fases dobraram de tamanho: os tempos antigos viram fases concluídas e um bônus na lojinha */
-function oldRec(rec){if(!rec||typeof rec!='object')return;const sum={};for(let i=0;i<LEVELS.length;i++)for(const k of['p1','p2','p3','p4']){const r=rec[i]?.[k];if(!(r?.t>=3&&r.f>=0&&r.f<1200))continue;const d=save.done[k]=save.done[k]||[];if(!d.includes(i))d.push(i);(sum['b'+i]=sum['b'+i]||{})[k]=Math.round(r.f)}
+function oldRec(rec){if(!rec||typeof rec!='object')return;const sum={};for(let i=0;i<LEVELS.length;i++)for(const k of['p1','p2','p3','p4']){const r=rec[i]?.[k];if(!(r?.t>=3&&r.f>=0&&r.f<1200))continue;const d=save.done[k]=save.done[k]||[];if(!d.includes(i)&&(k>'p2'||!save.v10))d.push(i);(sum['b'+i]=sum['b'+i]||{})[k]=Math.round(r.f)}
  mergeEarn(sum)}
 function mergeEarn(e){let n=0;if(!e||typeof e!='object')return 0;for(const d of Object.keys(e).slice(0,60))if(/^[a-z0-9]{1,14}$/.test(d))for(const k of['p1','p2','p3','p4']){const v=Math.round(e[d]?.[k]);if(v>0&&v<1e6&&v>(save.earn[d]?.[k]||0)){(save.earn[d]=save.earn[d]||{})[k]=v;n++}}return n}
 /* junta fases concluídas, estrelas, pitangas e itens vindos de outro aparelho */
-function mergeMore(d){let n=mergeEarn(d.earn);for(const k of['p1','p2','p3','p4']){for(const i of Array.isArray(d.done?.[k])?d.done[k]:[])if(LEVELS[i]&&Number.isInteger(i)&&!(save.done[k]||[]).includes(i)){(save.done[k]=save.done[k]||[]).push(i);n++}
+function mergeMore(d){let n=mergeEarn(d.earn);for(const k of['p1','p2','p3','p4']){for(const i of Array.isArray(d.done?.[k])&&(k>'p2'||d.rv==2)?d.done[k]:[])if(LEVELS[i]&&Number.isInteger(i)&&!(save.done[k]||[]).includes(i)){(save.done[k]=save.done[k]||[]).push(i);n++}
   for(const id of Array.isArray(d.items?.[k])?d.items[k]:[]){if(item(k,id)&&!(save.items[k]||[]).includes(id)){(save.items[k]=save.items[k]||[]).push(id);const c=d.paid?.[k]?.[id];if(c>=0&&c<5000)((save.paid=save.paid||{})[k]=save.paid[k]||{})[id]=Math.round(c);n++}}}
  for(let i=0;i<LEVELS.length;i++)for(const v of Array.isArray(d.stars?.[i])?d.stars[i]:[])if([0,1,2,3,4].includes(v)&&!(save.stars[i]||[]).includes(v)){(save.stars[i]=save.stars[i]||[]).push(v);n++}
+ for(const k of['p1','p2','p3','p4'])for(let i=0;i<LEVELS.length;i++)for(const v of Array.isArray(d.sp?.[k]?.[i])?d.sp[k][i]:[]){const a=((save.sp=save.sp||{})[k]=save.sp[k]||{});if([0,1,2,3,4].includes(v)&&!(a[i]||[]).includes(v)){(a[i]=a[i]||[]).push(v);n++}}
  for(const d2 of[0,1,2])for(const k of['p1','p2','p3','p4']){const r=d.br?.[d2]?.[k],p=Math.round(r?.p),l=Math.round(r?.l);if(!(p>0&&p<1e8&&l>=0&&l<1e5))continue;const a=save.br[d2]=save.br[d2]||{};if(!a[k]||p>a[k].p){a[k]={p,l};n++}}
  for(let q=0;q<12;q++)for(const k of['p1','p2','p3','p4']){const z=(q/4|0)+'-'+q%4,r=d.bv?.[z]?.[k],p=Math.round(r?.p),l=Math.round(r?.l);if(!(p>0&&p<1e8&&l>=0&&l<1e5))continue;const a=(save.bv=save.bv||{})[z]=save.bv[z]||{};if(!a[k]||p>a[k].p){a[k]={p,l};n++}}
  return n}
@@ -546,7 +565,9 @@ if(!save.v5){save.v5=1;const r=save.rec;save.rec={};oldRec(r);store()}
 {const c={};merge(save.rec,c);save.rec=c}
 /* o antigo "abrir tudo" ficava ligado no aparelho: fecha de novo e deixa só o que a família passou de verdade */
 if(!save.v9){save.v9=1;save.pin={};store()}
-if(!save.v7){save.v7=1;delete save.free;let n=0;while(n<6&&Object.keys(HERO).some(k=>did(k,n)))n++;save.open=Math.min(6,n+1);store()}
+if(!save.v7){save.v7=1;delete save.free}
+/* recomeço pedido pela família: Joaquim e Theodora passam as fases de novo; pitangas, compras e tempos ficam */
+if(!save.v10){save.v10=1;save.sp={};for(const k of['p3','p4']){const d=save.done[k]=save.done[k]||[];for(const i in save.rec)if(save.rec[i][k]&&!d.includes(+i))d.push(+i);const a=save.sp[k]={};for(const i of d)if(save.stars[i])a[i]=[...save.stars[i]]}save.done.p1=[];save.done.p2=[];save.stars={};delete save.open;store()}
 const purse=k=>Object.values(save.earn).reduce((a,e)=>a+(e[k]||0),0)-(save.items[k]||[]).reduce((a,id)=>a+cost(k,id),0);
 let sh={k:'p1',s:'u',id:null};
 function shop(){show('shop');const{k,s:sl}=sh,own=save.items[k]=save.items[k]||[],w=save.wear[k]=save.wear[k]||{},U=sl=='u'||sl=='e',T=sl=='u'?USE[k]:sl=='e'?{i:EMP[k]}:SHOP[sl],off=w.off=w.off||[],ok=id=>sl=='e'?'e-'+id:id,on=id=>U?own.includes(sl+'-'+id)&&!off.includes(ok(id)):w[sl]==id;PREV=null;
@@ -578,7 +599,7 @@ $('rjoin').onclick=()=>{const v=$('rcode').value;if(!v.trim())return say('Cole p
 /* placar automático: cada aparelho guarda o seu documento; só funciona para quem entrou no Claude e pode editar */
 let DB=null,busy=false,again=false,ro=false;
 if(!save.dev){save.dev='a'+Math.random().toString(36).slice(2,12);store()}
-const pack=()=>JSON.parse(JSON.stringify({r2:save.rec,done:save.done,earn:save.earn,items:save.items,paid:save.paid||{},stars:save.stars,br:save.br,bv:save.bv||{}}));
+const pack=()=>JSON.parse(JSON.stringify({r2:save.rec,done:save.done,earn:save.earn,items:save.items,paid:save.paid||{},sp:save.sp||{},rv:2,br:save.br,bv:save.bv||{}}));
 async function push(){if(!DB||ro)return;if(busy){again=true;return}busy=true;
  try{await DB.doc('recordes/'+save.dev).set(pack())}catch(e){if(e?.code=='invalid_argument')ro=true}
  busy=false;if(again){again=false;push()}}
@@ -665,17 +686,17 @@ function step(dt){
  if(lead)for(const p of P)if(!p.gone&&lead.x-p.x>Math.max(7,VW*.72)){p.x=lead.safe.x;p.y=lead.safe.y-1.2;p.vx=p.vy=0;p.ride=null;p.inv=2;puff(p.x,p.y,'#fff',10)}
  for(const e of G.en){if(e.dead){e.dead-=dt;if(e.dead<=0)e.off=1;continue}
   if(!lead||Math.abs(e.x-lead.x)>18)continue;e.t+=dt;
-  e.safe=(e.safe||0)-dt;if(e.gun&&(e.gun-=dt)<=0){e.gun=e.mad?1.6:2.6;const a=lead.x-e.x,b=lead.y-.5-e.y,m=Math.hypot(a,b);if(m<9){G.shots.push({x:e.x,y:e.y-.3,vx:a/m*5,vy:b/m*5,l:2.4,g:0,art:'batom'});note(700,.1,'triangle',.05,400)}}
+  e.safe=(e.safe||0)-dt;attack(e,P.filter(q=>!q.gone).sort((a,b)=>Math.abs(a.x-e.x)-Math.abs(b.x-e.x))[0]||lead,dt);
   if(e.hop){e.zt=(e.zt||0)+dt;const c=e.mad?1:1.9;if(e.zt>c){const u=(e.zt-c)/.62;e.y=e.gy-7.2*u*(1-u);if(u>=1){e.y=e.gy;e.zt=0}}}
   if(e.k=='v'){e.x=e.bx+Math.sin(e.t*1.1)*2;e.y=e.by+Math.sin(e.t*2.3)*.6;e.vx=Math.cos(e.t*1.1);continue}
   if(e.k=='h'){e.vy+=36*dt;e.y+=e.vy*dt;const r=Math.floor(e.y);
-    if(e.vy>0&&solid(tile(G,Math.floor(e.x),r))){e.y=r;e.vy=0;e.rest=(e.rest||0)+dt;if(e.rest>.9){e.rest=0;e.vy=-13;const a=e.x+Math.sign(e.vx)*2.2;if(!solid(tile(G,Math.floor(a),r))||solid(tile(G,Math.floor(a),r-1)))e.vx*=-1}}
+    if(e.vy>0&&solid(tile(G,Math.floor(e.x),r))){e.y=r;e.vy=0;e.rest=(e.rest||0)+dt;if(e.rest>(e.near?.55:.9)){e.rest=0;e.vy=-13;const a=e.x+Math.sign(e.vx)*2.2;if(!solid(tile(G,Math.floor(a),r))||solid(tile(G,Math.floor(a),r-1)))e.vx*=-1}}
     else{const n=e.x+Math.sign(e.vx)*2.6*dt;if(!solid(tile(G,Math.floor(n+Math.sign(e.vx)*.4),Math.floor(e.y-.3))))e.x=n}continue}
-  const n=e.x+e.vx*dt*(P.some(q=>!q.gone&&fx(q.k,'perfume')&&Math.abs(q.x-e.x)<4.5)?.35:1)*({o:.6,u:.5,k:1.35}[e.k]||1)*(G.vis?1.5:1),s=Math.sign(e.vx)*.4,r=Math.round(e.gy??e.y),ah=tile(G,Math.floor(n+s),r-1);
-  if(solid(ah)||ah==6||!solid(tile(G,Math.floor(n+s),r)))e.vx*=-1;else e.x=n}
+  const n=e.x+e.vx*dt*(P.some(q=>!q.gone&&fx(q.k,'perfume')&&Math.abs(q.x-e.x)<4.5)?.35:1)*({o:.6,u:.5,k:1.35}[e.k]||1)*(G.vis?1.5:1)*(e.near?1.5:1),s=Math.sign(e.vx)*.4,r=Math.round(e.gy??e.y),ah=tile(G,Math.floor(n+s),r-1);
+  if(solid(ah)||ah==6||!solid(tile(G,Math.floor(n+s),r))){if(!e.near)e.vx*=-1}else e.x=n}
  G.en=G.en.filter(e=>!e.off);
  boss(dt,lead);
- for(const s of G.shots){s.x+=s.vx*dt;s.y+=s.vy*dt;s.vy+=(s.g??16)*dt;s.l-=dt;if(s.g===0?solid(tile(G,Math.floor(s.x),Math.floor(s.y))):s.y>H-3.1&&s.vy>0){s.l=0;puff(s.x,s.y,'#ffb21f',5,3)}}G.shots=G.shots.filter(s=>s.l>0);
+ for(const s of G.shots){s.x+=s.vx*dt;s.y+=s.vy*dt;s.vy+=(s.g??16)*dt;s.l-=dt;if(s.e?solid(tile(G,Math.floor(s.x),Math.floor(s.y))):s.y>H-3.1&&s.vy>0){s.l=0;puff(s.x,s.y,'#ffb21f',5,3)}}G.shots=G.shots.filter(s=>s.l>0);
  camera(dt)}
 function boss(dt,p){const B=G.boss;if(!B)return;
  if(B.dead){B.dead+=dt;return}if(!p)return;
@@ -689,7 +710,7 @@ function boss(dt,p){const B=G.boss;if(!B)return;
 function bonk(p,o){const v=G.tiles[o.y][o.x];
  if(v==9){G.tiles[o.y][o.x]=4;G.bump[o.x+','+o.y]=1;const k=G.rock.find(q=>q.x==o.x&&q.y==o.y);if(k)k.t=12;G.meat.push({f:rockK(Math.max(0,G.rock.indexOf(k))),x:o.x+.5,y:o.y,up:.5,vx:2.4*(p.dir||1),vy:0,l:14});S.brick();S.heart();puff(o.x+.5,o.y+.5,'#9a9aa8',10,5)}
  if(v==10){G.tiles[o.y][o.x]=4;G.bump[o.x+','+o.y]=1;const h=G.hid.find(q=>q.x==o.x&&q.y==o.y);if(h?.bug){G.portal={x:o.x+2.5,y:h.g};G.msg=['B#G! Um portal bugado apareceu…',4];S.turbo();S.star();shake=calm?0:.3;for(let i=0;i<24;i++)parts.push({x:o.x+rnd(0,3),y:o.y+rnd(0,4),vx:rnd(-4,4),vy:rnd(-5,2),c:['#19f0c8','#ff3df0','#fff23d'][i%3],r:rnd(.06,.16),l:.7})}else{const n=wfx(p.k,'h','cartola')?15:5;fruits+=n;score[p.k].f+=n;S.fruit();G.msg=[`Bloco invisível! +${n} pitangas`,2];puff(o.x+.5,o.y-.3,'#ff5a4d',12,5);hud()}}
- if(v==8){G.tiles[o.y][o.x]=4;G.bump[o.x+','+o.y]=1;G.vine={x:o.x+.5,y:o.y,h:0};S.star();puff(o.x+.5,o.y,'#5ac04a',14,5);G.msg=['Um pé de feijão! Encoste nele e pule para subir.',5]}
+ if(v==8){G.tiles[o.y][o.x]=4;G.bump[o.x+','+o.y]=1;{let b=null;for(const d of[1,-1,2,-2]){let r=o.y;while(r<H&&!tile(G,o.x+d,r))r++;if(r>o.y&&r<H&&(solid(tile(G,o.x+d,r))||tile(G,o.x+d,r)==5)){b=[o.x+d+.5,r];break}}G.vine=b?{x:b[0],y:b[1],h:0}:{x:o.x+.5,y:o.y,h:0}}S.star();puff(o.x+.5,o.y,'#5ac04a',14,5);G.msg=['Um pé de feijão! Encoste nele e aperte o pulo.',5]}
  if(v==2){G.tiles[o.y][o.x]=0;S.brick();puff(o.x+.5,o.y+.5,'#d9773a',10,5);if(fx(p.k,'martelo')){pick(p,'c');pick(p,'c')}}
  if(v==3||v==7){G.tiles[o.y][o.x]=4;G.bump[o.x+','+o.y]=1;
   if(v==7){p.hp=Math.min(p.hp+1,maxHp(p.k)+1);S.heart();puff(o.x+.5,o.y-.4,'#ff5a7a',14);parts.push({x:o.x+.5,y:o.y-.4,vx:0,vy:-6,c:'heart',r:.35,l:.8});hud()}
@@ -1046,7 +1067,7 @@ function draw(){if(GM=='b'){bdraw();return}const s=SC1;X.setTransform(s,0,0,s,0,
   if(o.k=='s'){el(X,o.x,o.y+b,.62+Math.sin(time*5)*.05,.62,'#fff5');star(X,o.x,o.y+b,.45,'#ffc928')}else{el(X,o.x,o.y+b,.23,.21,'#f03a35',.05);el(X,o.x-.08,o.y+b-.07,.06,.045,'#fff');el(X,o.x+.06,o.y+b-.25,.12,.05,'#2f9a48',.03,-.5)}}
  if(G.vine){const v=G.vine,top=Math.max(-3,v.y-v.h);for(const[c,w]of[[INK,.3],['#3f9a3a',.19]]){X.strokeStyle=c;X.lineWidth=w;X.lineCap='round';X.beginPath();X.moveTo(v.x,v.y);for(let y=v.y;y>top;y-=.25)X.lineTo(v.x+Math.sin(y*2.2)*.16,y);X.stroke()}for(let y=v.y-.5,i=0;y>top;y-=.75,i++)leaf(v.x+Math.sin(y*2.2)*.16,y,.62,i%2?-.35:Math.PI+.35)}
  for(const m of G.meat){X.save();X.translate(m.x,m.y-.32+(m.up>0?m.up*1.6:0));X.scale(1.05,1.05);if(m.l<3&&Math.sin(time*20)>0)X.globalAlpha=.4;foodArt(X,m.f);X.restore()}
- for(const e of G.en)if(e.x>x0&&e.x<x1)enemy(e);
+ for(const e of G.en)if(e.x>x0&&e.x<x1){enemy(e);if(e.dead)continue;if(e.near&&e.gun&&e.gun<.5){X.save();X.translate(e.x,e.y-1.05-(.5-e.gun)*.3);X.scale(.5,.5);if(SHOT[G.L.sec]){X.translate(-.5,-.5);bico(X,SHOT[G.L.sec])}else{el(X,0,0,.32,.32,'#ff7a1f',.05);el(X,0,0,.16,.16,'#ffe27a')}X.restore()}else if(e.bang>0){X.font='400 .8px "Lilita One",Nunito,sans-serif';X.textAlign='center';X.textBaseline='middle';X.lineWidth=.14;X.strokeStyle=INK;X.strokeText('!',e.x,e.y-1.25);X.fillStyle='#ff5a4d';X.fillText('!',e.x,e.y-1.25)}}
  if(G.boss)drawBoss(G.boss);
  for(const o of G.proj){X.save();X.translate(o.x,o.y);X.scale(o.d,1);throwArt(X,o.k,o.t);X.restore()}
  for(const q of G.shots)if(q.art){X.save();X.translate(q.x,q.y);X.rotate(time*9);X.scale(.7,.7);X.translate(-.5,-.5);bico(X,q.art);X.restore()}else{el(X,q.x,q.y,.32,.32,'#ff7a1f',.05);el(X,q.x,q.y,.16,.16,'#ffe27a')}
