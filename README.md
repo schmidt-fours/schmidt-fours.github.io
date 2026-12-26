@@ -1,1 +1,3 @@
-# schmidt-fours.github.io
+# Família Schmidt
+
+Jogos da nossa família.
