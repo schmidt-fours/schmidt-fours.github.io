@@ -61,10 +61,10 @@ canvas{display:block}
 .st{color:var(--sun);letter-spacing:2px;font-size:19px}
 #rec .nums{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
 #rec .nums button{min-height:44px;border-radius:12px;background:#ecd9a8;font:400 20px "Lilita One",sans-serif;padding:0}#rec .nums button[aria-pressed=true]{background:var(--ink);color:#fff}
-:is(#rec,#brec) ol{list-style:none;margin:0;padding:0;display:grid;gap:7px}
-:is(#rec,#brec) li{display:grid;grid-template-columns:32px 52px minmax(0,1fr) auto;gap:8px;align-items:center;background:#bfe6f5;border-radius:16px;padding:5px 12px 5px 8px}
-:is(#rec,#brec) li.first{background:var(--sun)}:is(#rec,#brec) li.none{background:#ecd9a8}
-:is(#rec,#brec) li canvas{width:52px;height:52px}:is(#rec,#brec) li .big{font-size:21px;text-align:center}:is(#rec,#brec) li .nm{text-align:left}:is(#rec,#brec) li .tm{font-size:25px;text-align:right;display:block}:is(#rec,#brec) li small{font-size:13px;display:block;text-align:right}
+#rec ol{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+#rec li{display:grid;grid-template-columns:32px 52px minmax(0,1fr) auto;gap:8px;align-items:center;background:#bfe6f5;border-radius:16px;padding:5px 12px 5px 8px}
+#rec li.first{background:var(--sun)}#rec li.none{background:#ecd9a8}
+#rec li canvas{width:52px;height:52px}#rec li .big{font-size:21px;text-align:center}#rec li .nm{text-align:left}#rec li .tm{font-size:25px;text-align:right;display:block}#rec li small{font-size:13px;display:block;text-align:right}
 #rec .join{border-top:3px dashed #d9c48c;padding-top:12px;display:grid;gap:8px}
 #rec input{width:100%;min-height:48px;font:700 16px Nunito,sans-serif;border:3px solid var(--ink);border-radius:14px;padding:6px 10px;background:#fff;color:var(--ink);user-select:text;-webkit-user-select:text}
 #rec .two{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}#rec .two .alt{padding:0 18px}
@@ -72,7 +72,11 @@ canvas{display:block}
 #si{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#si button{background:#ecd9a8;border-radius:16px;padding:4px 2px 7px;border:3px solid transparent;display:grid;justify-items:center;line-height:1.2;font-size:15px}#si button.on{background:#bfe6f5}#si button[aria-pressed=true]{border-color:var(--red);background:#fff}#si canvas{width:84px;height:84px}
 .go:disabled{background:#b9a77a;box-shadow:none;cursor:default}
 .lab{font-weight:900;font-size:15px;margin:0 0 -6px!important}#bopt{display:grid;gap:11px}#bopt[hidden],#brow[hidden]{display:none}
-#bbg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#bbg button{min-height:46px;border-radius:12px;border:3px solid transparent;color:#fff;font-size:13px;line-height:1.1;padding:3px;text-shadow:0 1px 3px #000c}#bbg button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 3px var(--sun)}#bbg button:disabled{filter:grayscale(1) brightness(.7)}#bbg button:first-child{grid-column:span 4;background:linear-gradient(90deg,#4fc3f0,#ff9a62,#3a2470,#f7a93b,#46b04a)}
+#setup .card{gap:10px;padding:14px}#setup h1{font-size:clamp(28px,8.4vw,44px);line-height:1}#setup #hello{font-size:16px;margin:-4px 0 0}#setup .heroes{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#setup .hc{border-radius:15px}#setup .hc button{padding:4px 2px 7px;font-size:12.5px;font-weight:800}#setup .hc canvas{max-width:92px}#setup .hc .big{font-size:clamp(14px,3.9vw,20px);overflow:visible}#hsel{font-size:14.5px;margin:-4px 0 0;line-height:1.25}#hsel:empty{display:none}#setup .seg button{min-height:42px;font-size:15px}
+#bfun{display:grid;grid-template-columns:1fr auto;align-items:center;min-height:50px;border-radius:15px;border:3px solid var(--ink);color:#fff;font-weight:900;font-size:16px;padding:4px 6px 4px 14px;text-align:left;text-shadow:0 1px 3px #000c}#bfun i{font-style:normal;font-size:14px;background:#fff6df;color:var(--ink);text-shadow:none;border-radius:10px;padding:6px 12px}
+#como summary{cursor:pointer;text-align:center;font-weight:900;font-size:15px;padding:7px;list-style:none;text-decoration:underline}#como summary::-webkit-details-marker{display:none}#como p{font-size:15px;margin:2px 0}.row.mini{margin-top:-6px}.row.mini button{background:none;font-weight:800;font-size:14px;min-height:40px;text-decoration:underline}
+.b5{list-style:none;margin:0;padding:0;display:grid;gap:5px}.b5 li{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center;background:#ecd9a8;border-radius:12px;padding:6px 12px;font-weight:900;font-size:16px;text-align:left}.b5 li b{font:400 20px "Lilita One",sans-serif;text-align:right}.b5 li:first-child{background:var(--sun)}.b5 li.eu{background:#1f8f4e;color:#fff}.b5 li.v{opacity:.55}.b5 small{font-weight:700;margin-left:6px;opacity:.85}
+#mode[hidden]{display:none}#bbg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#bbg button{min-height:46px;border-radius:12px;border:3px solid transparent;color:#fff;font-size:13px;line-height:1.1;padding:3px;text-shadow:0 1px 3px #000c}#bbg button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 3px var(--sun)}#bbg button:disabled{filter:grayscale(1) brightness(.7)}#bbg button:first-child{grid-column:span 3;background:linear-gradient(90deg,#4fc3f0,#ff9a62,#3a2470,#f7a93b,#46b04a)}
 .newrec{background:var(--sun);border-radius:14px;padding:8px;font:400 23px/1.15 "Lilita One",sans-serif}
 #ov canvas{width:120px;height:120px;margin:auto}
 </style>
@@ -82,18 +86,18 @@ canvas{display:block}
 <section id="pin" class="pg" hidden><div class="card" style="width:min(400px,100%)"><canvas id="pc" width="220" height="220"></canvas><h2 id="pt"></h2><p id="pm" role="status"></p><div id="pd" aria-hidden="true"></div><div id="pk"></div><div class="row"><button class="alt" id="pb">Voltar</button><button class="alt" id="pf">Esqueci a senha</button></div></div></section>
 <section id="setup" class="pg"><div class="card">
 <h1>Família Schmidt</h1>
-<p class="big" style="font-size:19px;margin-top:-8px">Joaquim, Theodora, Ju e Diego</p>
 <noscript><p style="background:#ffc928;border-radius:14px;padding:12px;font-size:18px"><b>O jogo não roda neste visualizador.</b><br>Volte, segure o dedo no arquivo, escolha Abrir com e depois Chrome.</p><style>#mode,#diff,#toMap,#hint{display:none!important}</style></noscript>
 <div id="hello"></div><div class="seg" id="game"></div>
 <div class="seg" id="mode"></div>
-<p id="hint"></p>
 <div class="heroes" id="heroes"></div>
+<p id="hsel"></p>
 <div class="seg" id="diff"></div>
-<div id="bopt" hidden><p class="lab">Velocidade</p><div class="seg" id="bspeed"></div><p class="lab">Fundo</p><div id="bbg"></div></div>
+<div id="bopt" hidden><p class="lab">Velocidade</p><div class="seg" id="bspeed"></div><button id="bfun"></button></div>
 <button class="go" id="toMap">Escolher fase</button>
-<div class="row"><button class="alt" id="out">Trocar de pessoa</button><button class="alt" id="npin">Mudar senha</button></div>
-<div class="row" id="brow" hidden><button class="alt" id="bshop">Lojinha</button><button class="alt" id="brecs">Recordes</button></div></div></section>
-<section id="brec" class="pg" hidden><div class="card"><h2>Recordes do Empilha</h2><div class="seg" id="bd"></div><p style="font-size:14px;margin:2px 0 -4px">Velocidade em que a partida começou</p><div class="seg" id="bdv"></div><ol id="bl"></ol><p id="bo" style="font-size:14px"></p><button class="go" id="bb">Voltar</button></div></section>
+<div class="row" id="brow" hidden><button class="alt" id="bshop">Lojinha</button><button class="alt" id="brecs">Recordes</button></div>
+<details id="como"><summary>Como jogar</summary><p id="hint"></p></details>
+<div class="row mini"><button id="out">Trocar de pessoa</button><button id="npin">Mudar senha</button></div></div></section>
+<section id="brec" class="pg" hidden><div class="card"><h2>5 melhores do Empilha</h2><div class="seg" id="bd"></div><p style="font-size:14px;margin:2px 0 -4px">Velocidade em que a partida começou</p><div class="seg" id="bdv"></div><ol id="bl" class="b5"></ol><p id="bm" style="font-size:15px"></p><p id="bo" style="font-size:14px"></p><button class="go" id="bb">Voltar</button></div></section>
 <section id="map" class="pg" hidden><div class="card"><h2>Escolha a fase</h2><div class="lv" id="lv"></div><div id="sv"></div>
 <div class="row"><button class="alt" id="toShop">Lojinha</button><button class="alt" id="toRec">Recordes</button><button class="alt" id="back">Trocar</button></div></div></section>
 <section id="shop" class="pg" hidden><div class="card" id="card-shop"><h2 id="sh2">Lojinha</h2><div id="sk"></div><p class="big" id="sp" style="font-size:28px;color:var(--red)"></p><div class="seg" id="st"></div><div id="si"></div><p id="sd"></p><button class="go" id="sb"></button><p style="font-size:14px">As pitangas entram aqui quando a fase termina. Cada estrela nova vale mais 10.</p><button class="alt" id="sx">Voltar</button></div></section>
@@ -681,22 +685,23 @@ for(const i of['map','shop','rec','brec','adm'])$(i).firstElementChild.insertAdj
 $('out').onclick=login;$('npin').onclick=()=>askPin(me,setup,setup,'new');
 /* a Rota das Lagoas ainda está em teste: só a conta do Diego vê e joga */
 const rok=()=>me=='p4';
-function setup(){if(!me)return login();if(save.game=='r'&&!rok())save.game='a';GM='a';show('setup');$('hello').innerHTML=`Olá, <b>${HERO[me].n}</b>! Você já passou ${count(me)} de ${LEVELS.length} fases.`;const bg=save.game=='b',rg=rok()&&save.game=='r';if(rg&&save.mode!='solo'){save.mode='solo';save.team=[me]}
+function setup(){if(!me)return login();if(save.game=='r'&&!rok())save.game='a';GM='a';show('setup');$('hello').innerHTML=`Olá, <b>${HERO[me].n}</b>! ${count(me)} de ${LEVELS.length} fases da Aventura.`;const bg=save.game=='b',rg=rok()&&save.game=='r';if(rg&&save.mode!='solo'){save.mode='solo';save.team=[me]}
  $('game').innerHTML=`<button aria-pressed="${!bg&&!rg}">Aventura</button><button aria-pressed="${bg}">Empilha</button>${rok()?`<button aria-pressed="${rg}">Rota</button>`:''}`;[...$('game').children].forEach((b,i)=>b.onclick=()=>{save.game='abr'[i];store();setup()});$('bopt').hidden=!bg;$('brow').hidden=!bg&&!rg;$('toMap').textContent=bg||rg?'Jogar':'Escolher fase';
  const M=MODES[save.mode];
  $('mode').innerHTML=Object.entries(MODES).filter(([k])=>!rg||k=='solo').map(([k,m])=>`<button data-m="${k}" aria-pressed="${k==save.mode}">${m[0]}</button>`).join('');
  for(const b of $('mode').children)b.onclick=()=>{save.mode=b.dataset.m;const m=MODES[save.mode];save.team=save.team.slice(0,m[2]);save.team=[me];turn=0;store();setup()};
- $('hint').textContent=save.mode=='duo'?(touch?'Cada um digita a própria senha e usa um lado da tela.':'Escolha 2 pessoas. Jogador 1: A, D e W. Jogador 2: setas.'):M[3]+(touch?' Na tela: arraste o dedo para andar e toque para pular. O botão redondo claro joga algo nos inimigos.':' Setas para andar, espaço ou clique para pular, F para jogar.');
+ $('mode').hidden=rg;$('hint').textContent=save.mode=='duo'?(touch?'Cada um digita a própria senha e usa um lado da tela.':'Escolha 2 pessoas. Jogador 1: A, D e W. Jogador 2: setas.'):M[3]+(touch?' Na tela: arraste o dedo para andar e toque para pular. O botão redondo claro joga algo nos inimigos.':' Setas para andar, espaço ou clique para pular, F para jogar.');
  if(bg)$('hint').textContent=save.mode=='duo'?'Cada um digita a própria senha. Fazer 2 linhas ou mais de uma vez manda caixotes para o outro.':(save.mode=='turn'?'Cada um joga uma partida e no fim sai a classificação. ':'Complete linhas para encher o poder. ')+(touch?'Toque para girar e arraste para mover. Dois toques na seta para baixo soltam a peça.':'Setas movem e giram, espaço ou duas vezes para baixo solta, Enter usa o poder.');
  if(rg)$('hint').textContent='Rota das Lagoas: de Porto Alegre até Osório. '+(touch?'Mão esquerda pilota, acelera e freia; mão direita atira. Segure para atirar sem parar. Encoste no chimarrão para reabastecer.':'Setas pilotam, seta para cima acelera, para baixo freia, espaço atira sem limite.')+(save.mode=='turn'?' A vez troca quando alguém perde os corações.':'');
  const solo=save.mode=='solo',lk=k=>solo?left(me,k)>0:!inn.has(k);
- $('heroes').innerHTML=Object.entries(HERO).map(([k,h])=>{const i=save.team.indexOf(k),n=left(me,k),L=lk(k);return`<div class="hc ${i>=0?'sel':''} ${L?'lk':''}" data-k="${k}"><button aria-pressed="${i>=0}"><canvas width="240" height="240"></canvas><span class="big">${h.n}</span>${L?solo?`Abre com mais ${n} ${n==1?'fase':'fases'}`:'Toque e digite a senha':bg?BP[CHARS[k].pw].d:rg?RV[k].n:h.d}</button>${i>=0&&!solo?`<i>${i+1}</i>`:''}</div>`}).join('');
+ $('heroes').innerHTML=Object.entries(HERO).map(([k,h])=>{const i=save.team.indexOf(k),n=left(me,k),L=lk(k);return`<div class="hc ${i>=0?'sel':''} ${L?'lk':''}" data-k="${k}"><button aria-pressed="${i>=0}"><canvas width="240" height="240"></canvas><span class="big">${h.n}</span>${L?solo?`Faltam ${n}`:'Senha':''}</button>${i>=0&&!solo?`<i>${i+1}</i>`:''}</div>`}).join('');
  for(const b of $('heroes').children){const k=b.dataset.k;portrait(b.querySelector('canvas'),k);b.firstChild.onclick=()=>{
-  if(solo){if(lk(k)){S.hurt();return}save.team=[k]}
+  if(solo){if(lk(k)){S.hurt();$('hsel').textContent=`${HERO[k].n} abre com mais ${left(me,k)} ${left(me,k)==1?'fase':'fases'} da Aventura.`;return}save.team=[k]}
   else{const add=()=>{inn.add(k);if(!save.team.includes(k)){if(save.team.length>=M[2])save.team.pop();save.team.push(k)}store();setup()};if(!inn.has(k))return askPin(k,add,setup);const i=save.team.indexOf(k);if(i>=0){if(k!=me)save.team.splice(i,1)}else return add()}
   turn=0;store();setup()}}
+ $('hsel').textContent=solo&&save.team[0]?bg?BP[CHARS[save.team[0]].pw].d:rg?RV[save.team[0]].n:HERO[save.team[0]].d:save.mode=='duo'&&save.team.length<2?'Toque na segunda pessoa e digite a senha dela.':save.mode=='turn'?'Toque em quem vai jogar, na ordem.':'';
  {const f=M[1]-save.team.length;$('toMap').disabled=f>0;if(f>0)$('toMap').textContent=f==1?'Falta 1 pessoa':`Faltam ${f} pessoas`}
- $('diff').innerHTML=`<button aria-pressed="${save.easy}">Fácil: 5 vidas, mais calmo, sem recorde</button><button aria-pressed="${!save.easy}">Normal: 5 vidas, vale recorde</button>`;
+ $('diff').innerHTML=`<button aria-pressed="${save.easy}">Fácil, sem recorde</button><button aria-pressed="${!save.easy}">Normal, vale recorde</button>`;
  [...$('diff').children].forEach((b,i)=>b.onclick=()=>{save.easy=!i;store();setup()});if(bg)bsetup()}
 $('toMap').onclick=()=>{audio();save.game=='r'?rsel():save.game=='b'?bstart():map()};$('back').onclick=setup;
 /* ---------- recordes: melhor tempo e mais pitangas, por fase e por pessoa ("g" = em grupo) ---------- */
@@ -730,6 +735,7 @@ function mergeMore(d){let n=mergeEarn(d.earn);for(const k of['p1','p2','p3','p4'
  for(const k of['p1','p2','p3','p4']){for(let i=0;i<LEVELS.length;i++)for(const v of Array.isArray(d.gem?.[k]?.[i])?d.gem[k][i]:[]){const a=((save.gem=save.gem||{})[k]=save.gem[k]||{});if([0,1,2].includes(v)&&!(a[i]||[]).includes(v)){(a[i]=a[i]||[]).push(v);n++}}for(const i of Array.isArray(d.sky?.[k])?d.sky[k]:[])if(LEVELS[i]&&!((save.sky=save.sky||{})[k]||[]).includes(i)){(save.sky[k]=save.sky[k]||[]).push(i);n++}}
  for(const st of[0,1,2,3,4,5])for(const k of['p1','p2','p3','p4','g']){const r=d.rr?.[st]?.[k],p=Math.round(r?.p),t=Math.round(r?.t);if(p>0&&p<1e7&&t>=0&&t<1e5){const q=((save.rr=save.rr||{})[st]=save.rr[st]||{});if(!q[k]||p>q[k].p){q[k]={p,t};n++}}if(k!='g')for(const[F,mx]of[['rs',5],['rm',3]])for(const v of Array.isArray(d[F]?.[k]?.[st])?d[F][k][st]:[]){const q=((save[F]=save[F]||{})[k]=save[F][k]||{});if(Number.isInteger(v)&&v>=0&&v<mx&&!(q[st]||[]).includes(v)){(q[st]=q[st]||[]).push(v);n++}}}
  for(const d2 of[0,1,2])for(const k of['p1','p2','p3','p4']){const r=d.br?.[d2]?.[k],p=Math.round(r?.p),l=Math.round(r?.l);if(!(p>0&&p<1e8&&l>=0&&l<1e5))continue;const a=save.br[d2]=save.br[d2]||{};if(!a[k]||p>a[k].p){a[k]={p,l};n++}}
+ for(let q=0;q<12;q++){const z=(q/4|0)+'-'+q%4;for(const r of Array.isArray(d.b5?.[z])?d.b5[z].slice(0,5):[]){const p=Math.round(r?.p),l=Math.round(r?.l);if(!HERO[r?.k]||!(p>0&&p<1e8&&l>=0&&l<1e5)||!/^[a-z0-9]{1,8}$/.test(r.i))continue;const o=JSON.stringify(save.b5?.[z]||[]);b5add(z,{k:r.k,p,l,i:r.i});if(JSON.stringify(save.b5[z])!=o)n++}}
  for(let q=0;q<12;q++)for(const k of['p1','p2','p3','p4']){const z=(q/4|0)+'-'+q%4,r=d.bv?.[z]?.[k],p=Math.round(r?.p),l=Math.round(r?.l);if(!(p>0&&p<1e8&&l>=0&&l<1e5))continue;const a=(save.bv=save.bv||{})[z]=save.bv[z]||{};if(!a[k]||p>a[k].p){a[k]={p,l};n++}}
  return n}
 if(!save.v5){save.v5=1;const r=save.rec;save.rec={};oldRec(r);store()}
@@ -773,7 +779,7 @@ $('rjoin').onclick=()=>{const v=$('rcode').value;if(!v.trim())return say('Cole p
 /* placar automático: cada aparelho guarda o seu documento; só funciona para quem entrou no Claude e pode editar */
 let DB=null,busy=false,again=false,ro=false;
 if(!save.dev){save.dev='a'+Math.random().toString(36).slice(2,12);store()}
-const pack=()=>JSON.parse(JSON.stringify({r4:save.rec,done:save.done,earn:save.earn,items:save.items,paid:save.paid||{},sp:save.sp||{},gem:save.gem||{},sky:save.sky||{},rr:save.rr||{},rs:save.rs||{},rm:save.rm||{},rv:2,br:save.br,bv:save.bv||{}}));
+const pack=()=>JSON.parse(JSON.stringify({r4:save.rec,done:save.done,earn:save.earn,items:save.items,paid:save.paid||{},sp:save.sp||{},gem:save.gem||{},sky:save.sky||{},rr:save.rr||{},rs:save.rs||{},rm:save.rm||{},rv:2,br:save.br,bv:save.bv||{},b5:save.b5||{}}));
 async function push(){if(!DB||ro)return;if(busy){again=true;return}busy=true;
  try{await DB.doc('recordes/'+save.dev).set(pack())}catch(e){if(e?.code=='invalid_argument')ro=true}
  busy=false;if(again){again=false;push()}}
@@ -1297,7 +1303,7 @@ function bdeck(){const d=$('deck'),b=(p,k,l,c=k)=>`<button data-p="${p}" data-k=
  d.className=B.duo?'bd':'bl';d.innerHTML=B.duo?[0,1].map(p=>`<div class="pad">${L(p)+D(p)+Q(p)+T(p)+Z(p)}</div>`).join(''):`<div class="pad">${L(0)+D(0)+Q(0)}</div><div class="pad">${Z(0)+T(0)}</div>`;d.hidden=false;resize();bfull()}
 function bfull(){for(const p of B.pl)$('deck').querySelector(`[data-p="${p.id}"].x`)?.classList.toggle('full',p.pow>=BNEED)}
 function bhud(){if(scr!='bplay')return;const el=$('hud'),q0=B.pl[0],pl=(a,b)=>`<span class="pill">${a} <b>${b}</b></span>`;
- el.innerHTML=(B.duo?B.pl.map(p=>pl(HERO[p.k].n,p.score)).join(''):pl('Pontos',q0.score)+pl('Nível',q0.lvl+1)+(q0.help?`<span class="pill"><b style="color:#ff7d8a">${'♥'.repeat(q0.help)}</b></span>`:''))+`<button id="snd" aria-label="Som">${ico(mute?'off':'on')}</button><button id="pz" aria-label="Pausar">${ico('pause')}</button>`;
+ el.innerHTML=(B.duo?B.pl.map(p=>pl(HERO[p.k].n,p.score)).join(''):`<span class="pill">Agora <b style="color:#7dffb0">${q0.score}</b></span>`+pl('Nível',q0.lvl+1)+(q0.help?`<span class="pill"><b style="color:#ff7d8a">${'♥'.repeat(q0.help)}</b></span>`:''))+`<button id="snd" aria-label="Som">${ico(mute?'off':'on')}</button><button id="pz" aria-label="Pausar">${ico('pause')}</button>`;
  $('snd').onclick=()=>{mute=save.mute=!mute;store();bhud()};$('pz').onclick=bpause;bfull()}
 function hit(p,k){B?.q.push([p,k])}
 /* gestos na tela: toque gira, arrastar move de casa em casa, puxar para baixo desce, puxão rápido solta */
@@ -1344,9 +1350,14 @@ function bstep(d){shake=Math.max(0,shake-d);
 function bparts(p,d){for(const o of p.pz){o.x+=o.vx*d;o.y+=o.vy*d;o.vy+=22*d;o.l-=d}p.pz=p.pz.filter(o=>o.l>0)}
 function bover(p){p.over=1;p.m=null;B.end=1.3;S.hurt();B.lose=p}
 /* guarda pontos e pitangas desta partida; pode ser chamada várias vezes sem contar em dobro */
-function bbank(p){const A=acct(p.k),e=save.earn[save.dev]=save.earn[save.dev]||{},g=p.lines*2+Math.floor(p.lvl*5),d=g-(p.gb||0);if(d>0){e[A]=(e[A]||0)+d;p.gb=g}
+/* 5 melhores resultados por dificuldade e velocidade: [{k: pessoa, p: pontos, l: linhas, i: partida}] */
+function b5add(z,r){const t=save.b5=save.b5||{},a=(t[z]||[]).filter(q=>q.i!=r.i||q.k!=r.k||q.p>r.p);if(a.some(q=>q.k==r.k&&q.p==r.p)||a.some(q=>q.i==r.i&&q.k==r.k)){t[z]=a;return}a.push(r);t[z]=a.sort((x,y)=>y.p-x.p).slice(0,5)}
+/* recordes guardados antes desta lista entram nela */
+function b5seed(){for(const z in save.bv||{})for(const k in save.bv[z]){const r=save.bv[z][k];if(r?.p>0&&!(save.b5?.[z]||[]).some(q=>q.k==k&&q.p>=r.p))b5add(z,{k,p:r.p,l:r.l||0,i:'v'})}}
+const b5html=(z,id,k0)=>{const a=save.b5?.[z]||[];return`<ol class="b5">${[0,1,2,3,4].map(n=>{const r=a[n];return r?`<li class="${id&&r.i==id&&r.k==k0?'eu':''}"><span>${n+1}º</span><span>${HERO[r.k].n}<small>${r.l} linhas</small></span><b>${r.p}</b></li>`:`<li class="v"><span>${n+1}º</span><span>vazio</span><b>0</b></li>`}).join('')}</ol>`};
+function bbank(p){p.id=p.id||Math.random().toString(36).slice(2,8);const A=acct(p.k),e=save.earn[save.dev]=save.earn[save.dev]||{},g=p.lines*2+Math.floor(p.lvl*5),d=g-(p.gb||0);if(d>0){e[A]=(e[A]||0)+d;p.gb=g}
  if(p.score>0){const bk=B.d+'-'+B.v,a=(save.bv=save.bv||{})[bk]=save.bv[bk]||{},top=Math.max(0,...Object.values(a).map(r=>r.p)),mine=a[A]?.p||0;
-  if(p.score>top)p.nw=`Novo recorde da família!<br>${HERO[A].n}: ${p.score}`;else if(p.score>mine)p.nw=p.nw&&p.nw.startsWith('Novo')?p.nw:`${HERO[A].n} bateu o próprio recorde: ${p.score}!`;if(p.score>mine)a[A]={p:p.score,l:p.lines}}
+  if(p.score>top)p.nw=`Novo recorde da família!<br>${HERO[A].n}: ${p.score}`;else if(p.score>mine)p.nw=p.nw&&p.nw.startsWith('Novo')?p.nw:`${HERO[A].n} bateu o próprio recorde: ${p.score}!`;b5seed();b5add(bk,{k:A,p:p.score,l:p.lines,i:p.id});if(p.score>mine)a[A]={p:p.score,l:p.lines}}
  if(d>0||p.score>0){store();push()}return[A,g]}
 const btopRec=()=>Math.max(0,...Object.values(save.bv?.[B.d+'-'+B.v]||{}).map(r=>r.p));
 function bfinish(){paused=true;const gain=[];for(const p of B.pl){const[A,g]=bbank(p);if(g)gain.push(`${HERO[A].n} +${g}`)}const nw=B.pl.map(p=>p.nw).filter(Boolean).join('<br>');
@@ -1355,16 +1366,17 @@ function bfinish(){paused=true;const gain=[];for(const p of B.pl){const[A,g]=bba
  if(B.duo){const w=B.pl.find(q=>q!=B.lose);overlay(`<h2>${HERO[w.k].n} venceu!</h2><p>${B.pl.map(q=>`${HERO[q.k].n}: ${q.score} pontos, ${q.lines} linhas`).join('<br>')}</p>${rec}${lj}${end}`,w.k);btn();return}
  if(save.mode=='turn'){bround.push([p.k,p.score,p.lines]);turn++;if(turn<save.team.length){const k=save.team[turn];overlay(`<h2>${HERO[p.k].n}: ${p.score} pontos</h2>${rec}${lj}<button class="go" id="a">Vez de ${HERO[k].n}</button>`,p.k);$('a').onclick=()=>{audio();bgame()};return}
   turn=0;const r=[...bround].sort((a,b)=>b[1]-a[1]);overlay(`<h2>${HERO[r[0][0]].n} venceu a rodada!</h2>${rec}<p style="font-size:19px">${r.map((q,i)=>`${i+1}º ${HERO[q[0]].n}: ${q[1]} pontos`).join('<br>')}</p>${lj}${end}`,r[0][0]);btn();return}
- overlay(`<h2>Fim de jogo!</h2><p class="big" style="font-size:34px;color:var(--red)">${p.score} pontos</p><p>${p.lines} linhas, nível ${p.lvl+1}<br>${BDIF[B.d]}, começando ${BSPN[B.v]}</p>${rec}${lj}${end}`,p.k);btn()}
+ overlay(`<h2>Fim de jogo!</h2><p class="big" style="font-size:34px;color:var(--red)">${p.score} pontos</p><p>${p.lines} linhas, nível ${p.lvl+1}<br>${BDIF[B.d]}, começando ${BSPN[B.v]}</p>${rec}<p class="lab">5 melhores</p>${b5html(B.d+'-'+B.v,p.id,acct(p.k))}${lj}${end}`,p.k);btn()}
 function bsetup(){const q=save.bset,set=(id,a,f)=>{$(id).innerHTML=a.map((n,i)=>`<button aria-pressed="${q[f]==i}">${n}</button>`).join('');[...$(id).children].forEach((b,i)=>b.onclick=()=>{q[f]=i;store();setup()})};
  set('diff',BDIF,'d');set('bspeed',BSPD.map(a=>a[0]),'v');if(q.bg>=0&&!can(q.bg))q.bg=-1;
- $('bbg').innerHTML=`<button data-i="-1" aria-pressed="${q.bg<0}">Viagem: muda a cada nível</button>`+LEVELS.map((L,i)=>{const ok=!L.sec||can(i);return`<button data-i="${i}" ${ok?'':'disabled'} aria-pressed="${q.bg==i}" style="background:linear-gradient(${L.sky[0]},${L.near})">${ok?L.n:'?'}</button>`}).join('');
- for(const b of $('bbg').children)b.onclick=()=>{q.bg=+b.dataset.i;store();setup()}}
+ const L=LEVELS[q.bg],f=$('bfun');f.style.background=L?`linear-gradient(${L.sky[0]},${L.near})`:'linear-gradient(90deg,#4fc3f0,#ff9a62,#3a2470,#f7a93b,#46b04a)';f.innerHTML=`<span>Fundo: ${L?L.n:'viagem'}</span><i>Trocar</i>`;f.onclick=bfundo}
+/* escolha do fundo em uma tela só dela, só com os já abertos */
+function bfundo(){const q=save.bset,op=LEVELS.map((L,i)=>[L,i]).filter(([L,i])=>!L.sec||can(i)),f=LEVELS.length-op.length;overlay(`<h2>Fundo do Empilha</h2><div id="bbg"><button data-i="-1" aria-pressed="${q.bg<0}">Viagem: muda a cada nível</button>${op.map(([L,i])=>`<button data-i="${i}" aria-pressed="${q.bg==i}" style="background:linear-gradient(${L.sky[0]},${L.near})">${L.n}</button>`).join('')}</div>${f?`<p>Mais ${f} ${f==1?'fundo abre':'fundos abrem'} jogando a Aventura.</p>`:''}<button class="alt" id="c">Voltar</button>`);for(const b of $('bbg').children)b.onclick=()=>{q.bg=+b.dataset.i;store();setup()};$('c').onclick=setup}
 let bdv=0,bdw=0;
-function brecords(){show('brec');$('bd').innerHTML=BDIF.map((n,i)=>`<button aria-pressed="${i==bdv}">${n}</button>`).join('');[...$('bd').children].forEach((b,i)=>b.onclick=()=>{bdv=i;brecords()});
+function brecords(){b5seed();show('brec');$('bd').innerHTML=BDIF.map((n,i)=>`<button aria-pressed="${i==bdv}">${n}</button>`).join('');[...$('bd').children].forEach((b,i)=>b.onclick=()=>{bdv=i;brecords()});
  $('bdv').innerHTML=BSPD.map((n,i)=>`<button aria-pressed="${i==bdw}">${n[0]}</button>`).join('');[...$('bdv').children].forEach((b,i)=>b.onclick=()=>{bdw=i;brecords()});
  const ol=Object.entries(save.br[bdv]||{}).sort((x,y)=>y[1].p-x[1].p);$('bo').textContent=ol.length?`Antes de separar por velocidade, no ${BDIF[bdv]}: ${ol.map(([k,r])=>HERO[k].n+' '+r.p).join(', ')}.`:'';
- const a=save.bv?.[bdv+'-'+bdw]||{};$('bl').innerHTML=Object.keys(HERO).sort((x,y)=>(a[y]?.p||0)-(a[x]?.p||0)).map((k,n)=>{const r=a[k];return`<li class="${r?n?'':'first':'none'}"><span class="big">${r?n+1+'º':''}</span><canvas width="120" height="120" data-k="${k}"></canvas><span class="big nm">${HERO[k].n}</span><span>${r?`<span class="big tm">${r.p}</span><small>${r.l} linhas</small>`:'<small>ainda não jogou</small>'}</span></li>`}).join('');for(const c of $('bl').querySelectorAll('canvas'))portrait(c,c.dataset.k)}
+ const z=bdv+'-'+bdw,a=save.bv?.[z]||{},m=Object.keys(HERO).filter(k=>a[k]?.p>0).sort((x,y)=>a[y].p-a[x].p);$('bl').innerHTML=b5html(z).replace(/^<ol class="b5">|<\/ol>$/g,'');$('bm').innerHTML=m.length?'<b>Melhor de cada um</b><br>'+m.map(k=>HERO[k].n+' '+a[k].p).join(' · '):''}
 $('brecs').onclick=()=>{if(save.game=='r')return rrecs();bdv=save.bset.d;bdw=save.bset.v;brecords()};$('bb').onclick=setup;$('bshop').onclick=()=>{sh={k:me||save.team[0],s:save.game=='r'?'r':'e',id:null};shop()};
 /* cada cor de bloco tem um desenho do nosso universo */
 const BT={};
@@ -1405,7 +1417,7 @@ function bmeter(p,x,y,w,h){X.beginPath();X.roundRect(x,y,w,h,h/2);X.fillStyle=IN
 function bhero(p,x,y,z){X.save();X.translate(x,y-Math.abs(Math.sin(p.jump*9))*Math.min(1,p.jump)*z*.5);X.scale(z,z);hero(X,p.k,0,p.jump>0||p.slow>0?1:0,time+p.id,0);X.restore()}
 function bpanel(x,y,w,h,r){X.beginPath();X.roundRect(x,y,w,h,r);X.fillStyle='#1d1433d9';X.fill();X.strokeStyle=INK;X.lineWidth=Math.max(3,r*.35);X.stroke()}
 function bside(p,x,y,c){bpanel(x,y,c*4.3,c*8.2,c*.5);btext('Próximas',x+c*2.15,y+c*.75,c*.68,'#ffe27a');p.next.slice(0,3).forEach((n,i)=>bmini(n,x+c*2.15,y+c*(2.3+i*2.3),c*(i?.62:.78),p.k));
- bmeter(p,x,y+c*8.7,c*4.3,c*.75);btext(p.pow>=BNEED?'Poder pronto!':BP[CHARS[p.k].pw].n,x+c*2.15,y+c*10,c*.56,p.pow>=BNEED?'#ffe27a':'#fff');btext('Recorde '+Math.max(p.score,B.best??=btopRec()),x+c*2.15,y+c*12,c*.56,p.score>B.best&&B.best?'#ffe27a':'#fff');bhero(p,x+c*2.1,y+c*16,c*2.9);btext(p.lines+(p.lines==1?' linha':' linhas'),x+c*2.15,y+c*11.05,c*.62,'#fff')}
+ bmeter(p,x,y+c*8.7,c*4.3,c*.75);btext(p.pow>=BNEED?'Poder pronto!':BP[CHARS[p.k].pw].n,x+c*2.15,y+c*10,c*.56,p.pow>=BNEED?'#ffe27a':'#fff');B.best??=btopRec();B.t5??=(save.b5?.[B.d+'-'+B.v]||[]).map(r=>r.p);const nr=p.score>B.best&&B.best>0,ps=B.t5.filter(q=>q>=p.score).length+1;btext((nr?'Antes ':'Recorde ')+B.best,x+c*2.15,y+c*11.05,c*.58,'#ffc928');btext('Agora '+p.score,x+c*2.15,y+c*12.05,c*.7,'#7dffb0');btext(nr?(Math.sin(time*7)>-.4?'Novo recorde!':''):p.score>0&&B.t5.length&&ps<6?'Já é o '+ps+'º lugar':p.lines+(p.lines==1?' linha':' linhas'),x+c*2.15,y+c*12.95,c*.52,'#fff');bhero(p,x+c*2.1,y+c*16,c*2.15)}
 function btop(p,x,y,c){bhero(p,x+c*1.2,y+c*2.8,c*2.2);bpanel(x+c*5.1,y,c*3.9,c*2.85,c*.4);p.next.slice(0,2).forEach((n,i)=>bmini(n,x+c*(6.25+i*1.75),y+c*1.42,c*(i?.36:.5),p.k));bmeter(p,x+c*2.5,y+c*1.8,c*2.4,c*.65);btext(p.lines+' lin.',x+c*3.7,y+c*.95,c*.72,'#fff')}
 function bboard(p,x,y,c,D){p.c=c/D;X.save();if(shake)X.translate(rnd(-1,1)*c*.12,rnd(-1,1)*c*.12);bpanel(x-c*.12,y-c*.12,c*9.24,c*16.24,c*.35);X.save();X.beginPath();X.rect(x,y,c*9,c*16);X.clip();
  X.fillStyle='#ffffff0d';for(let i=0;i<9;i+=2)X.fillRect(x+i*c,y,c,c*16);
