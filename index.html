@@ -82,7 +82,7 @@ canvas{display:block}
 #ov canvas{width:120px;height:120px;margin:auto}
 svg.e6.e6,#hud svg.e6,#hud .pill svg.e6{display:inline-block;position:static;padding:0;width:.92em;height:.92em;vertical-align:-.1em;margin:0 .03em;fill:currentColor;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}svg.e6.o.o,#hud svg.e6.o,#hud .pill svg.e6.o{fill:none;stroke-width:1.8;opacity:.75}
 #onb{position:absolute;right:10px;display:flex;gap:8px;align-items:center;flex-direction:row-reverse}#onb[hidden]{display:none}#onb button{width:50px;height:50px;padding:7px;border-radius:50%;border:3px solid var(--ink);background:#fff6dfdd;touch-action:none}#onb button:active{transform:scale(.9)}#onb .v{position:absolute;right:0;top:58px;width:auto;height:44px;border-radius:99px;padding:0 14px;background:var(--sun);color:var(--ink);font:400 17px "Lilita One",sans-serif;white-space:nowrap}
-.onl{background:#ecd9a8;border-radius:14px;padding:8px 10px;font-size:15px;text-align:left}.onl:empty{display:none}.onl .t,.onl li{display:flex;gap:9px;align-items:center;justify-content:space-between}.onl .t span,.onl li span{flex:1;line-height:1.2}.onl ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}.onl .t+ul{margin-top:8px}.onl canvas{width:42px;height:42px;flex:none}.onl small{display:block;font-size:12.5px}.onl button{min-height:42px;padding:4px 13px;border-radius:12px;border:3px solid var(--ink);background:var(--sun);color:var(--ink);font:400 16px "Lilita One",sans-serif}
+.onl{background:#ecd9a8;border-radius:14px;padding:8px 10px;font-size:15px;text-align:left}.onl:empty{display:none}.onl .t,.onl li{display:flex;gap:9px;align-items:center;justify-content:space-between}.onl .t span,.onl li span{flex:1;line-height:1.2}.onl ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}.onl .t+ul{margin-top:8px}.onl canvas{width:42px;height:42px;flex:none}.onl small{display:block;font-size:12.5px}.onl .no{background:#fff6df!important;padding:4px 9px!important}.onl button{min-height:42px;padding:4px 13px;border-radius:12px;border:3px solid var(--ink);background:var(--sun);color:var(--ink);font:400 16px "Lilita One",sans-serif}
 </style>
 <div id="hud" hidden></div><div id="onb" hidden></div>
 <section id="who" class="pg" hidden><div class="card"><h1>Família Schmidt</h1><h2>Quem é você?</h2><div class="heroes" id="wl"></div><p id="wn" role="status" style="font-size:14px"></p><button class="alt" id="mst"></button></div></section>
@@ -171,7 +171,7 @@ const EMP={
  p4:{trena:['Trena',300,'Mais tempo para encaixar a peça.'],capacete:['Capacete',400,'No Difícil, os caixotes sobem na metade das vezes.'],marreta:['Marretão',520,'A Marreta quebra 3 linhas em vez de 2.']}};
 /* roupas das crianças: só mudam o visual. Camisas: t=desenho, c=cores, m=manga, u=punho, b=calção, g=gola. Vestidos: c=cor, s=saia, p=estampa, a=enfeite, l=comprido */
 const ROUPA={
- p1:{base:['Grêmio',0,'A camisa do Joaquim: azul, preta e branca.',{t:'v',c:['#1583c9','#17171f'],f:'#fff',m:'#1583c9',u:'#17171f',b:'#23232e',g:'#fff'}],
+ p1:{base:['Grêmio',0,'A camisa do Joaquim: azul, preta e branca.',{t:'v',c:['#1583c9','#17171f'],f:'#fff',m:'#1583c9',u:'#17171f',b:'#23232e',g:'#fff'},'Times do Brasil'],
   gre2:['Grêmio branca',150,'Toda branca, com detalhes em azul e preto.',{t:'f',c:['#fff','#1583c9','#17171f'],m:'#fff',u:'#1583c9',b:'#fff',g:'#1583c9'}],
   gre3:['Grêmio celeste',150,'Azul-celeste, com a gola preta.',{t:'l',c:['#6cc3ee'],m:'#6cc3ee',u:'#17171f',b:'#17171f',g:'#17171f'}],
   bra:['Brasil',150,'Amarela e verde, com calção azul.',{t:'l',c:['#ffd91f'],m:'#ffd91f',u:'#1a9a4a',b:'#1f55b8',g:'#1a9a4a'}],
@@ -184,7 +184,20 @@ const ROUPA={
   cru:['Cruzeiro',150,'Azul, com calção branco.',{t:'l',c:['#1f4fb8'],m:'#1f4fb8',u:'#fff',b:'#fff',g:'#fff'}],
   flu:['Fluminense',150,'Listras em grená, verde e branco.',{t:'v',c:['#8a1538','#1a7a4a'],f:'#fff',m:'#8a1538',u:'#1a7a4a',b:'#fff',g:'#fff'}],
   bot:['Botafogo',150,'Listras em preto e branco.',{t:'v',c:['#1b1b24','#fff'],m:'#1b1b24',u:'#fff',b:'#1b1b24',g:'#fff'}],
-  juv:['Juventude',150,'Listras em verde e branco, da Serra Gaúcha.',{t:'v',c:['#17804a','#fff'],m:'#17804a',u:'#fff',b:'#fff',g:'#17804a'}]},
+  juv:['Juventude',150,'Listras em verde e branco, da Serra Gaúcha.',{t:'v',c:['#17804a','#fff'],m:'#17804a',u:'#fff',b:'#fff',g:'#17804a'}],
+  rma:['Real Madrid',150,'Toda branca, com detalhes dourados.',{t:'l',c:['#fff'],m:'#fff',u:'#d9b13b',b:'#fff',g:'#d9b13b'},'Times da Europa'],
+  bar:['Barcelona',150,'Listras em azul e grená.',{t:'v',c:['#1d3f94','#a11d46'],m:'#1d3f94',u:'#a11d46',b:'#1d2f6f',g:'#f2c230'}],
+  mci:['Manchester City',150,'Azul-claro, com calção branco.',{t:'l',c:['#7cc4ea'],m:'#7cc4ea',u:'#fff',b:'#fff',g:'#fff'}],
+  mun:['Manchester United',150,'Vermelha, com gola e punhos pretos.',{t:'l',c:['#cf1f2c'],m:'#cf1f2c',u:'#17171f',b:'#fff',g:'#17171f'}],
+  liv:['Liverpool',150,'Vermelha dos pés à cabeça.',{t:'l',c:['#b9152c'],m:'#b9152c',u:'#fff',b:'#b9152c',g:'#fff'}],
+  che:['Chelsea',150,'Azul da camisa ao calção.',{t:'l',c:['#173f9f'],m:'#173f9f',u:'#fff',b:'#173f9f',g:'#fff'}],
+  ars:['Arsenal',150,'Vermelha, com as mangas brancas.',{t:'l',c:['#dc1f2e'],m:'#fff',u:'#dc1f2e',b:'#fff',g:'#fff'}],
+  psg:['Paris (PSG)',150,'Azul-marinho, com a faixa vermelha no meio.',{t:'c',c:['#14244d','#d8232f'],f:'#fff',m:'#14244d',u:'#d8232f',b:'#14244d',g:'#fff'}],
+  bay:['Bayern de Munique',150,'Vermelha, em dois tons.',{t:'v',c:['#d81f2f','#b5142a'],m:'#d81f2f',u:'#fff',b:'#d81f2f',g:'#fff'}],
+  bvb:['Borussia Dortmund',150,'Amarela, com calção preto.',{t:'l',c:['#ffe11a'],m:'#ffe11a',u:'#17171f',b:'#17171f',g:'#17171f'}],
+  juve:['Juventus',150,'Listras em preto e branco.',{t:'v',c:['#fff','#17171f'],m:'#fff',u:'#17171f',b:'#fff',g:'#17171f'}],
+  mil:['Milan',150,'Listras em vermelho e preto.',{t:'v',c:['#c9202e','#17171f'],m:'#c9202e',u:'#17171f',b:'#fff',g:'#17171f'}],
+  aja:['Ajax',150,'Branca, com a faixa vermelha larga no meio.',{t:'c',c:['#fff','#d2203a'],z:.2,m:'#fff',u:'#fff',b:'#fff',g:'#d2203a'}]},
  p2:{base:['Rosa',0,'A roupa de sempre da Theodora.',null],
   prin:['Princesa',250,'Vestido comprido, rosa e dourado.',{c:'#ff6fb0',s:'#ff9ccb',a:'#ffd166',p:'faixa',l:1}],
   bal:['Bailarina',200,'Saia de tule, bem armada.',{c:'#f7a8d8',s:'#ffd9ef',a:'#fff',p:'tule'}],
@@ -199,7 +212,7 @@ const ROUPA={
   tri:['Gremista',200,'Vestido azul, preto e branco, para torcer com o Joaquim.',{c:'#1583c9',s:'#1583c9',a:'#fff',p:'tri'}]}};
 /* camisa: o desenho entra recortado no formato do tronco */
 function camisa(c,q,x,y,l,h,w){const f=(z,a,b,d,e)=>{c.fillStyle=z;c.fillRect(a,b,d,e)};c.save();c.beginPath();c.roundRect(x,y,l,h,.12);c.clip();f(q.t=='v'&&q.f||q.c[0],x,y,l,h);
- if(q.t=='v')for(let i=0;i<8;i++)f(q.c[i%2],x-.04+i*.075,y,q.f?.061:.075,h);if(q.t=='h')for(let i=0;i<6;i++)f(q.c[i%2],x,y+i*.066,l,.067);if(q.t=='f'){f(q.c[1],x,y+.13,l,.05);f(q.c[2],x,y+.195,l,.05)}
+ if(q.t=='v')for(let i=0;i<8;i++)f(q.c[i%2],x-.04+i*.075,y,q.f?.061:.075,h);if(q.t=='c'){const a=q.z||.1;if(q.f)f(q.f,.02-a/2-.02,y,a+.04,h);f(q.c[1],.02-a/2,y,a,h)}if(q.t=='h')for(let i=0;i<6;i++)f(q.c[i%2],x,y+i*.066,l,.067);if(q.t=='f'){f(q.c[1],x,y+.13,l,.05);f(q.c[2],x,y+.195,l,.05)}
  if(q.t=='d'){c.strokeStyle=q.c[1];c.lineWidth=.09;c.lineCap='butt';c.beginPath();c.moveTo(x-.05,y+.02);c.lineTo(x+l+.05,y+h);c.stroke()}c.restore();
  c.beginPath();c.roundRect(x,y,l,h,.12);c.strokeStyle=INK;c.lineWidth=w;c.stroke();c.strokeStyle=q.g;c.lineWidth=.035;c.lineCap='round';c.beginPath();c.moveTo(-.05,y+.025);c.quadraticCurveTo(.05,y+.09,.14,y+.025);c.stroke()}
 /* saia do vestido, por cima das pernas; balança ao andar e abre no ar */
@@ -213,7 +226,8 @@ function saia(c,q,sw,air,w){const y0=-.35,y1=q.l?-.075:-.15,b=(q.p=='tule'?.36:q
  c.restore();S();c.strokeStyle=INK;c.lineWidth=w;c.lineJoin='round';c.stroke();c.strokeStyle=q.p=='tri'?'#17171f':q.a;c.lineWidth=.045;c.lineCap='butt';c.beginPath();c.moveTo(-.15,y0+.01);c.lineTo(.15,y0+.01);c.stroke()}
 const item=(k,id)=>{const[s,q]=String(id).split('-');return s=='o'?ROUPA[k]?.[q]:s=='u'?USE[k]?.i[q]:s=='e'?EMP[k]?.[q]:s=='g'?GIFT[k]?.[q]:s=='r'?OFI[q]:s=='f'?FSH[q]:SHOP[s]?.i[q]};
 /* o que foi comprado antes do aumento continua valendo o preço antigo (um quarto do novo) */
-const cost=(k,id)=>id[0]=='g'?0:save.paid?.[k]?.[id]??(item(k,id)?.[1]||0)/('erfo'.includes(id[0])?1:4);
+const FORA=(k,id)=>k=='p1'&&(id=='c-arco'||id=='c-verm');
+const cost=(k,id)=>id[0]=='g'||FORA(k,id)?0:save.paid?.[k]?.[id]??(item(k,id)?.[1]||0)/('erfo'.includes(id[0])?1:4);
 const wfx=(k,s,id)=>acct(k)==k&&save.wear[k]?.[s]==id;
 const fe=(k,id)=>acct(k)==k&&(save.items[k]||[]).includes('e-'+id)&&!(save.wear[k]?.off||[]).includes('e-'+id);
 /* objetos valem quando a pessoa joga com o próprio personagem; dá para desligar na loja */
@@ -706,8 +720,8 @@ const acct=k=>me&&save.mode=='solo'?me:k;
 const NEED=[3,6,9],count=k=>LEVELS.filter((L,i)=>did(k,i)).length,others=k=>Object.keys(HERO).filter(q=>q!=k);
 /* k já abriu o? cada um abre o primeiro com 3 fases, o segundo com 6 e o terceiro com 9 */
 const left=(k,o)=>k==o||FREE?0:Math.max(0,NEED[others(k).indexOf(o)]-count(k));
-function login(){me=null;FREE=MST=false;inn.clear();GM='a';show('who');const M0=!!save.pin.m;$('mst').textContent=M0?'Entrar com a senha mestra':'Sou o Diego';$('mst').className='alt';$('wn').textContent='Cada um entra só com a própria senha. Quem está trancado precisa do Diego para abrir.';$('wl').innerHTML=Object.entries(HERO).map(([k,h])=>`<div class="hc" data-k="${k}"><button><canvas width="240" height="240"></canvas><span class="big">${h.n}</span>${save.pin[k]?'Entrar':'Trancado'}</button></div>`).join('');
- for(const b of $('wl').children){const k=b.dataset.k;portrait(b.querySelector('canvas'),k);b.firstChild.onclick=()=>{audio();askPin(k,()=>{me=k;inn.add(k);save.mode='solo';save.team=[k];store();setup()},login)}}}
+function login(){me=null;FREE=MST=false;inn.clear();GM='a';show('who');const M0=!!save.pin.m;$('mst').textContent=M0?'Entrar com a senha mestra':'Sou o Diego';$('mst').className='alt';$('wn').textContent='Cada um entra só com a própria senha. Quem está trancado precisa do Diego para abrir.';$('wl').innerHTML=Object.entries(HERO).map(([k,h])=>`<div class="hc" data-k="${k}"><button><canvas width="240" height="240"></canvas><span class="big">${h.n}</span>${save.pin[k]?'Entrar':save.lib&&(KID(k)||k==save.lib)&&k!='p4'?'Criar senha':'Trancado'}</button></div>`).join('');
+ for(const b of $('wl').children){const k=b.dataset.k;portrait(b.querySelector('canvas'),k);b.firstChild.onclick=()=>{audio();const go=n=>askPin(k,()=>{me=k;inn.add(k);save.mode='solo';save.team=[k];store();setup()},login,n==1?'new':undefined);!save.pin[k]&&!save.pin.m&&!save.sala&&k!='p4'&&!window.claude?onPede(k,go,login):go()}}}
 /* código da família: só quem o tem prepara um aparelho; aqui fica apenas o resumo embaralhado dele */
 const FAMH='0f125bc73dd6fe901cf91054339540251cc1b2b7e3735838a6521c0b6c639c87';
 async function salaDe(t){const e=new TextEncoder(),k=await crypto.subtle.importKey('raw',e.encode(t),'PBKDF2',false,['deriveBits']),b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:e.encode('schmidt-sala-1'),iterations:4e5},k,256);return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
@@ -715,7 +729,7 @@ async function isFam(t){try{const e=new TextEncoder(),k=await crypto.subtle.impo
 /* pede a mestra, se este aparelho tiver; se não, o código da família */
 const adult=(k,ok,back)=>askPin(k,ok,back,save.pin.m?'adult':'fam');
 let PN=null,bad=0,lockT=0;
-function askPin(k,ok,back,mode){mode=mode||(save.pin[k]?'enter':save.pin.m?'adult':'fam');PN={k,ok,back,mode,t:'',a:'',n:mode=='fam'?10:4};show('pin');portrait($('pc'),k=='m'?'p4':k);$('pf').hidden=mode!='enter'&&mode!='adult';$('pd').className=mode=='fam'?'fam':'';$('pcol').hidden=mode!='fam';$('pin10').value='';
+function askPin(k,ok,back,mode){mode=mode||(save.pin[k]?'enter':save.lib&&k!='p4'&&k!='m'&&(KID(k)||k==save.lib)?'new':save.pin.m?'adult':'fam');PN={k,ok,back,mode,t:'',a:'',n:mode=='fam'?10:4};show('pin');portrait($('pc'),k=='m'?'p4':k);$('pf').hidden=mode!='enter'&&mode!='adult';$('pd').className=mode=='fam'?'fam':'';$('pcol').hidden=mode!='fam';$('pin10').value='';
  $('pt').textContent=mode=='fam'?'Código da família':mode=='adult'?'Senha mestra':(mode=='enter'?'Senha ':'Nova senha ')+(k=='m'?'mestra':'de '+HERO[k].n);
  $('pm').textContent=mode=='enter'?'Digite os 4 números.':mode=='fam'?'Só o Diego tem este código. Digite ou cole os 10 números.':mode=='adult'?`Digite a senha mestra para ${save.pin[k]?'trocar':'criar'} a de ${HERO[k].n}.`:'Escolha 4 números fáceis de lembrar. Não use senha de banco nem de celular.';dots()}
 const dots=()=>$('pd').innerHTML=[...Array(PN.n).keys()].map(i=>`<i class="${i<PN.t.length?'f':''}"></i>`).join('');
@@ -823,8 +837,8 @@ function shop(){show('shop');const{k,s:sl}=sh,own=save.items[k]=save.items[k]||[
  $('sp').textContent=cur+' '+(sl=='g'?GEM[k][cur==1?0:1]:'pitangas');
  $('st').innerHTML=[['u','Aventura'],...(ROUPA[k]?[['o','Roupas']]:[]),['e','Empilha'],['g','Céu'],['f','Pesca'],['r','Oficina'],...Object.entries(SHOP).map(([q,v])=>[q,v.n])].map(([q,n])=>`<button data-s="${q}" aria-pressed="${q==sl}">${n}</button>`).join('');for(const b of $('st').children)b.onclick=()=>{sh={k,s:b.dataset.s,id:null};shop()};
  $('si').style.gridTemplateColumns=U?'repeat(2,minmax(0,1fr))':'';
- $('si').innerHTML=Object.entries(T.i).map(([id,[n,p]])=>`<button data-id="${id}" class="${on(id)?'on':''}" aria-pressed="${sh.id==id}"><canvas width="180" height="180"></canvas><b>${n}</b><span>${on(id)?'Usando':own.includes(sl+'-'+id)||!p&&sl=='o'?'É '+(k=='p2'?'da Theodora':'seu'):p}</span></button>`).join('');
- for(const b of $('si').children){const id=b.dataset.id;if(U){const c=b.firstChild.getContext('2d');c.scale(180,180);if(sl=='e'){c.translate(.1,.1);c.scale(.8,.8);bico(c,id)}else if(sl=='g')giftIcon(c,k,id);else if(sl=='r')ofiIcon(c,id);else if(sl=='f')pescaIcon(c,id);else useIcon(c,id)}else{PREV={k,s:sl,id};portrait(b.firstChild,k);if(sl=='t'){const c=b.firstChild.getContext('2d');c.save();c.scale(124,124);for(let i=0;i<7;i++)trailBit(c,id,.1+(i%4)*.09+hash(i,2)*.1,.35+i*.13,.07+hash(i,1)*.05,i);c.restore()}}b.onclick=()=>{sh.id=id;shop()}}
+ $('si').innerHTML=Object.entries(T.i).filter(([id])=>!FORA(k,sl+'-'+id)).map(([id,[n,p,,,tt]])=>`${sl=='o'&&tt?`<p class="big" style="grid-column:1/-1;margin:6px 0 -2px">${tt}</p>`:''}<button data-id="${id}" class="${on(id)?'on':''}" aria-pressed="${sh.id==id}"><canvas width="180" height="180"></canvas><b>${n}</b><span>${on(id)?'Usando':own.includes(sl+'-'+id)||!p&&sl=='o'?'É '+(k=='p2'?'da Theodora':'seu'):p}</span></button>`).join('');
+ for(const b of $('si').querySelectorAll('button')){const id=b.dataset.id;if(U){const c=b.firstChild.getContext('2d');c.scale(180,180);if(sl=='e'){c.translate(.1,.1);c.scale(.8,.8);bico(c,id)}else if(sl=='g')giftIcon(c,k,id);else if(sl=='r')ofiIcon(c,id);else if(sl=='f')pescaIcon(c,id);else useIcon(c,id)}else{PREV={k,s:sl,id};portrait(b.firstChild,k);if(sl=='t'){const c=b.firstChild.getContext('2d');c.save();c.scale(124,124);for(let i=0;i<7;i++)trailBit(c,id,.1+(i%4)*.09+hash(i,2)*.1,.35+i*.13,.07+hash(i,1)*.05,i);c.restore()}}b.onclick=()=>{sh.id=id;shop()}}
  PREV=null;const id=sh.id,g=$('sb'),it=id&&T.i[id],mine=id&&(own.includes(sl+'-'+id)||id=='base'),prz=id=='aus'&&!mine,miss=id?prz?1:it[1]-cur:0;$('sd').textContent=sl=='o'?it?it[2]+' Aparece em todos os jogos.':'Roupas para trocar quando quiser. Toque em uma para ver.':it?it[2]+(sl=='e'?' Vale no Empilha.':sl=='r'?' Vale na Rota 290.':sl=='f'?' Vale na Pescaria.':' Vale na Aventura.'):sl=='r'?'Melhorias para a lancha, o hidroavião e a caminhonete. Toque em uma para ver o que faz.':sl=='f'?'Equipamento de pesca. Toque em um para ver o que faz.':sl=='g'?`Presentes que só existem no céu. Bata na caixa especial, suba e ache os ${GEM[k][1]}: são 3 em cada fase.`:U?'Só '+HERO[k].n+' tem estes objetos. Toque em um para ver o que faz.':'Cada um ajuda de um jeito na Aventura. Dá para usar um de cada tipo. Toque para ver.';
  g.disabled=!id||(!mine&&miss>0)||id=='base'&&on(id);g.textContent=!id?'Escolha um item':mine?(on(id)?(U?'Desligar':id=='base'?'Já está usando':'Tirar'):(U?'Ligar':sl=='o'?'Vestir':'Usar')):prz?'Vença a Austrália para ganhar':miss>0?`Faltam ${miss} ${sl=='g'?GEM[k][1]:'pitangas'}`:`Comprar por ${it[1]}`;
  g.onclick=()=>{if(mine){if(U)off.includes(ok(id))?off.splice(off.indexOf(ok(id)),1):off.push(ok(id));else w[sl]=w[sl]==id||id=='base'?null:id}else{own.push(sl+'-'+id);((save.paid=save.paid||{})[k]=save.paid[k]||{})[sl+'-'+id]=it[1];if(!U)w[sl]=id;S.star()}store();if(!mine)push();shop()}}
@@ -2197,16 +2211,29 @@ const RMP=TUNE.push([3,84,'0...4...2...5...4...2...1...0...'])-1;SC[RMP]=[0,2,4,
 /* só vão para a sala: quem é, o personagem, a fase e a posição. A sala sai do código da família; sem ele ninguém entra */
 const FBC={apiKey:'AIzaSyDXfePkPV700rACYDsEk3Nuk8nu_sKHkFo',authDomain:'familia-schmidt.firebaseapp.com',databaseURL:'https://familia-schmidt-default-rtdb.firebaseio.com',projectId:'familia-schmidt',appId:'1:1066649510401:web:2e5aac902c9ecda796d600'};
 async function fbOpen(){const[a,u,d]=await Promise.all(['app','auth','database'].map(n=>import('https://www.gstatic.com/firebasejs/13.5.1/firebase-'+n+'.js'))),app=a.getApps()[0]||a.initializeApp(FBC);await u.signInAnonymously(u.getAuth(app));const db=d.getDatabase(app),r=p=>d.ref(db,p),no=()=>{};
- return{set:(p,v)=>d.set(r(p),v).catch(no),del:p=>d.remove(r(p)).catch(no),now:()=>d.serverTimestamp(),bye:p=>d.onDisconnect(r(p)).remove().catch(no),conn:f=>d.onValue(r('.info/connected'),s=>f(!!s.val())),stop:()=>d.goOffline(db),go:()=>d.goOnline(db),
+ return{uid:u.getAuth(app).currentUser.uid,val:(p,f)=>d.onValue(r(p),s=>f(s.val()),no),set:(p,v)=>d.set(r(p),v).catch(no),del:p=>d.remove(r(p)).catch(no),now:()=>d.serverTimestamp(),bye:p=>d.onDisconnect(r(p)).remove().catch(no),conn:f=>d.onValue(r('.info/connected'),s=>f(!!s.val())),stop:()=>d.goOffline(db),go:()=>d.goOnline(db),
   on:(p,f,bad)=>{const q=r(p),g=s=>f(s.key,s.val()),U=[d.onChildAdded(q,g,bad),d.onChildChanged(q,g,no),d.onChildRemoved(q,s=>f(s.key,null),no)];return()=>U.forEach(z=>z())}}}
 const ON={st:'off',db:null,up:false,q:{},f:{},lv:-1,un:null,unq:null,und:null,key:'',t:0,n:0,em:'',es:0,me:null,ui:'',ld:'',got:0};
 const onP=p=>'salas/'+save.sala+'/'+p,onNow=()=>performance.now();
+async function onDB(){if(!ON.db)ON.db=await Promise.race([fbOpen(),new Promise((_,n)=>setTimeout(()=>n(0),2e4))]);return ON.db}
+/* o código fica só no aparelho do Diego. Os outros pedem, ele confere o número e libera; a chave vai só para quem pediu */
+const PD={};let onEnd=null;
+async function onEspera(){if(!save.ped||save.sala||PD.un)return;PD.un=()=>{};try{const db=await onDB(),u=db.uid;if(save.ped.u!=u){save.ped.u=u;store();await db.set('pedidos/'+u,{k:save.ped.k,n:save.ped.n,t:db.now()})}
+  PD.un=db.val('chaves/'+u,v=>{if(!/^[0-9a-f]{64}$/.test(v||'')||save.sala)return;save.sala=v;save.lib=save.ped.k;save.onl=true;delete save.ped;store();PD.un?.();PD.un=null;db.del('chaves/'+u);db.del('pedidos/'+u);S.win();onGo();const f=onEnd;onEnd=null;if(f&&scr=='ov')f();else if(scr=='setup'&&me)setup();else if(scr=='who')login()})}catch(e){PD.un=null;if(onEnd&&$('pdm'))$('pdm').textContent='Sem internet agora. Assim que voltar, abra o jogo de novo.'}}
+function onPede(k,ok,back){if(!save.ped||save.ped.k!=k){if(save.ped?.u&&ON.db)ON.db.del('pedidos/'+save.ped.u);PD.un?.();PD.un=null;save.ped={k,n:Math.floor(Math.random()*90+10)};store()}onEnd=ok;
+ overlay(`<h2>Peça para o Diego liberar</h2><p>No celular dele, no início do jogo, vai aparecer <b>Aparelho de ${HERO[k].n}</b> com este número:</p><p class="big" style="font-size:64px;margin:0;color:var(--red)">${save.ped.n}</p><p id="pdm" role="status">Esperando o Diego. É só desta vez.</p><button class="go" id="a">Voltar</button><button class="alt" id="b">Tenho o código da família</button>`,k);
+ $('a').onclick=()=>{onEnd=null;back()};$('b').onclick=()=>{onEnd=null;askPin('m',()=>{save.onl=true;delete save.ped;store();onGo();ok(1)},back,'fam')};onEspera()}
+/* só o aparelho em que o código foi digitado recebe os pedidos */
+const dono=()=>!!save.sala&&!save.lib;
+async function onDono(){if(!dono()||PD.dn||ON.st!='on')return;PD.dn=1;PD.l={};await ON.db.set('donos/'+ON.db.uid,save.sala);ON.db.on('pedidos',(u,v)=>{if(v&&/^p[1-3]$/.test(v.k)&&v.n>9&&v.n<100&&Date.now()-v.t<1728e5){PD.l[u]={k:v.k,n:v.n};S.flag()}else delete PD.l[u];onUI()},()=>{PD.dn=0})}
+function onLibera(u,sim){if(sim)ON.db.set('chaves/'+u,save.sala);ON.db.del('pedidos/'+u);delete PD.l[u];S.star();onUI()}
+const onPeds=()=>dono()&&me=='p4'&&PD.l?Object.entries(PD.l).slice(0,6).map(([u,v])=>`<li><canvas width="90" height="90" data-k="${v.k}"></canvas><span><b>Aparelho de ${HERO[v.k].n}</b> quer entrar.<small>Número ${v.n}: confira se é o mesmo na tela de lá.</small></span><button data-u="${u}" data-y="1">Liberar</button><button data-u="${u}" class="no">Não</button></li>`).join(''):'';
 /* a ligação serve para o progresso, sempre; aparecer para os outros só com "Jogar junto" ligado */
 async function onGo(){if(!save.sala||ON.st=='wait')return;if(ON.st=='on'){onSee();return}ON.st='wait';onUI();
- try{ON.db=await Promise.race([fbOpen(),new Promise((_,n)=>setTimeout(()=>n(0),2e4))]);
+ try{await onDB();
   try{if(!localStorage.getItem('nossa-turma-antes'))localStorage.setItem('nossa-turma-antes',JSON.stringify(save))}catch(e){}
   ON.st='on';ON.db.conn(v=>{ON.up=v;ON.key='';if(!v)ON.f={};ON.lv=-1;ON.un?.();ON.un=null;if(v)onSave();onUI()});
-  ON.und=ON.db.on(onP('d'),onLoad,()=>{ON.st='err';onUI()});onSee()}
+  ON.und=ON.db.on(onP('d'),onLoad,()=>{ON.st='err';onUI()});onSee();onDono()}
  catch(e){ON.st='err'}onUI()}
 function onSee(){if(ON.st!='on')return;if(save.onl&&!ON.unq){ON.q={};ON.key='';ON.unq=ON.db.on(onP('q'),(d,v)=>{if(d==save.dev)return;if(v&&/^p[1-4]$/.test(v.k)&&/^[abprm]$/.test(v.g)&&(v.l==-1||LEVELS[v.l])&&Date.now()-v.t<108e5)ON.q[d]={k:v.k,g:v.g,l:v.l};else delete ON.q[d];onUI()},()=>{})}
  if(!save.onl&&ON.unq){ON.unq();ON.unq=null;ON.q={}}onUI()}
@@ -2214,7 +2241,7 @@ function onSee(){if(ON.st!='on')return;if(save.onl&&!ON.unq){ON.q={};ON.key='';O
 function onSave(){if(ON.st!='on'||!ON.up)return;const t=JSON.stringify(pack());if(t==ON.ld||t.length>99e3||!Object.keys(save.done).length&&!Object.keys(save.earn).length)return;ON.ld=t;ON.db.set(onP('d/'+save.dev),t)}
 let onLt=0;
 function onLoad(d,v){if(d==save.dev||typeof v!='string'||v.length>1e5)return;let n=0;try{const o=JSON.parse(v);n=merge(o.r4)+mergeMore(o)}catch(e){return}ON.got=1;if(!n)return;store();clearTimeout(onLt);onLt=setTimeout(()=>{if(scr=='setup'&&me)setup();if(scr=='map')map();if(scr=='rec')records(ri);if(scr=='shop')shop()},150)}
-addEventListener('online',()=>{if(ON.st=='err'){ON.st='off';onGo()}});
+addEventListener('online',()=>{onEspera();if(ON.st=='err'){ON.st='off';onGo()}});
 /* quem está agora na mesma fase e no mesmo mundo */
 const onScene=()=>G.sky?'c'+G.sky:G.L.bug?'b':'m',onHere=()=>Object.values(ON.f).filter(o=>onNow()-o.at<8e3);
 const onMsg=pa=>`${ON.n=(ON.n+1)%1e4}|${onScene()}|${pa}|${ON.em}|`+P.slice(0,2).map(p=>{const w=save.wear[p.k]||{};return[acct(p.k),p.k,p.x.toFixed(2),p.y.toFixed(2),p.dir>0?1:0,p.gnd||p.ride?1:0,Math.abs(p.vx)>.6?1:0,w.h||'',w.c||''].join()}).join(';')+'|'+onBmsg()+'|'+P.slice(0,2).map(p=>save.wear[p.k]?.o||'').join(';');
@@ -2272,11 +2299,11 @@ function onArrow(){if(winT||scr!='play')return;const z=onScene();let n=0;for(con
 /* lista de quem está jogando agora, no início e nas fases */
 const ONG={b:'no Empilha',p:'na Pescaria',r:'na Rota 290',m:'no menu'};
 function onRows(){return Object.values(ON.q).map(v=>`<li><canvas width="90" height="90" data-k="${v.k}"></canvas><span><b>${HERO[v.k].n}</b> ${v.g=='a'?`na fase ${lnum(v.l)}, ${LEVELS[v.l].n}`:ONG[v.g]}${v.g=='a'&&!can(v.l)?'<small>Ainda fechada para você: dá para ir junto, mas não conta como vencida.</small>':''}</span>${v.g=='a'?`<button data-l="${v.l}">Ir junto</button>`:''}</li>`).join('')}
-function onBind(el){for(const c of el.querySelectorAll('canvas'))portrait(c,c.dataset.k);for(const b of el.querySelectorAll('[data-l]'))b.onclick=()=>{audio();save.game='a';if(save.team.length<MODES[save.mode][1]){save.mode='solo';save.team=[me]}store();start(+b.dataset.l)}}
-function onUI(){const L=$('onl'),M=$('onm');if(scr=='setup'&&me){const on=ON.st=='on',f=Object.keys(ON.q).length,rows=on&&ON.up&&save.onl?onRows():'';
-  const e=ON.st=='err',L1=!save.sala?window.claude?'<b>Ligar os aparelhos</b> só funciona no app instalado, não aqui.':'<b>Ligar os aparelhos da família:</b> progresso igual em todos e, se quiser, jogar junto.':e?window.claude?'<b>Jogar junto</b> só funciona no app instalado, não aqui.':'<b>Sem ligação agora.</b> O progresso fica guardado aqui e vai depois.':save.onl?on&&ON.up?f?'<b>Jogar junto ligado</b>':'<b>Jogar junto ligado.</b> Ninguém mais entrou ainda.':'<b>Jogar junto:</b> esperando a internet…':'<b>Jogar junto desligado:</b> os outros não veem você.';
-  L.innerHTML=`<div class="t"><span>${L1}${on&&ON.up?'<small>Progresso igual em todos os aparelhos.</small>':''}</span><button>${e&&save.sala?'Tentar':save.sala&&save.onl?'Desligar':'Ligar'}</button></div>${rows?`<ul>${rows}</ul>`:''}`;
-  L.querySelector('.t button').onclick=()=>{audio();if(e&&save.sala){ON.st='off';onGo();return}if(save.sala){save.onl=!save.onl;store();onGo();onUI();return}askPin('m',()=>{save.onl=true;store();setup();onGo()},setup,'fam')};onBind(L)}
+function onBind(el){for(const c of el.querySelectorAll('canvas'))portrait(c,c.dataset.k);for(const b of el.querySelectorAll('[data-u]'))b.onclick=()=>{audio();onLibera(b.dataset.u,b.dataset.y)};for(const b of el.querySelectorAll('[data-l]'))b.onclick=()=>{audio();save.game='a';if(save.team.length<MODES[save.mode][1]){save.mode='solo';save.team=[me]}store();start(+b.dataset.l)}}
+function onUI(){const L=$('onl'),M=$('onm');if(scr=='setup'&&me){const on=ON.st=='on',f=Object.keys(ON.q).length,rows=onPeds()+(on&&ON.up&&save.onl?onRows():'');
+  const e=ON.st=='err',L1=!save.sala?window.claude?'<b>Ligar os aparelhos</b> só funciona no app instalado, não aqui.':me=='p4'?'<b>Ligar os aparelhos:</b> digite o código da família só neste. Os outros pedem e você libera com um toque.':save.ped?'<b>Pedido enviado.</b> Falta o Diego liberar no celular dele.':'<b>Jogar junto:</b> peça para o Diego liberar este aparelho.':e?window.claude?'<b>Jogar junto</b> só funciona no app instalado, não aqui.':'<b>Sem ligação agora.</b> O progresso fica guardado aqui e vai depois.':save.onl?on&&ON.up?f?'<b>Jogar junto ligado</b>':'<b>Jogar junto ligado.</b> Ninguém mais entrou ainda.':'<b>Jogar junto:</b> esperando a internet…':'<b>Jogar junto desligado:</b> os outros não veem você.';
+  L.innerHTML=`<div class="t"><span>${L1}${on&&ON.up?'<small>Progresso igual em todos os aparelhos.</small>':''}</span><button>${e&&save.sala?'Tentar':save.sala&&save.onl?'Desligar':!save.sala&&save.ped&&me!='p4'?'Ver número':'Ligar'}</button></div>${rows?`<ul>${rows}</ul>`:''}`;
+  L.querySelector('.t button').onclick=()=>{audio();if(e&&save.sala){ON.st='off';onGo();return}if(save.sala){save.onl=!save.onl;store();onGo();onUI();return}if(me!='p4'&&!window.claude)return onPede(me,setup,setup);askPin('m',()=>{save.onl=true;store();setup();onGo()},setup,'fam')};onBind(L)}
  if(scr=='map'){const r=ON.st=='on'&&ON.up&&save.onl?onRows():'';M.innerHTML=r?`<ul>${r}</ul>`:'';onBind(M)}}
 /* ---------- laço ---------- */
 let lt=0,acc=0;
@@ -2324,7 +2351,7 @@ addEventListener('blur',()=>{ptr.clear();press();for(const k of keys)k.l=k.r=k.j
 document.addEventListener('visibilitychange',()=>{if(document.hidden){hidAt=Date.now();pause()}else if(MST&&Date.now()-hidAt>12e4){if(GM=='b'&&B)B.pl.forEach(bbank);paused=false;login()}});addEventListener('pagehide',()=>{if(GM=='b'&&B)B.pl.forEach(bbank)});
 /* ---------- início ---------- */
 window.claude?.hot?.snapshot?.(()=>({scr:GM!='a'?'setup':scr,li,turn}));
-function boot(d){turn=d?.turn||0;setup();onGo();requestAnimationFrame(frame)}
+function boot(d){if(['arco','verm'].includes(save.wear?.p1?.c)){save.wear.p1.c=null;store()}turn=d?.turn||0;setup();onGo();onEspera();requestAnimationFrame(frame)}
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
 </script><script>if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </body></html>
