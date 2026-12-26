@@ -187,22 +187,22 @@ function useIcon(c,id){const o=(x,y,a,b,f,w=.05)=>el(c,x,y,a,b,f,w),bx=(x,y,w,h,
  marreta(){c.save();c.translate(.5,.5);c.rotate(-.5);bx(-.05,-.1,.1,.56,.04,'#c98a4b');bx(-.36,-.4,.72,.32,.06,'#8996a6');bx(-.36,-.4,.12,.32,.04,'#e8413c');bx(.24,-.4,.12,.32,.04,'#e8413c');c.restore()},
  botas(){for(const x of[.08,.5]){bx(x,.2,.24,.5,.05,'#d9903a');bx(x,.56,.4,.24,.09,'#d9903a');bx(x,.76,.42,.1,.03,'#33364a');c.fillStyle='#ffe27a';c.fillRect(x+.03,.3,.17,.06)}}})[id]?.()}
 /* cada um joga uma coisa: o jeito de voar é diferente */
-const THROW={p1:{n:'Pneu',cd:.7},p2:{n:'Batom-foguete',cd:.8},p3:{n:'Margarida',cd:1},p4:{n:'Martelo',cd:.9}};
+const THROW={p1:{n:'Pneu',cd:.7},p2:{n:'Batom-foguete',cd:1.6},p3:{n:'Margarida',cd:1},p4:{n:'Martelo',cd:.9}};
 function throwArt(c,k,t=0){c.save();if(k=='p1'){c.rotate(t*12);el(c,0,0,.32,.32,'#33364a',.06);el(c,0,0,.17,.17,'#d5d8e6',.04);for(let i=0;i<5;i++){const a=i*TAU/5;el(c,Math.cos(a)*.1,Math.sin(a)*.1,.03,.03,INK)}}
  if(k=='p2'){poly(c,[[-.42,-.1],[-.62-.1*Math.sin(t*50),0],[-.42,.1]],'#ff9a1f',.03);c.save();c.rotate(Math.PI/2);c.translate(-.5,-.5);bico(c,'batom');c.restore()}
  if(k=='p3'){c.rotate(t*11);c.translate(-.5,-.5);bico(c,'margarida')}
  if(k=='p4'){c.rotate(t*10);c.translate(-.5,-.5);useIcon(c,'martelo')}c.restore()}
-/* cada um carrega até 5; volta 1 a cada 5 segundos, 1 por bicho pisado, e enche na comida e na bandeira */
-const AMMO=5,maxAm=p=>fg(p.k,'arma')?8:AMMO;
+/* cada um carrega até 5 (Theodora 3); volta 1 a cada 5 segundos (Theodora 9), 1 por bicho pisado, e enche na comida e na bandeira */
+const AMMO=5,maxAm=p=>p.k=='p2'?fg(p.k,'arma')?5:3:fg(p.k,'arma')?8:AMMO,REG=k=>k=='p2'?9:5;
 function ammo(p,n){const a=p.am;p.am=Math.max(0,Math.min(maxAm(p),p.am+n));if(a==p.am)return;const f=$('deck').querySelector(`.f[data-p="${duo()?p.id:0}"]`);if(f){f.lastChild.textContent=p.am;f.classList.toggle('off',!p.am)}else if(scr=='play')hud()}
 function toss(p){if(p.cd>0||p.climb)return;if(!p.am){note(150,.08,'square',.03);return}ammo(p,-1);p.rg=0;const k=p.k,d=p.dir;p.cd=THROW[k].cd*(wfx(k,'t','bolha')?.6:1);p.sq=-.12;note(500,.12,'square',.04,220);
- const o={k,own:p,t:0,x:p.x+d*.4,y:p.y-.55,d,hit:new Set(),l:3};if(k=='p1')Object.assign(o,{vx:d*11,vy:0});if(k=='p2')Object.assign(o,{vx:d*13,vy:0,l:1.1});if(k=='p3')Object.assign(o,{vx:d*12,vy:0,l:2.6});if(k=='p4')Object.assign(o,{vx:d*8.5,vy:-7});G.proj.push(o)}
+ const o={k,own:p,t:0,x:p.x+d*.4,y:p.y-.55,d,hit:new Set(),l:3};if(k=='p1')Object.assign(o,{vx:d*11,vy:0});if(k=='p2')Object.assign(o,{vx:d*12,vy:-1.5,l:.62});if(k=='p3')Object.assign(o,{vx:d*12,vy:0,l:2.6});if(k=='p4')Object.assign(o,{vx:d*8.5,vy:-7});G.proj.push(o)}
 /* acerto em inimigo; os que têm mais de uma vida ficam bravos primeiro */
 function hitEnemy(e,p,c='#ffc928'){puff(e.x,e.y-.3,c,10,5);S.stomp();if((e.hp||1)>1){e.hp--;e.mad=1;e.vx*=1.25;return}e.dead=.35;pick(p,'c');if(wfx(p.k,'h','gaucho'))pick(p,'c')}
-function projs(dt){for(const p of P){p.cd=Math.max(0,(p.cd||0)-dt);if(p.am<maxAm(p)&&(p.rg=(p.rg||0)+dt)>=5){p.rg=0;ammo(p,1)}}
+function projs(dt){for(const p of P){p.cd=Math.max(0,(p.cd||0)-dt);if(p.am<maxAm(p)&&(p.rg=(p.rg||0)+dt)>=REG(p.k)){p.rg=0;ammo(p,1)}}
  for(const o of G.proj){o.t+=dt;o.l-=dt;const cell=()=>tile(G,Math.floor(o.x),Math.floor(o.y));
   if(o.k=='p1'){o.vy=Math.min(o.vy+34*dt,16);o.y+=o.vy*dt;const r=Math.floor(o.y+.3),v=tile(G,Math.floor(o.x),r);if(o.vy>0&&(solid(v)||v==5)){o.y=r-.3;o.vy=0}o.x+=o.vx*dt;if(solid(cell())){o.x-=o.vx*dt*2;o.vx*=-1;if(o.bn)o.l=0;o.bn=1}}
-  if(o.k=='p2'){o.x+=o.vx*dt;let b=null,m=5;for(const e of G.en)if(!e.dead&&(e.x-o.x)*o.d>0){const q=Math.hypot(e.x-o.x,e.y-.4-o.y);if(q<m){m=q;b=e}}{const e=G.boss;if(!b&&e&&e.on&&!e.dead&&!e.hid&&(e.x-o.x)*o.d>0&&Math.hypot(e.x-o.x,e.y-.9-o.y)<7)b={y:e.y-.5}}if(b)o.y+=Math.max(-5*dt,Math.min(5*dt,b.y-.4-o.y));if(solid(cell()))o.l=0}
+  if(o.k=='p2'){o.x+=o.vx*dt;o.vy+=9*dt;o.y+=o.vy*dt;if(solid(cell()))o.l=0}
   if(o.k=='p3'){o.vx-=o.d*17*dt;o.x+=o.vx*dt;if(o.t>.7){o.y+=(o.own.y-.5-o.y)*Math.min(1,dt*4);if(o.vx*o.d<0){const a=o.own.x-o.x;o.x+=Math.sign(a)*4*dt;if(Math.hypot(a,o.own.y-.5-o.y)<.9)o.l=0}}}
   if(o.k=='p4'){o.vy+=30*dt;o.x+=o.vx*dt;o.y+=o.vy*dt;const x=Math.floor(o.x),y=Math.floor(o.y),v=tile(G,x,y);if(v==2){bonk(o.own,{x,y});o.l=0}else if(solid(v))o.l=0}
   if(o.y>H+2||o.x<0||o.x>G.W)o.l=0;
@@ -348,7 +348,7 @@ const SCH=['g 0 4 3;p 6 5 3;c 6 6 3;p 11 7 3;* 12 10;c 11 8 3;g 15 4 5;l 17','g 
 function skyDef(k,i){const a=[i%7,(i+2+i%3)%7,(i+5)%7],u=[];for(let n of a){while(u.includes(n))n=(n+1)%7;u.push(n)}return{...SKY[k],d:['g 0 6 3;c 3 4 3',...u.map(n=>SCH[n]),'g 0 16 3;a 2 5 6;E 10'].join('|')}}
 /* presentes do céu: só dá para comprar com os tesouros de lá */
 const GD=['Começa cada fase com 2 corações a mais.','Carrega 8 objetos para jogar em vez de 5.','Voa ao seu lado, busca pitangas e quebra o que jogam em você.','Dá um segundo pulo no ar e salva de 1 tombo por fase.'],GN={p1:['Capacete de corrida','Pneu dourado','Carrinho voador','Foguete'],p2:['Tiara de diamantes','Batom dourado','Unicórnio','Asas de cristal'],p3:['Coroa de flores','Margarida dourada','Beija-flor','Asas de borboleta'],p4:['Capacete dourado','Martelo dourado','Robozinho','Mochila a jato']};
-const GIFT=Object.fromEntries(Object.keys(GN).map(k=>[k,Object.fromEntries(['coroa','arma','pet','voo'].map((id,i)=>[id,[GN[k][i],[3,6,10,15][i],GD[i]]]))]));
+const GIFT=Object.fromEntries(Object.keys(GN).map(k=>[k,Object.fromEntries(['coroa','arma','pet','voo'].map((id,i)=>[id,[GN[k][i],[3,6,10,15][i],k=='p2'&&i==1?'Carrega 5 batons para jogar em vez de 3.':GD[i]]]))]));
 const gOn=(k,id)=>(save.items[k]||[]).includes('g-'+id)&&!(save.wear[k]?.off||[]).includes('g-'+id),fg=(k,id)=>acct(k)==k&&gOn(k,id);
 const gems=k=>Object.values(save.gem?.[k]||{}).reduce((a,v)=>a+v.length,0)-(save.items[k]||[]).reduce((a,id)=>a+(id[0]=='g'?item(k,id)?.[1]||0:0),0);
 const gE=(c,x,y,a,b,f,w=.045,r=0)=>el(c,x,y,a,b,f,w,r),gP=(c,p,f,w=.045)=>poly(c,p,f,w),gB=(c,x,y,w,h,r,f,l=.045)=>{c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=f;c.fill();if(l){c.strokeStyle=INK;c.lineWidth=l;c.stroke()}};
