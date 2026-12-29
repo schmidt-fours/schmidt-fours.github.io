@@ -96,6 +96,7 @@ canvas{display:block}
 .ega canvas.w{width:100%}.eaj{list-style:none;padding:0;margin:0;display:grid;gap:9px;text-align:left;font-weight:700}.ees[aria-pressed=true]{background:#e3f4d9!important}
 .emi{display:block;object-fit:cover;border:3px solid var(--ink);border-radius:12px}.ees{grid-template-columns:96px 1fr!important;gap:3px 11px!important}.ees .emi{grid-row:1/3}.ees .est{grid-column:2;text-align:left}.ees .emi{width:96px;height:66px}.ees:disabled .emi{filter:grayscale(1)}.epr .emi{width:58px;height:58px}.ern{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -10px;padding:3px 10px 9px;position:relative;touch-action:pan-x pan-y}.ern button{flex:0 0 108px;scroll-snap-align:center;display:grid;grid-template-rows:auto 1fr;gap:4px;padding:5px 5px 6px;border-radius:15px;border:3px solid transparent;background:#ecd9a8;color:var(--ink);font:inherit}.ern .emi{width:100%;height:62px;border-radius:9px}.ern b{font:800 13.5px/1.15 Nunito,sans-serif;align-self:center}.ern [aria-pressed=true]{background:var(--sun);border-color:var(--ink)}
 .seg.s3{grid-template-columns:repeat(3,1fr)}.seg.s3 button{padding-left:2px;padding-right:2px}
+.ltst{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:7px;text-align:left}.ltst li{display:grid;grid-template-columns:32px 1fr;gap:6px;background:#fff;border-radius:12px;padding:8px 10px;font-weight:800}.ltst small{display:block;font-weight:700;font-size:14px;overflow-wrap:anywhere}
 #mzc{background:var(--tb,#fff6df)}#mzc>.hm+h2{background:var(--th,var(--ink))}
 .ljg{display:grid;gap:9px}.ljg>div{display:grid;grid-template-columns:84px 1fr;gap:4px 11px;align-items:center;background:#fff;border:3px solid var(--ink);border-radius:17px;padding:8px 10px;text-align:left}.ljg>.on{background:#e3f4d9}.ljg canvas,.lji{width:84px;height:84px}.lji{display:grid;place-items:center;font-size:46px;background:#d6e6c4;border-radius:14px;height:72px}.ljg canvas{background:linear-gradient(#bfe6f5 70%,#8b8e96 70%);border-radius:14px}.ljg b{font:400 20px/1.15 "Lilita One",sans-serif;display:block}.ljg div small{font-size:14.5px;font-weight:700;line-height:1.25;display:block}.ljg>div>button{grid-column:1/-1;min-height:48px;border-radius:13px;background:var(--red);color:#fff;font:400 18px/1.1 "Lilita One",sans-serif;border:3px solid var(--ink)}.ljg button small{display:inline;margin-left:8px;font:800 14px Nunito,sans-serif}.ljg button:disabled{background:#e2d8c0;color:#5b5140;border-color:#b9ab8b}.ljg .t{background:#bfe6f5;color:var(--ink)}.ljg .u{background:#2f9b52}.ljg .c{background:var(--sun);color:var(--ink)}
 .snc [data-n="1"]:not(.e){color:#c8362e}.snc [data-n="2"]:not(.e){color:#2b6cb8}.snc [data-n="3"]:not(.e){color:#1f7f45}.snc [data-n="4"]:not(.e){color:#7a3fc0}.snc [data-n="5"]:not(.e){color:#a85a00}.snc [data-n="6"]:not(.e){color:#b52a7a}.snc [data-n="7"]:not(.e){color:#0f7a80}.snc [data-n="8"]:not(.e){color:#6b4a2b}.snc [data-n="9"]:not(.e){color:#3b4350}
@@ -2473,11 +2474,30 @@ function fdraw(){fdim();const s=FS;X.setTransform(s,0,0,s,0,0);const Q=FP[F.s],W
  if(F.msg){const a=Math.min(1,F.msg[1]*3);X.globalAlpha=a;X.font='400 .64px "Lilita One",Nunito,sans-serif';const m=X.measureText(F.msg[0]).width,z=Math.min(.64,.64*(W-1.2)/m),w=Math.min(W-.5,m*z/.64+.9),y=F.pl.some(p=>p.st=='card')?(FH>FW?y0+6.4:H-1.2):FH>FW?y0+1.1:Math.max(top+2.1,y0+.6);rB(W/2-w/2,y-.55,w,1.1,.38,INK+'dd',0);X.fillStyle='#ffe27a';X.textAlign='center';X.textBaseline='middle';X.font=`400 ${z}px "Lilita One",Nunito,sans-serif`;X.fillText(F.msg[0],W/2,y+.03);X.globalAlpha=1}}
 
 const RMP=TUNE.push([3,84,'0...4...2...5...4...2...1...0...'])-1;SC[RMP]=[0,2,4,5,7,9,11];
+/* ---------- versão do app e teste da ligação ---------- */
+const APV='3f21fb91';let apN='';
+/* pergunta ao site qual é a versão nova; só recarrega sozinho nas telas de início */
+async function apVe(rec){if(APV=='dev')return'';try{const t=await(await fetch('sw.js?t='+Date.now(),{cache:'no-store'})).text(),m=/schmidt-([0-9a-f]{8})/.exec(t);apN=m?m[1]:''}catch(e){apN=''}
+ if(apN&&apN!=APV&&rec&&(scr=='setup'||scr=='who')&&!MZ?.on){let g='';try{g=sessionStorage.getItem('apv');sessionStorage.setItem('apv',apN)}catch(e){}if(g!=apN)location.reload()}return apN}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>apVe(1),400)});
+const apVelho=v=>v!==APV;
+async function onTeste(){const L=[];const el=()=>$('ltst'),des=()=>{if(el())el().innerHTML=L.map(([t,s,d])=>`<li><b>${s==1?'✅':s==0?'❌':'⏳'}</b><span>${t}${d?`<small>${d}</small>`:''}</span></li>`).join('')},pas=async(t,f)=>{const o=[t,2,''];L.push(o);des();try{const r=await Promise.race([f(),new Promise((_,n)=>setTimeout(()=>n(Error('demorou demais')),15e3))]);o[1]=1;o[2]=r||''}catch(e){o[1]=0;o[2]=(e?.code||e?.message||'erro')+''}des();return o[1]};
+ overlay('<h2>Teste da ligação</h2><ul class="ltst" id="ltst"></ul><button class="go" id="a">Fechar</button>');$('a').onclick=()=>{setup()};
+ await pas('Versão do app',async()=>{const n=await apVe();if(!n)throw Error(APV+', sem resposta do site');if(n!=APV)throw Error(`aqui ${APV}, no site ${n}. Feche e abra o app`);return APV});
+ let db;if(!await pas('Servidor',async()=>{db=await onDB();return'ligado'}))return;
+ if(!await pas('Aparelho ligado à família',async()=>{if(!save.sala)throw Error('ainda não foi liberado pelo Diego');return save.lib?'liberado para '+HERO[save.lib].n:'com o código da família'}))return;
+ await pas('Botão Jogar junto',async()=>{if(!save.onl)throw Error('está desligado na tela inicial');return'ligado'});
+ const cam=p=>onP(p),id=save.dev;
+ await pas('Mandar para a sala',async()=>{await db.prova(cam('f/99/'+id),'teste');return'ok'});
+ await pas('Receber da sala',()=>new Promise((ok,no)=>{const u=db.on(cam('f/99'),(d,v)=>{if(d==id&&v){setTimeout(()=>{u();db.del(cam('f/99/'+id))},50);ok('ok')}},e=>no(e))}));
+ await pas('Avisar que está jogando',async()=>{await db.prova(cam('q/'+id),{k:me||save.lib||'p4',g:'m',l:-1,t:db.now()});if(!me)db.del(cam('q/'+id));else ON.key='';return'ok'});
+ await pas('Progresso igual nos aparelhos',async()=>{const t=JSON.stringify(pack());if(t.length>99e3)throw Error('progresso grande demais: '+t.length);await db.prova(cam('d/'+id),t);return Math.round(t.length/1e3)+' mil letras'});
+ await pas('Quem está ligado agora',()=>new Promise(ok=>{const Q={},u=db.on(cam('q'),(d,v)=>{if(v&&d!=id)Q[d]=v});setTimeout(()=>{u();const A=Object.values(Q).filter(v=>HERO[v.k]);ok(A.length?A.map(v=>`${HERO[v.k].n}, há ${Math.max(0,Math.round((Date.now()-v.t)/6e4))} min (${v.l>69?'na sala de jogar junto':v.g=='a'?'na Aventura':'no menu'})`).join('; '):'ninguém além deste')},2500)}))}
 /* ---------- jogar junto: cada um no seu aparelho ---------- */
 /* só vão para a sala: quem é, o personagem, a fase e a posição. A sala sai do código da família; sem ele ninguém entra */
 const FBC={apiKey:'AIzaSyDXfePkPV700rACYDsEk3Nuk8nu_sKHkFo',authDomain:'familia-schmidt.firebaseapp.com',databaseURL:'https://familia-schmidt-default-rtdb.firebaseio.com',projectId:'familia-schmidt',appId:'1:1066649510401:web:2e5aac902c9ecda796d600'};
 async function fbOpen(){const[a,u,d]=await Promise.all(['app','auth','database'].map(n=>import('https://www.gstatic.com/firebasejs/13.5.1/firebase-'+n+'.js'))),app=a.getApps()[0]||a.initializeApp(FBC);await u.signInAnonymously(u.getAuth(app));const db=d.getDatabase(app),r=p=>d.ref(db,p),no=()=>{};
- return{uid:u.getAuth(app).currentUser.uid,val:(p,f)=>d.onValue(r(p),s=>f(s.val()),no),set:(p,v)=>d.set(r(p),v).catch(no),del:p=>d.remove(r(p)).catch(no),now:()=>d.serverTimestamp(),bye:p=>d.onDisconnect(r(p)).remove().catch(no),conn:f=>d.onValue(r('.info/connected'),s=>f(!!s.val())),stop:()=>d.goOffline(db),go:()=>d.goOnline(db),
+ return{uid:u.getAuth(app).currentUser.uid,val:(p,f)=>d.onValue(r(p),s=>f(s.val()),no),set:(p,v)=>d.set(r(p),v).catch(no),prova:(p,v)=>d.set(r(p),v),del:p=>d.remove(r(p)).catch(no),now:()=>d.serverTimestamp(),bye:p=>d.onDisconnect(r(p)).remove().catch(no),conn:f=>d.onValue(r('.info/connected'),s=>f(!!s.val())),stop:()=>d.goOffline(db),go:()=>d.goOnline(db),
   on:(p,f,bad)=>{const q=r(p),g=s=>f(s.key,s.val()),U=[d.onChildAdded(q,g,bad),d.onChildChanged(q,g,no),d.onChildRemoved(q,s=>f(s.key,null),no)];return()=>U.forEach(z=>z())}}}
 const ON={st:'off',db:null,up:false,q:{},f:{},lv:-1,un:null,unq:null,und:null,key:'',t:0,n:0,em:'',es:0,me:null,ui:'',ld:'',got:0};
 const onP=p=>'salas/'+save.sala+'/'+p,onNow=()=>performance.now();
@@ -3501,7 +3521,7 @@ addEventListener('blur',()=>{ptr.clear();press();for(const k of keys)k.l=k.r=k.j
 document.addEventListener('visibilitychange',()=>{if(document.hidden){hidAt=Date.now();pause()}else if(MST&&Date.now()-hidAt>12e4){if(GM=='b'&&B)B.pl.forEach(bbank);paused=false;login()}});addEventListener('pagehide',()=>{if(GM=='b'&&B)B.pl.forEach(bbank)});
 /* ---------- início ---------- */
 window.claude?.hot?.snapshot?.(()=>({scr:GM!='a'?'setup':scr,li,turn}));
-function boot(d){if(['arco','verm'].includes(save.wear?.p1?.c)){save.wear.p1.c=null;store()}turn=d?.turn||0;setup();onGo();onEspera();requestAnimationFrame(frame)}
+function boot(d){if(/[?&]teste/.test(location.search)){show('setup');setTimeout(onTeste,300)}else if(['arco','verm'].includes(save.wear?.p1?.c)){save.wear.p1.c=null;store()}turn=d?.turn||0;setup();onGo();onEspera();requestAnimationFrame(frame)}
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
 </script><script>if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </body></html>
