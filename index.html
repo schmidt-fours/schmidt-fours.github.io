@@ -2475,7 +2475,7 @@ function fdraw(){fdim();const s=FS;X.setTransform(s,0,0,s,0,0);const Q=FP[F.s],W
 
 const RMP=TUNE.push([3,84,'0...4...2...5...4...2...1...0...'])-1;SC[RMP]=[0,2,4,5,7,9,11];
 /* ---------- versão do app e teste da ligação ---------- */
-const APV='3f21fb91';let apN='';
+const APV='e4ef3608';let apN='';
 /* pergunta ao site qual é a versão nova; só recarrega sozinho nas telas de início */
 async function apVe(rec){if(APV=='dev')return'';try{const t=await(await fetch('sw.js?t='+Date.now(),{cache:'no-store'})).text(),m=/schmidt-([0-9a-f]{8})/.exec(t);apN=m?m[1]:''}catch(e){apN=''}
  if(apN&&apN!=APV&&rec&&(scr=='setup'||scr=='who')&&!MZ?.on){let g='';try{g=sessionStorage.getItem('apv');sessionStorage.setItem('apv',apN)}catch(e){}if(g!=apN)location.reload()}return apN}
@@ -2492,6 +2492,7 @@ async function onTeste(){const L=[];const el=()=>$('ltst'),des=()=>{if(el())el()
  await pas('Receber da sala',()=>new Promise((ok,no)=>{const u=db.on(cam('f/99'),(d,v)=>{if(d==id&&v){setTimeout(()=>{u();db.del(cam('f/99/'+id))},50);ok('ok')}},e=>no(e))}));
  await pas('Avisar que está jogando',async()=>{await db.prova(cam('q/'+id),{k:me||save.lib||'p4',g:'m',l:-1,t:db.now()});if(!me)db.del(cam('q/'+id));else ON.key='';return'ok'});
  await pas('Progresso igual nos aparelhos',async()=>{const t=JSON.stringify(pack());if(t.length>99e3)throw Error('progresso grande demais: '+t.length);await db.prova(cam('d/'+id),t);return Math.round(t.length/1e3)+' mil letras'});
+ await pas('Dentro das salas',()=>new Promise(ok=>{const A=[],U=[];for(const l of[60,61,62,63,64,65,66,67,68,69,70,71,72,73])U.push(db.on(cam('f/'+l),(d,v)=>{if(d!=id&&typeof v=='string')A.push([l,d,v])}));setTimeout(()=>{U.forEach(u=>u());const M={};for(const[l,d,v]of A)M[l+d]=[l,v];ok(Object.values(M).map(([l,v])=>l+': '+v).join(' ~ ')||'ninguém nas salas')},5000)}));
  await pas('Quem está ligado agora',()=>new Promise(ok=>{const Q={},u=db.on(cam('q'),(d,v)=>{if(v&&d!=id)Q[d]=v});setTimeout(()=>{u();const A=Object.values(Q).filter(v=>HERO[v.k]);ok(A.length?A.map(v=>`${HERO[v.k].n}, há ${Math.max(0,Math.round((Date.now()-v.t)/6e4))} min (${v.l>69?'na sala de jogar junto':v.g=='a'?'na Aventura':'no menu'})`).join('; '):'ninguém além deste')},2500)}))}
 /* ---------- jogar junto: cada um no seu aparelho ---------- */
 /* só vão para a sala: quem é, o personagem, a fase e a posição. A sala sai do código da família; sem ele ninguém entra */
