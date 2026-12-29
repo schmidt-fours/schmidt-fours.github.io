@@ -1,5 +1,5 @@
 /* guarda o jogo no aparelho; com internet, busca sempre a versão mais nova */
-const V='schmidt-86bea03a',F='schmidt-letras';
+const V='schmidt-a3c4fce8',F='schmidt-letras';
 const A=['./','index.html','manifest.json','icone-192.png','icone-512.png','icone-180.png','icone-corte-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(A)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('schmidt-')&&n!=V&&n!=F).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
