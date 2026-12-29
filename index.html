@@ -2476,7 +2476,7 @@ function fdraw(){fdim();const s=FS;X.setTransform(s,0,0,s,0,0);const Q=FP[F.s],W
 
 const RMP=TUNE.push([3,84,'0...4...2...5...4...2...1...0...'])-1;SC[RMP]=[0,2,4,5,7,9,11];
 /* ---------- versão do app e teste da ligação ---------- */
-const APV='fcc26362';let apN='';
+const APV='e74420ec';let apN='';
 /* pergunta ao site qual é a versão nova; só recarrega sozinho nas telas de início */
 async function apVe(rec){if(APV=='dev')return'';try{const t=await(await fetch('sw.js?t='+Date.now(),{cache:'no-store'})).text(),m=/schmidt-([0-9a-f]{8})/.exec(t);apN=m?m[1]:''}catch(e){apN=''}
  if(apN&&apN!=APV&&rec&&(scr=='setup'||scr=='who')&&!MZ?.on){let g='';try{g=sessionStorage.getItem('apv');sessionStorage.setItem('apv',apN)}catch(e){}if(g!=apN)location.reload()}return apN}
@@ -3330,7 +3330,7 @@ const eClm=E=>{const K=E.s.k,p=Math.min(.9999,E.p||0)*K.length,i=p|0,f=p-i,a=EK[
 const eY=(E,z)=>{const T=E.T,p=z/ESL,i=Math.floor(p),f=p-i,a=T[wrap(i,ENS)].y,b=T[wrap(i+1,ENS)].y;return a+(b-a)*f};
 const eFx=s=>s.L==3?[-.73,0,.73]:[-.5,.5];
 function eAnda(d){const E=EN,s=E.s;E.tm=(E.tm||0)+d;if(E.mt>0&&(E.mt-=d)<=0)eMsg('');const w=E.w=eClm(E);if(E.fr){w.d*=.84;w.f*=.72}
- if(E.st=='c'){const a=Math.ceil(E.ct);E.ct-=d;const b=Math.ceil(E.ct);if(b!=a&&b>0){eMsg(b+'',.9);note(520,.14,'square',.06,520)}if(E.ct<=0){E.st='g';eMsg('Vai!',1);note(1040,.35,'square',.07,1040)}eSom(1);return}
+ if(E.st=='c'){if(E.jt)eJGrid(d);const a=Math.ceil(E.ct);E.ct-=d;const b=Math.ceil(E.ct);if(b!=a&&b>0){eMsg(b+'',.9);note(520,.14,'square',.06,520)}if(E.ct<=0){E.st='g';eMsg('Vai!',1);note(1040,.35,'square',.07,1040)}eSom(1);return}
  if(E.st=='f')return;
  E.p=Math.min(1,(E.p||0)+(1-(E.p||0))*d/Math.max(d,E.D-E.t));E.t+=d;eLimpo(d);if(E.jt)eJAnda(d);if(w.n!=E.kk){E.kk=w.n;if(E.t>1)eMsg(EK[w.n].n,1.8)}
  if(E.fu&&E.km>=E.fu){E.fu=0;E.bk=[];S.heart();eMsg('Motor recuperado!',1.8)}const mx=11*E.a[0]*(save.easy?.94:1)*eFat(E.hp)*ePv(E.tp)*(E.fu?.9:1),fo=Math.abs(E.x)>1.12;let al=E.tt>0?mx*1.38:E.vac&&!fo?mx*1.14:s.te&&E.pn!='terra'&&!fo?mx*.95:fo?mx*Math.min(.9,.36+.13*E.a[2]+(E.pn=='terra'?.25:0)):mx;if(E.k.b)al=0;E.tt-=d;const ac=E.k.b?9:E.v>al?(fo?8:4):E.tt>0?9:3.6*(1.15-E.v/mx*.7);E.v+=Math.max(-ac*d,Math.min(ac*d,al-E.v));E.v=Math.max(0,E.v);
@@ -3366,7 +3366,7 @@ function eDes(){const E=EN,c=E.c,{W,H,hy,py,A,zc,s,T}=E,w=E.w||(E.w=eClm(E));c.s
  if(w.d<.6){c.fillStyle='#ffffff'+(w.n=='chuva'?'30':'90');for(let i=0;i<5;i++){const x=wrap(hash(i,9)*W*1.6-(E.bg||0)*16+(E.tm||0)*3,W*1.5)-W*.2,y=hy*(.2+.4*hash(i,5)),z=W*.05+H*.012;c.beginPath();c.ellipse(x,y,z*1.7,z*.45,0,0,TAU);c.ellipse(x+z*.4,y-z*.3,z*.9,z*.5,0,0,TAU);c.fill()}}
  const cs=T[wrap(Math.floor((E.z+zc)/ESL),ENS)];if(E.st=='g')E.bg=(E.bg||0)+cs.c*E.v*.0035;eHor(c,E,w);
  /* pista: projeta os trechos de perto para longe */
- const F=A*zc,CV=s.rr?.0085:.0052,cy=eY(E,E.z+zc)+E.ch,cx=E.x*.82,n0=Math.floor(E.z/ESL),fr=E.z/ESL-n0,dk=q=>eMx(q,[12,16,42],w.d*.86),NV=E.NV=150,P=E.P=E.P||[],G0=eMx(eRG(s.g[0]),[232,241,247],w.gl*.8),G1=eMx(eRG(s.g[1]),[220,232,241],w.gl*.8),R0=eMx(eRG(s.r),[214,226,236],w.gl*.35);let x=0,dx=0;
+ const F=A*zc,CV=s.rr?.0085:.0052,cy=eY(E,E.z+zc)+E.ch,cx=E.x*.82*(E.jt?E.st=='c'?.08:Math.min(1,.08+(E.t||0)*.7):1),n0=Math.floor(E.z/ESL),fr=E.z/ESL-n0,dk=q=>eMx(q,[12,16,42],w.d*.86),NV=E.NV=150,P=E.P=E.P||[],G0=eMx(eRG(s.g[0]),[232,241,247],w.gl*.8),G1=eMx(eRG(s.g[1]),[220,232,241],w.gl*.8),R0=eMx(eRG(s.r),[214,226,236],w.gl*.35);let x=0,dx=0;
  for(let i=0;i<=NV;i++){const t=T[wrap(n0+i,ENS)],z=Math.max(.12,(i-fr)*ESL),k=F/z,yy=hy+(cy-t.y)*k,xx=W/2+(x-cx)*k;dx+=t.c*CV;x+=dx;(P[i]=P[i]||{}).k=k;P[i].x=xx;P[i].y=yy;P[i].z=z;P[i].wx=x-dx}
  /* corrige a base: o ponto do carro fica sem o desvio da curva */
  const ic=Math.round(zc/ESL),bx=P[ic].wx;for(let i=0;i<=NV;i++)P[i].x-=bx*P[i].k*Math.min(1,P[i].z/zc);
@@ -3410,8 +3410,8 @@ function recTodos(){MZ=null;GT='';const go={a:()=>records(0),r:()=>{HUB=false;sa
 /* ---------- enduro em equipe: cada um no seu aparelho, mesma estrada, carros somados ----------
  sala f/73. arg = estrada*2 + (1 se Fácil). Quem corre manda: a carros, b km*10, posição, velocidade, veículo, cor e segundos extras */
 const eJo=()=>MZ?.on&&MZ.g=='e'?Object.entries(ON.f).filter(([,o])=>o.mz&&o.go==MZ.go&&o.st!='l'):[],eOu=()=>EN?.jt?EN.sm=Math.max(EN.sm||0,eJo().reduce((a,[,o])=>a+o.a,0)):0,
- eJMsg=()=>{const E=EN?.jt?EN:null;return E?['',E.x.toFixed(2),E.z.toFixed(1),E.v.toFixed(1),E.e.v=='spo'?'mt':E.e.v,Math.min(5,E.e.c),E.xt,E.e.v,E.e.c,APV,MZ.av||0].slice(1).join('|'):'0|0|0|0|0|0|0|0|'+APV+'|'+(MZ.av||0)};
-function eJGet(o,p,a){const N=[p[9],p[10],p[11],p[14]].map(Number);if(!N.every(Number.isFinite))return false;/* veículo ou cor que este app não conhece não derruba ninguém da corrida */const vq=EC[p[15]]?p[15]:EC[p[12]]?p[12]:0,cq=ECR[p[16]]?+p[16]:ECR[p[13]]?+p[13]:0;o.vh=apVelho(p[17]);o.av=/^\d{1,6}$/.test(p[18])?+p[18]:0;Object.assign(o,{tx:Math.max(-2.2,Math.min(2.2,N[0])),tz:N[1],tv:N[2],ve:vq,cr:cq,xt:Math.min(200,Math.max(0,N[3])),x:a?.x??N[0],z:a?.z??N[1]});
+ eJMsg=()=>{const E=EN?.jt?EN:null;return E?['',E.x.toFixed(2),E.z.toFixed(1),E.v.toFixed(1),E.e.v=='spo'?'mt':E.e.v,Math.min(5,E.e.c),E.xt,E.e.v,E.e.c,APV,MZ.av||0,E.st=='c'?E.ct.toFixed(2):0].slice(1).join('|'):'0|0|0|0|0|0|0|0|'+APV+'|'+(MZ.av||0)};
+function eJGet(o,p,a){const N=[p[9],p[10],p[11],p[14]].map(Number);if(!N.every(Number.isFinite))return false;/* veículo ou cor que este app não conhece não derruba ninguém da corrida */const vq=EC[p[15]]?p[15]:EC[p[12]]?p[12]:0,cq=ECR[p[16]]?+p[16]:ECR[p[13]]?+p[13]:0;o.vh=apVelho(p[17]);o.ct=Math.min(4,Math.max(0,+p[19]||0));o.av=/^\d{1,6}$/.test(p[18])?+p[18]:0;Object.assign(o,{tx:Math.max(-2.2,Math.min(2.2,N[0])),tz:N[1],tv:N[2],ve:vq,cr:cq,xt:Math.min(200,Math.max(0,N[3])),x:a?.x??N[0],z:a?.z??N[1]});
  const E=EN;if(E?.jt&&o.go==MZ.go&&o.xt>(a?.xt||0)&&a){const q=o.xt-(a.xt||0);E.xo=(E.xo||0)+q;if(E.st=='g'&&E.xo+E.xt<=60){S.win();eMsg(`${HERO[o.w].n} ganhou +${q} segundos para a equipe!`,2.4)}}return true}
 function eJt(){MZ=null;GT='';const on=coOn();mzP(`<h2>Enduro em equipe</h2><p>Cada um no seu aparelho. Os carros de todos <b>somam para uma meta só</b>.</p>${mzOnTx()}${mzConv('e')}<p class="lab">Prepare a corrida</p><div class="epl">${eLista()}</div>${on?`${eDif()}<button class="go" id="n_ab">Chamar a equipe</button>`:''}<button class="alt" id="n_rj" style="background:#bfe6f5">Recordes de equipe</button><button class="alt" id="mb">Voltar</button>`);if(on)eDfB(eJt);mzZ();eLisB(eJt);mzB('#n_ab',()=>coOn()?eSala(eRo()*2+(save.easy?1:0)+(eNv()==2?40:0)):eJt());mzB('#n_rj',()=>eRecs(0,eJt,1));mzB('#mb',eHome)}
 /* dentro da sala, a pista e o nível valem para todos: quem mudou por último (av maior) manda */
@@ -3425,6 +3425,10 @@ const eSalB=()=>{const v=i=>eSalV(typeof i=='number'?i:null);eLisB(v,MZ.arg%40>>
 function eSala(arg){if(!coOn())return eJt();const vi=MZ?.on&&MZ.g=='e'?Math.max(MZ.vi||0,MZ.go||0):0,ho=arg!=null;eFora();GM='a';GT='';HUB=true;MZ={g:'e',on:1,st:'l',go:0,vi,ho,arg:arg??Object.values(ON.f).find(o=>o.mz)?.arg??0,a:0,b:0,ui:''};ON.t=9;mzP('<div id="mzr" style="display:contents"></div>');mzUI()}
 function eJunto(){const a=MZ.arg,oe=save.easy,od=save.dur;save.easy=!!(a&1);save.dur=a>=40;eVai(a%40>>1,null,{oe,od,n:0})}
 /* a cada instante: posição dos amigos, vácuo e placar da equipe */
+/* grid: lado a lado, na mesma ordem em todos os aparelhos; a contagem segue quem começou antes */
+const eJG=n=>n<2?[0]:n==2?[-.38,.38]:n==3?[-.55,0,.55]:[-.72,-.24,.24,.72];
+function eJGrid(d){const E=EN,L=mzO().filter(([,o])=>o.st=='l'||o.st=='r'&&o.go==MZ.go&&o.b<3),ds=[...L.map(([k])=>k),save.dev].sort(),g=eJG(ds.length),x=k=>g[Math.min(g.length-1,ds.indexOf(k))];E.x=E.gx?E.x+(x(save.dev)-E.x)*Math.min(1,d*8):x(save.dev);E.gx=1;
+ for(const[k,o]of L){o.x=x(k);o.z=0;if(o.st=='r'&&o.ct>0&&o.ca!=o.at){o.ca=o.at;if(o.ct-.1<E.ct-.15)E.ct=Math.max(.05,o.ct-.1)}}}
 function eJAnda(d){const E=EN;E.D0=E.D0||E.D;E.D=Math.max(E.D,E.D0+Math.min(60,E.xt+(E.xo||0)));const L=eJo().filter(([,o])=>o.st=='r'&&o.tz!=null),pz=E.z;let vac=0;for(const[,o]of L){o.z+=o.tv*d;const e=o.tz+o.tv*Math.min(.6,(onNow()-o.at)/1e3)-o.z;o.z=Math.abs(e)>25?o.tz:o.z+e*Math.min(1,d*3);o.x+=(o.tx-o.x)*Math.min(1,d*9);const q=o.z-pz;if(q>.8&&q<7&&Math.abs(o.x-E.x)<.35)vac=1}E.vac=vac;MZ.a=Math.max(0,E.mx);MZ.b=E.km*10;E.jn=Math.max(E.jn,L.length+1);
  E.jh=(E.jh||0)+d;if(E.jh>.4){E.jh=0;const h=L.map(([,o])=>{const m=Math.round((o.z-pz)*18);return`<span style="border-color:${ECR[o.cr][1]}"><b>${HERO[o.w].n}</b> ${o.a} ${o.a==1?'carro':'carros'}, ${Math.abs(m)<15?'ao lado':Math.abs(m)>999?(Math.abs(m)/1e3).toFixed(1).replace('.',',')+' km '+(m>0?'à frente':'atrás'):Math.abs(m)+' m '+(m>0?'à frente':'atrás')}</span>`}).join('')+(vac?'<span class="vc">Vácuo!</span>':'');const x=$('n_eq');if(x.innerHTML!=h)x.innerHTML=h}}
 const eJV=(v,cr,w)=>eSp('J'+v+cr+w,1.2,1.5,c=>EV[v](c,ECR[cr][1],w),c=>{const l=ELP[v]||[[-.41,.41],-.4];for(const x of l[0]){const g=c.createRadialGradient(x,l[1],.01,x,l[1],.18);g.addColorStop(0,'#ff8a7a');g.addColorStop(.4,'#ff2d2acc');g.addColorStop(1,'#ff2d2a00');c.fillStyle=g;c.fillRect(x-.2,l[1]-.2,.4,.4)}});
