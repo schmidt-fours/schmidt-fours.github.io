@@ -1165,7 +1165,7 @@ function hero(c,k,a=0,air=0,t=0,run=0){
  if(has('oculos')){c.strokeStyle=INK;c.lineWidth=.035;for(const x of[.025,.2]){c.beginPath();c.arc(x,hy-.02,.09,0,TAU);c.fillStyle='#bfeaff55';c.fill();c.stroke()}c.beginPath();c.moveTo(-.065,hy-.02);c.lineTo(-.17,hy);c.stroke()}
  if(reg)rosto5(c,hy,R,w,!wo.h&&!gOn(k,'coroa'));if(wo.h)hat(c,wo.h,hy,R,w);else if(gOn(k,'coroa')){c.save();c.translate(-.01,hy-R*.72);skyHat(c,k);c.restore()}
  c.restore()}
-function portrait(cn,k,air=0){const c=cn.getContext('2d'),s=cn.width/1.45;c.clearRect(0,0,cn.width,cn.height);c.save();c.translate(cn.width*.48,cn.height*.88);c.scale(s,s);hero(c,k,0,air);c.restore()}
+function portrait(cn,k,air=0){const c=cn.getContext('2d'),s=cn.width/(k=='p5'?1.55:1.45);c.clearRect(0,0,cn.width,cn.height);c.save();c.translate(cn.width*.48,cn.height*.88);c.scale(s,s);hero(c,k,0,air);c.restore()}
 const hash=(x,y)=>{const n=Math.sin(x*127.1+y*311.7)*43758.5;return n-Math.floor(n)};
 const wrap=(x,w)=>((x%w)+w)%w;
 function lipstick(x,y,s,c){X.fillStyle='#4b2a4f';X.fillRect(x-.42*s,y-1.3*s,.84*s,1.3*s);X.fillStyle='#ffd166';X.fillRect(x-.34*s,y-1.95*s,.68*s,.68*s);X.fillStyle=c;X.beginPath();X.moveTo(x-.27*s,y-1.95*s);X.lineTo(x-.27*s,y-2.7*s);X.quadraticCurveTo(x+.05*s,y-3.35*s,x+.27*s,y-3.1*s);X.lineTo(x+.27*s,y-1.95*s);X.fill();X.fillStyle='#fff5';X.fillRect(x-.2*s,y-2.7*s,.09*s,2.6*s)}
@@ -2506,7 +2506,7 @@ function fdraw(){fdim();const s=FS;X.setTransform(s,0,0,s,0,0);const Q=FP[F.s],W
 
 const RMP=TUNE.push([3,84,'0...4...2...5...4...2...1...0...'])-1;SC[RMP]=[0,2,4,5,7,9,11];
 /* ---------- versão do app e teste da ligação ---------- */
-const APV='e5915649';let apN='';
+const APV='1967322b';let apN='';
 /* pergunta ao site qual é a versão nova; só recarrega sozinho nas telas de início */
 async function apVe(rec){if(APV=='dev')return'';try{const t=await(await fetch('sw.js?t='+Date.now(),{cache:'no-store'})).text(),m=/schmidt-([0-9a-f]{8})/.exec(t);apN=m?m[1]:''}catch(e){apN=''}
  if(apN&&apN!=APV&&rec&&(scr=='setup'||scr=='who')&&!MZ?.on){let g='';try{g=sessionStorage.getItem('apv');sessionStorage.setItem('apv',apN)}catch(e){}if(g!=apN)location.reload()}return apN}
@@ -2522,6 +2522,7 @@ async function onTeste(){const L=[];const el=()=>$('ltst'),des=()=>{if(el())el()
  await pas('Mandar para a sala',async()=>{await db.prova(cam('f/99/'+id),'teste');return'ok'});
  await pas('Receber da sala',()=>new Promise((ok,no)=>{const u=db.on(cam('f/99'),(d,v)=>{if(d==id&&v){setTimeout(()=>{u();db.del(cam('f/99/'+id))},50);ok('ok')}},e=>no(e))}));
  await pas('Avisar que está jogando',async()=>{await db.prova(cam('q/'+id),qE({k:me||save.lib||'p4',g:'m',l:-1,t:db.now()}));if(!me)db.del(cam('q/'+id));else ON.key='';return'ok'});
+ await pas('Pedido de convite',async()=>{const u='pedidos/'+db.uid;await db.prova(u,pE({k:'p5',n:10,t:db.now()}));await db.del(u);return'ok'});
  await pas('Progresso igual nos aparelhos',async()=>{const t=JSON.stringify(pack());if(t.length>99e3)throw Error('progresso grande demais: '+t.length);await db.prova(cam('d/'+id),t);return Math.round(t.length/1e3)+' mil letras'});
  await pas('Dentro das salas',()=>new Promise(ok=>{const A=[],U=[];for(const l of[60,61,62,63,64,65,66,67,68,69,70,71,72,73])U.push(db.on(cam('f/'+l),(d,v)=>{if(d!=id&&typeof v=='string')A.push([l,d,v])}));setTimeout(()=>{U.forEach(u=>u());const M={};for(const[l,d,v]of A)M[l+d]=[l,v];ok(Object.values(M).map(([l,v])=>{const p=v.split('|'),q=p[0]=='M'?p[4]:p[3],st=p[0]=='M'?p[3]:p[2];return(HERO[q]?.n||'Alguém')+(l==73?' no Enduro':l<70?' na Rota 290':' num jogo junto')+(st=='r'||st=='g'?', jogando':st=='f'?', terminou':', esperando')+(l==73&&apVelho(p[17])?' (app antigo)':'')}).join('; ')||'ninguém nas salas')},5000)}));
  await pas('Quem está ligado agora',()=>new Promise(ok=>{const Q={},u=db.on(cam('q'),(d,v)=>{if(v&&d!=id)Q[d]=v});setTimeout(()=>{u();const A=Object.values(Q).filter(v=>HERO[v.k]);ok(A.length?A.map(v=>`${HERO[v.k].n}, há ${Math.max(0,Math.round((Date.now()-v.t)/6e4))} min (${v.l>69?'na sala de jogar junto':v.g=='a'?'na Aventura':'no menu'})`).join('; '):'ninguém além deste')},2500)}))}
@@ -2538,7 +2539,7 @@ async function onDB(){if(!ON.db)ON.db=await Promise.race([fbOpen(),new Promise((
 /* o código fica só no aparelho do Diego. Os outros pedem, ele confere o número e libera; a chave vai só para quem pediu */
 const PD={};let onEnd=null;
 async function onEspera(){if(!save.ped||save.sala||PD.un)return;PD.un=()=>{};try{const db=await onDB(),u=db.uid;if(save.ped.u!=u){save.ped.u=u;store();await db.prova('pedidos/'+u,pE({k:save.ped.k,n:save.ped.n,t:db.now()}))}
-  PD.un=db.val('chaves/'+u,v=>{if(!/^[0-9a-f]{64}$/.test(v||'')||save.sala)return;save.sala=v;save.lib=save.ped.k;save.onl=true;delete save.ped;store();PD.un?.();PD.un=null;db.del('chaves/'+u);db.del('pedidos/'+u);S.win();onGo();const f=onEnd;onEnd=null;if(f&&scr=='ov')f();else if(scr=='setup'&&me)setup();else if(scr=='who')login()})}catch(e){PD.un=null;if(onEnd&&$('pdm'))$('pdm').textContent='Sem internet agora. Assim que voltar, abra o jogo de novo.';if(save.ped)delete save.ped.u}}
+  PD.un=db.val('chaves/'+u,v=>{if(!/^[0-9a-f]{64}$/.test(v||'')||save.sala)return;save.sala=v;save.lib=save.ped.k;save.onl=true;delete save.ped;store();PD.un?.();PD.un=null;db.del('chaves/'+u);db.del('pedidos/'+u);S.win();onGo();const f=onEnd;onEnd=null;if(f&&scr=='ov')f();else if(scr=='setup'&&me)setup();else if(scr=='who')login()})}catch(e){PD.un=null;if(onEnd&&$('pdm'))$('pdm').textContent=/permission/i.test(e?.code||e?.message||'')?'O pedido não passou. Avise o Diego.':'Sem internet agora. Assim que voltar, abra o jogo de novo.';if(save.ped)delete save.ped.u}}
 function onPede(k,ok,back){if(!save.ped||save.ped.k!=k){if(save.ped?.u&&ON.db)ON.db.del('pedidos/'+save.ped.u);PD.un?.();PD.un=null;save.ped={k,n:Math.floor(Math.random()*90+10)};store()}onEnd=ok;
  overlay(`<h2>Peça para o Diego liberar</h2><p>No celular dele, no início do jogo, vai aparecer <b>Aparelho de ${HERO[k].n}</b> com este número:</p><p class="big" style="font-size:64px;margin:0;color:var(--red)">${save.ped.n}</p><p id="pdm" role="status">Esperando o Diego. É só desta vez.</p><button class="go" id="a">Voltar</button><button class="alt" id="b">Tenho o código da família</button><button class="alt" id="cpd">Cancelar o pedido</button>`,k);
  $('cpd').onclick=()=>{audio();onEnd=null;if(save.ped?.u&&ON.db)ON.db.del('pedidos/'+save.ped.u);PD.un?.();PD.un=null;delete save.ped;store();back()};$('a').onclick=()=>{onEnd=null;back()};$('b').onclick=()=>{onEnd=null;askPin('m',()=>{save.onl=true;delete save.ped;store();onGo();ok(1)},back,'fam')};onEspera()}
